@@ -347,7 +347,7 @@ async function fetchPeakSnapshots(peak: PeakRef, fetchedAt: string): Promise<Wea
   if (snapshots.length === 0) {
     throw new Error(
       `No data matched the requested models. Keys in response: ${Object.keys(peakDaily).join(', ')}. ` +
-        'Run "npm run sync:weather -- --probe" and adjust MODELS in the script.',
+      'Run "npm run sync:weather -- --probe" and adjust MODELS in the script.',
     );
   }
   return snapshots;
