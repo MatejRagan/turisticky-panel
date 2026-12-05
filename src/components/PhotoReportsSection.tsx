@@ -31,6 +31,8 @@ export function PhotoReportsSection({ peak, onUploaded }: { peak: PeakRow; onUpl
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
+  const [formOpen, setFormOpen] = useState(false);
+  const [lightboxId, setLightboxId] = useState<string | null>(null);
 
   async function submit(event: FormEvent<HTMLFormElement>): Promise<void> {
     event.preventDefault();
@@ -87,28 +89,22 @@ export function PhotoReportsSection({ peak, onUploaded }: { peak: PeakRow; onUpl
           return (
             <>
               {displayed.length === 0 ? <p>K tomuto vrchu zatiaľ nemáme fotoreport.</p> : (
-                <div className="photo-grid">
+                <div className="photo-carousel">
                   {showArchive && archive.length > 0 && <p className="archive-warning">Archívna fotografia z rovnakého mesiaca. Aktuálne podmienky sa mohli zmeniť.</p>}
                   {showArchive && archive.length === 0 && <p className="archive-warning">Najnovšia fotografia je staršia ako 14 dní. Aktuálne podmienky sa mohli zmeniť.</p>}
                   {displayed.map((report) => {
                     const age = evaluatePhotoAge(report.taken_at_exact ?? report.taken_at);
                     return (
-                      <figure key={report.id} className={age.freshness === 'archived' ? 'photo-archived' : undefined}>
-                        <a href={report.image_url} target="_blank" rel="noreferrer">
-                          <img src={report.image_url} alt={`Terén pri vrchu ${peak.name}: ${SURFACES.find((option) => option.value === report.surface_condition)?.label ?? report.surface_condition}`} loading="lazy" />
-                        </a>
-                        <figcaption>
-                          <strong>{SURFACES.find((option) => option.value === report.surface_condition)?.label ?? report.surface_condition}</strong>
-                          {' · '}{age.label}
-                          {report.note && <p>{report.note}</p>}
-                          {report.recommended_gear.length > 0 && <small>Označenia: {report.recommended_gear.join(', ')}</small>}
-                        </figcaption>
-                      </figure>
+                      <button type="button" key={report.id} className={`photo-card${age.freshness === 'archived' ? ' photo-archived' : ''}`} onClick={() => setLightboxId(report.id)} aria-label={`Otvoriť fotoreport ${report.taken_at}`}>
+                        <img src={report.image_url} alt={`Terén pri vrchu ${peak.name}: ${SURFACES.find((option) => option.value === report.surface_condition)?.label ?? report.surface_condition}`} loading="lazy" />
+                        <span><strong>{SURFACES.find((option) => option.value === report.surface_condition)?.label ?? report.surface_condition}</strong><small>{report.taken_at} · {age.label}</small></span>
+                      </button>
                     );
                   })}
                 </div>
               )}
-              <form className="photo-form" onSubmit={(event) => void submit(event)}>
+              <button type="button" className="add-photo-button" aria-expanded={formOpen} onClick={() => setFormOpen((open) => !open)}>{formOpen ? 'Zavrieť formulár' : '+ Pridať fotoreport'}</button>
+              {formOpen && <form className="photo-form" onSubmit={(event) => void submit(event)}>
                 <h4>Pridať fotoreport</h4>
                 <small>Ak fotografia obsahuje EXIF, uložíme k fotoreportu aj dátum a GPS polohu záberu.</small>
                 <label>
@@ -153,7 +149,16 @@ export function PhotoReportsSection({ peak, onUploaded }: { peak: PeakRow; onUpl
                 {error && <p role="alert">{error}</p>}
                 {message && <p role="status">{message}</p>}
                 <button type="submit" disabled={busy}>{busy ? 'Nahrávam…' : 'Odoslať fotoreport'}</button>
-              </form>
+              </form>}
+              {lightboxId && (() => {
+                const report = displayed.find((item) => item.id === lightboxId);
+                if (!report) return null;
+                const age = evaluatePhotoAge(report.taken_at_exact ?? report.taken_at);
+                return <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label="Detail fotoreportu" onClick={() => setLightboxId(null)}>
+                  <button type="button" className="lightbox-close" aria-label="Zavrieť fotografiu" onClick={() => setLightboxId(null)}>×</button>
+                  <figure onClick={(event) => event.stopPropagation()}><img src={report.image_url} alt={`Terén pri vrchu ${peak.name}`} /><figcaption><strong>{report.taken_at} · {age.label}</strong><span>{SURFACES.find((option) => option.value === report.surface_condition)?.label ?? report.surface_condition}</span>{report.note && <p>{report.note}</p>}{report.recommended_gear.length > 0 && <small>Označenia: {report.recommended_gear.join(', ')}</small>}</figcaption></figure>
+                </div>;
+              })()}
             </>
           );
         }}
