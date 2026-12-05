@@ -4,7 +4,13 @@
  * allowed values must match the database exactly.
  */
 
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
 
 /** Mirrors the CHECK constraint on photo_reports.surface_condition. */
 export type SurfaceCondition =
@@ -15,11 +21,20 @@ export type SurfaceCondition =
   | 'ice'
   | 'mixed';
 
+/** Mirrors the CHECK constraint on peaks.exposure_tier. */
+export type ExposureTier = 'forest' | 'ridge' | 'alpine';
+
+/** Mirrors the CHECK constraint on weather_snapshots.cloud_position. */
+export type CloudPosition = 'clear' | 'above_clouds' | 'in_clouds' | 'below_clouds' | 'uncertain';
+
+/** Mirrors the CHECK constraint on sync_runs.status. */
+export type SyncRunStatus = 'running' | 'success' | 'partial' | 'failed';
+
 // -----------------------------------------------------------------------------
 // peaks
 // -----------------------------------------------------------------------------
 
-export interface PeakRow {
+export type PeakRow = {
   id: string;
   slug: string;
   name: string;
@@ -36,11 +51,17 @@ export interface PeakRow {
   seasonal_closure_start: string | null;
   seasonal_closure_end: string | null;
   seasonal_closure_note: string | null;
+  region: string | null;
+  exposure_tier: ExposureTier;
+  trailhead_name: string | null;
+  trailhead_lat: number | null;
+  trailhead_lon: number | null;
+  temporary_closure_note: string | null;
   created_at: string;
   updated_at: string;
-}
+};
 
-export interface PeakInsert {
+export type PeakInsert = {
   id?: string;
   slug: string;
   name: string;
@@ -56,9 +77,15 @@ export interface PeakInsert {
   seasonal_closure_start?: string | null;
   seasonal_closure_end?: string | null;
   seasonal_closure_note?: string | null;
+  region?: string | null;
+  exposure_tier?: ExposureTier;
+  trailhead_name?: string | null;
+  trailhead_lat?: number | null;
+  trailhead_lon?: number | null;
+  temporary_closure_note?: string | null;
   created_at?: string;
   updated_at?: string;
-}
+};
 
 export type PeakUpdate = Partial<PeakInsert>;
 
@@ -66,7 +93,7 @@ export type PeakUpdate = Partial<PeakInsert>;
 // weather_snapshots
 // -----------------------------------------------------------------------------
 
-export interface WeatherSnapshotRow {
+export type WeatherSnapshotRow = {
   id: string;
   peak_id: string;
   /** 'YYYY-MM-DD' */
@@ -85,9 +112,12 @@ export interface WeatherSnapshotRow {
   model_agreement_index: number | null;
   source_models: string[];
   raw_payload: Json | null;
-}
+  temp_inversion: boolean | null;
+  cloud_position: CloudPosition | null;
+  inversion_confidence: number | null;
+};
 
-export interface WeatherSnapshotInsert {
+export type WeatherSnapshotInsert = {
   id?: string;
   peak_id: string;
   forecast_date: string;
@@ -104,7 +134,10 @@ export interface WeatherSnapshotInsert {
   model_agreement_index?: number | null;
   source_models?: string[];
   raw_payload?: Json | null;
-}
+  temp_inversion?: boolean | null;
+  cloud_position?: CloudPosition | null;
+  inversion_confidence?: number | null;
+};
 
 export type WeatherSnapshotUpdate = Partial<WeatherSnapshotInsert>;
 
@@ -112,7 +145,7 @@ export type WeatherSnapshotUpdate = Partial<WeatherSnapshotInsert>;
 // photo_reports
 // -----------------------------------------------------------------------------
 
-export interface PhotoReportRow {
+export type PhotoReportRow = {
   id: string;
   peak_id: string;
   image_path: string;
@@ -126,13 +159,17 @@ export interface PhotoReportRow {
   author_name: string;
   is_approved: boolean;
   created_at: string;
-}
+  /** Exact EXIF timestamp, when available. */
+  taken_at_exact: string | null;
+  exif_lat: number | null;
+  exif_lon: number | null;
+};
 
 /**
  * Note: the RLS insert policy only allows rows with is_approved = true
  * (the column default), so clients should not set it to false.
  */
-export interface PhotoReportInsert {
+export type PhotoReportInsert = {
   id?: string;
   peak_id: string;
   image_path: string;
@@ -145,7 +182,10 @@ export interface PhotoReportInsert {
   author_name?: string;
   is_approved?: boolean;
   created_at?: string;
-}
+  taken_at_exact?: string | null;
+  exif_lat?: number | null;
+  exif_lon?: number | null;
+};
 
 export type PhotoReportUpdate = Partial<PhotoReportInsert>;
 
@@ -153,7 +193,7 @@ export type PhotoReportUpdate = Partial<PhotoReportInsert>;
 // webcams
 // -----------------------------------------------------------------------------
 
-export interface WebcamRow {
+export type WebcamRow = {
   id: string;
   peak_id: string;
   name: string;
@@ -163,9 +203,9 @@ export interface WebcamRow {
   elevation_m: number | null;
   is_active: boolean;
   created_at: string;
-}
+};
 
-export interface WebcamInsert {
+export type WebcamInsert = {
   id?: string;
   peak_id: string;
   name: string;
@@ -175,15 +215,41 @@ export interface WebcamInsert {
   elevation_m?: number | null;
   is_active?: boolean;
   created_at?: string;
-}
+};
 
 export type WebcamUpdate = Partial<WebcamInsert>;
+
+// -----------------------------------------------------------------------------
+// sync_runs
+// -----------------------------------------------------------------------------
+
+export type SyncRunRow = {
+  id: string;
+  started_at: string;
+  finished_at: string | null;
+  status: SyncRunStatus;
+  peaks_total: number;
+  peaks_succeeded: number;
+  error_summary: string | null;
+};
+
+export type SyncRunInsert = {
+  id?: string;
+  started_at?: string;
+  finished_at?: string | null;
+  status?: SyncRunStatus;
+  peaks_total?: number;
+  peaks_succeeded?: number;
+  error_summary?: string | null;
+};
+
+export type SyncRunUpdate = Partial<SyncRunInsert>;
 
 // -----------------------------------------------------------------------------
 // Database generic for supabase-js (createClient<Database>)
 // -----------------------------------------------------------------------------
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       peaks: {
@@ -234,10 +300,16 @@ export interface Database {
           },
         ];
       };
+      sync_runs: {
+        Row: SyncRunRow;
+        Insert: SyncRunInsert;
+        Update: SyncRunUpdate;
+        Relationships: [];
+      };
     };
     Views: Record<string, never>;
     Functions: Record<string, never>;
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };
-}
+};

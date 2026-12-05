@@ -13,7 +13,12 @@
     "distance_km": 14.0,
     "seasonal_closure_start": "11-01",
     "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: turistické chodníky nad Chatou pod Rysmi sú zatvorené od 1. novembra do 14. júna."
+    "seasonal_closure_note": "Sezónna uzávera TANAP: turistické chodníky nad Chatou pod Rysmi sú zatvorené od 1. novembra do 14. júna.",
+    "region": "Prešovský kraj",
+    "exposure_tier": "alpine",
+    "trailhead_name": "Popradské pleso",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "krivan",
@@ -29,7 +34,12 @@
     "distance_km": 12.0,
     "seasonal_closure_start": "11-01",
     "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: chodník nad hornou hranicou lesa je zatvorený od 1. novembra do 14. júna."
+    "seasonal_closure_note": "Sezónna uzávera TANAP: chodník nad hornou hranicou lesa je zatvorený od 1. novembra do 14. júna.",
+    "region": "Prešovský kraj",
+    "exposure_tier": "alpine",
+    "trailhead_name": "Štrbské Pleso",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "slavkovsky-stit",
@@ -45,7 +55,12 @@
     "distance_km": 20.0,
     "seasonal_closure_start": "11-01",
     "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: chodníky nad horskými chatami sú zatvorené od 1. novembra do 14. júna."
+    "seasonal_closure_note": "Sezónna uzávera TANAP: chodníky nad horskými chatami sú zatvorené od 1. novembra do 14. júna.",
+    "region": "Prešovský kraj",
+    "exposure_tier": "alpine",
+    "trailhead_name": "Starý Smokovec",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "predne-solisko",
@@ -61,7 +76,12 @@
     "distance_km": 6.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": "Uzáveru overiť v aktuálnom zozname TANAP pred zverejnením."
+    "seasonal_closure_note": "Uzáveru overiť v aktuálnom zozname TANAP pred zverejnením.",
+    "region": "Prešovský kraj",
+    "exposure_tier": "alpine",
+    "trailhead_name": "Štrbské Pleso",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "velka-svistovka",
@@ -77,7 +97,12 @@
     "distance_km": 14.0,
     "seasonal_closure_start": "11-01",
     "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: chodníky nad Skalnatým plesom sú zatvorené od 1. novembra do 14. júna."
+    "seasonal_closure_note": "Sezónna uzávera TANAP: chodníky nad Skalnatým plesom sú zatvorené od 1. novembra do 14. júna.",
+    "region": "Prešovský kraj",
+    "exposure_tier": "alpine",
+    "trailhead_name": "Tatranská Lomnica",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "ostrva",
@@ -93,7 +118,12 @@
     "distance_km": 5.0,
     "seasonal_closure_start": "11-01",
     "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: chodník je zatvorený od 1. novembra do 14. júna."
+    "seasonal_closure_note": "Sezónna uzávera TANAP: chodník je zatvorený od 1. novembra do 14. júna.",
+    "region": "Prešovský kraj",
+    "exposure_tier": "alpine",
+    "trailhead_name": "Popradské pleso",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "dumbier",
@@ -109,7 +139,12 @@
     "distance_km": 15.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Jasná – Záhradky",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "chopok",
@@ -125,7 +160,12 @@
     "distance_km": 11.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Jasná – Záhradky",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "chabenec",
@@ -141,7 +181,12 @@
     "distance_km": 19.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Jasná – Záhradky",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "kralova-hola",
@@ -157,7 +202,12 @@
     "distance_km": 13.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Banskobystrický kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Telgárt",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "prasiva",
@@ -173,7 +223,12 @@
     "distance_km": 8.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": null,
+    "exposure_tier": "ridge",
+    "trailhead_name": "Čertovica",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "velka-chochula",
@@ -189,7 +244,12 @@
     "distance_km": 11.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": null,
+    "exposure_tier": "ridge",
+    "trailhead_name": "Hiadeľské sedlo",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "velky-rozsutec",
@@ -205,7 +265,12 @@
     "distance_km": 9.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": "Úsek cez Nižné/Vyšné Tiesňavy býva v zime uzavretý – overiť u správy NP Malá Fatra."
+    "seasonal_closure_note": "Úsek cez Nižné/Vyšné Tiesňavy býva v zime uzavretý – overiť u správy NP Malá Fatra.",
+    "region": "Žilinský kraj",
+    "exposure_tier": "alpine",
+    "trailhead_name": "Štefanová",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "maly-rozsutec",
@@ -221,7 +286,12 @@
     "distance_km": 7.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Štefanová",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "velky-kriven",
@@ -237,7 +307,12 @@
     "distance_km": 15.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Vrátna – Štefanová",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "chleb",
@@ -253,7 +328,12 @@
     "distance_km": 11.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Vrátna – Štefanová",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "maly-kriven",
@@ -269,7 +349,12 @@
     "distance_km": 13.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Vrátna – Štefanová",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "stoh",
@@ -285,7 +370,12 @@
     "distance_km": 7.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Štefanová",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "ostredok",
@@ -301,7 +391,12 @@
     "distance_km": 9.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Banskobystrický kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Kráľova studňa",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "krizna",
@@ -317,7 +412,12 @@
     "distance_km": 13.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Banskobystrický kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Staré Hory",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "ploska",
@@ -333,7 +433,12 @@
     "distance_km": 12.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Blatnica – Gaderská dolina",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "velka-luka",
@@ -349,7 +454,12 @@
     "distance_km": 11.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": null,
+    "exposure_tier": "ridge",
+    "trailhead_name": "Staré Hory",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "rakytov",
@@ -365,7 +475,12 @@
     "distance_km": 12.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": null,
+    "exposure_tier": "ridge",
+    "trailhead_name": "Kremnické Bane",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   },
   {
     "slug": "borisov",
@@ -381,6 +496,11 @@
     "distance_km": 12.0,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
-    "seasonal_closure_note": null
+    "seasonal_closure_note": null,
+    "region": "Žilinský kraj",
+    "exposure_tier": "ridge",
+    "trailhead_name": "Necpaly",
+    "trailhead_lat": null,
+    "trailhead_lon": null
   }
 ]

@@ -39,3 +39,29 @@ export function formatLocalTime(instant: Date): string {
 export function daysBetween(from: IsoDate, to: IsoDate): number {
   return Math.round((parseIsoDate(to).getTime() - parseIsoDate(from).getTime()) / DAY_MS);
 }
+
+export function addDays(date: IsoDate, days: number): IsoDate {
+  return new Date(parseIsoDate(date).getTime() + days * DAY_MS).toISOString().slice(0, 10);
+}
+
+/** E.g. "sobota 5. 12." */
+export function formatDayLabel(date: IsoDate): string {
+  return new Intl.DateTimeFormat('sk-SK', {
+    timeZone: 'UTC',
+    weekday: 'long',
+    day: 'numeric',
+    month: 'numeric',
+  }).format(parseIsoDate(date));
+}
+
+export function formatDate(date: IsoDate): string {
+  return new Intl.DateTimeFormat('sk-SK', { timeZone: 'UTC' }).format(parseIsoDate(date));
+}
+
+export function formatLocalDateTime(instant: Date): string {
+  return new Intl.DateTimeFormat('sk-SK', {
+    timeZone: APP_TIME_ZONE,
+    dateStyle: 'short',
+    timeStyle: 'short',
+  }).format(instant);
+}

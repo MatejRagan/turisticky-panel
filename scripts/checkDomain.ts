@@ -1,7 +1,9 @@
 /** Quick sanity checks for the domain services. Usage: npm run check:domain */
 import assert from 'node:assert/strict';
 import { evaluateClosure } from '../src/services/closureService';
-import { formatLocalTime } from '../src/services/dateUtils';
+import { addDays, formatLocalTime } from '../src/services/dateUtils';
+import { parseModelDetails } from '../src/services/modelDetailService';
+import { windChillC } from '../src/services/weatherInsightsService';
 import { calculateLatestStart } from '../src/services/latestStartService';
 import { evaluatePhotoAge } from '../src/services/photoAgeService';
 
@@ -32,10 +34,18 @@ assert.equal(evaluateClosure('2026-12-05', '13-01', '06-14').status, 'invalid');
 const now = new Date('2026-12-05T12:00:00Z');
 assert.equal(evaluatePhotoAge('2026-12-02', now).freshness, 'fresh');
 assert.equal(evaluatePhotoAge('2026-12-01', now).freshness, 'recent');
-assert.equal(evaluatePhotoAge('2026-11-21', now).freshness, 'recent');
+assert.equal(evaluatePhotoAge('2026-11-28', now).freshness, 'recent');
+assert.equal(evaluatePhotoAge('2026-11-27', now).freshness, 'old');
+assert.equal(evaluatePhotoAge('2026-11-21', now).freshness, 'old');
 assert.equal(evaluatePhotoAge('2026-11-20', now).freshness, 'archived');
 assert.equal(evaluatePhotoAge('2026-12-04T23:30:00Z', now).ageDays, 0); // already 5 Dec in Slovakia
 assert.equal(evaluatePhotoAge('2026-12-06', now).freshness, 'unknown');
 assert.equal(evaluatePhotoAge(null, now).showWarning, true);
+
+assert.equal(addDays('2026-12-31', 1), '2027-01-01');
+assert.equal(windChillC(-10, 30), -19.5);
+assert.equal(windChillC(15, 30), null);
+assert.deepEqual(parseModelDetails(null), []);
+assert.equal(parseModelDetails({ models: { gfs_seamless: { wind_max: 12, snow: 'x' } } })[0]?.values.wind_max, 12);
 
 console.log('OK: all domain checks passed.');

@@ -1,8 +1,9 @@
 import type { PhotoAge } from '../types/domain';
 import { daysBetween, toLocalIsoDate } from './dateUtils';
 
-/** Up to this age a report counts as fresh (green). */
+/** Traffic light thresholds from PROJECT_SPEC.md, section 4.C. */
 export const FRESH_MAX_DAYS = 3;
+export const RECENT_MAX_DAYS = 7;
 /** Older reports are archived and shown with a warning. */
 export const ARCHIVE_AFTER_DAYS = 14;
 
@@ -41,8 +42,11 @@ export function evaluatePhotoAge(takenAt: string | null, now: Date = new Date())
   if (ageDays <= FRESH_MAX_DAYS) {
     return { freshness: 'fresh', ageDays, showWarning: false, label: describeAge(ageDays) };
   }
-  if (ageDays <= ARCHIVE_AFTER_DAYS) {
+  if (ageDays <= RECENT_MAX_DAYS) {
     return { freshness: 'recent', ageDays, showWarning: false, label: describeAge(ageDays) };
+  }
+  if (ageDays <= ARCHIVE_AFTER_DAYS) {
+    return { freshness: 'old', ageDays, showWarning: false, label: describeAge(ageDays) };
   }
   return {
     freshness: 'archived',

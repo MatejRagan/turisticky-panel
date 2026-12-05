@@ -16,6 +16,7 @@ import 'dotenv/config';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createClient } from '@supabase/supabase-js';
+import type { Database, ExposureTier } from '../src/types/database';
 
 interface PeakSeed {
   slug: string;
@@ -32,10 +33,16 @@ interface PeakSeed {
   seasonal_closure_start: string | null;
   seasonal_closure_end: string | null;
   seasonal_closure_note: string | null;
+  region: string | null;
+  exposure_tier: ExposureTier;
+  trailhead_name: string | null;
+  trailhead_lat: number | null;
+  trailhead_lon: number | null;
 }
 
 const SEED_FILE = fileURLToPath(new URL('../src/data/peaks-seed.json', import.meta.url));
 const MM_DD = /^\d{2}-\d{2}$/;
+const EXPOSURE_TIERS: readonly ExposureTier[] = ['forest', 'ridge', 'alpine'];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -114,6 +121,33 @@ function validateRow(row: unknown, index: number): string[] {
     problems.push(`${label}: "seasonal_closure_note" must be a string or null`);
   }
 
+  for (const key of ['region', 'trailhead_name']) {
+    const v = row[key];
+    if (v !== null && (typeof v !== 'string' || v.trim().length === 0)) {
+      problems.push(`${label}: "${key}" must be a non-empty string or null`);
+    }
+  }
+  if (!EXPOSURE_TIERS.some((tier) => tier === row.exposure_tier)) {
+    problems.push(`${label}: "exposure_tier" must be one of ${EXPOSURE_TIERS.join(', ')}`);
+  }
+
+  const optionalCoordinate = (key: string, limit: number): void => {
+    const v = row[key];
+    if (v !== null && (typeof v !== 'number' || !(Math.abs(v) <= limit))) {
+      problems.push(`${label}: "${key}" must be null or a number within ±${limit}`);
+    }
+  };
+  optionalCoordinate('trailhead_lat', 90);
+  optionalCoordinate('trailhead_lon', 180);
+  if ((row.trailhead_lat === null) !== (row.trailhead_lon === null)) {
+    problems.push(`${label}: trailhead_lat and trailhead_lon must both be set or both null`);
+  }
+
+  // Managed directly in Supabase; seeding it would overwrite a live closure.
+  if ('temporary_closure_note' in row) {
+    problems.push(`${label}: "temporary_closure_note" must not be part of the seed file`);
+  }
+
   return problems;
 }
 
@@ -153,7 +187,7 @@ async function main(): Promise<void> {
   const peaks = await loadSeed();
   console.log(`Loaded and validated ${peaks.length} peaks from seed file.`);
 
-  const supabase = createClient(url, serviceKey, {
+  const supabase = createClient<Database>(url, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
 
