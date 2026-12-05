@@ -19,11 +19,12 @@ type ModelId = (typeof MODELS)[number];
 const TIMEZONE = 'Europe/Bratislava';
 const FORECAST_DAYS = 7;
 const INVERSION_DAYS = 4;
-const POINTS_PER_BATCH = 20;
-const MAX_CONCURRENT_REQUESTS = 2;
+const POINTS_PER_BATCH = 24;
+const MAX_CONCURRENT_REQUESTS = 1;
 const MAX_ATTEMPTS = 3;
 const REQUEST_TIMEOUT_MS = 20_000;
-const REQUEST_DELAY_MS = 250;
+const REQUEST_DELAY_MS = 1_000;
+const BATCH_DELAY_MS = 500;
 const SEED_FILE = fileURLToPath(new URL('../src/data/peaks-seed.json', import.meta.url));
 
 const DAILY_VARIABLES = [
@@ -57,6 +58,8 @@ interface PeakRef {
   longitude: number;
   peak_elevation_m: number;
   valley_elevation_m: number;
+  valley_lat: number | null;
+  valley_lon: number | null;
 }
 
 interface LocationPoint {
@@ -243,7 +246,7 @@ function splitPeakBatches(peaks: PeakRef[]): PeakRef[][] {
 function buildPoints(peaks: PeakRef[]): LocationPoint[] {
   return peaks.flatMap((peak) => [
     { peak, kind: 'peak' as const, elevation: peak.peak_elevation_m },
-    { peak, kind: 'valley' as const, elevation: peak.valley_elevation_m },
+    { peak: { ...peak, latitude: peak.valley_lat ?? peak.latitude, longitude: peak.valley_lon ?? peak.longitude }, kind: 'valley' as const, elevation: peak.valley_elevation_m },
   ]);
 }
 
@@ -619,6 +622,8 @@ async function runProbe(): Promise<void> {
     longitude: 20.0881,
     peak_elevation_m: 2503,
     valley_elevation_m: 1494,
+    valley_lat: null,
+    valley_lon: null,
   };
   const points = buildPoints([sample]);
   console.log(`Checking ${points.length} locations per request: multi-coordinate and elevation support.`);
@@ -694,7 +699,10 @@ function isPeakRef(value: unknown): value is PeakRef {
     typeof value.latitude === 'number' &&
     typeof value.longitude === 'number' &&
     typeof value.peak_elevation_m === 'number' &&
-    typeof value.valley_elevation_m === 'number'
+    typeof value.valley_elevation_m === 'number' &&
+    (value.valley_lat === null || typeof value.valley_lat === 'number') &&
+    (value.valley_lon === null || typeof value.valley_lon === 'number') &&
+    ((value.valley_lat === null) === (value.valley_lon === null))
   );
 }
 
@@ -708,6 +716,8 @@ async function loadSeedPeaks(): Promise<PeakRef[]> {
     longitude: peak.longitude,
     peak_elevation_m: peak.peak_elevation_m,
     valley_elevation_m: peak.valley_elevation_m,
+    valley_lat: typeof peak.valley_lat === 'number' ? peak.valley_lat : null,
+    valley_lon: typeof peak.valley_lon === 'number' ? peak.valley_lon : null,
   }));
   if (!peaks.every(isPeakRef)) throw new Error('peaks-seed.json contains invalid peak coordinates or elevations');
   return peaks;
@@ -722,7 +732,7 @@ async function loadDatabase(): Promise<{
   });
   const { data, error } = await supabase
     .from('peaks')
-    .select('id, slug, latitude, longitude, peak_elevation_m, valley_elevation_m')
+    .select('id, slug, latitude, longitude, peak_elevation_m, valley_elevation_m, valley_lat, valley_lon')
     .order('slug', { ascending: true });
   if (error) throw new Error(`Loading peaks failed: ${error.message}`);
   if (data.length === 0) throw new Error('Table public.peaks is empty - run "npm run seed:peaks" first.');
@@ -763,14 +773,11 @@ async function runSync(dryRun: boolean): Promise<void> {
   const errors: string[] = [];
   const succeeded = new Set<string>();
   try {
-    const tasks = batches.flatMap((batch, batchIndex) => MODELS.map((model) => ({ batch, batchIndex, model })));
-    const results = await mapConcurrent(tasks, MAX_CONCURRENT_REQUESTS, ({ batch, batchIndex, model }) =>
-      fetchModelBatch(batch, batchIndex, model),
-    );
-
     for (let batchIndex = 0; batchIndex < batches.length; batchIndex += 1) {
       const batch = batches[batchIndex];
-      const batchResults = results.filter((result) => result.batchIndex === batchIndex);
+      const batchResults = await mapConcurrent([...MODELS], MAX_CONCURRENT_REQUESTS, (model) =>
+        fetchModelBatch(batch, batchIndex, model),
+      );
       const byPeak = new Map<string, Map<ModelId, Map<string, DayValues>>>();
       for (const result of batchResults) {
         errors.push(...result.errors);
@@ -800,6 +807,7 @@ async function runSync(dryRun: boolean): Promise<void> {
         `${dryRun ? 'Computed' : 'Processed'} batch ${batchIndex + 1}/${batches.length}: ` +
           `${snapshots.length} snapshot rows from ${batchResults.filter((result) => result.valuesByPeak.size > 0).length}/${MODELS.length} models.`,
       );
+      if (batchIndex < batches.length - 1) await sleep(BATCH_DELAY_MS);
     }
 
     const failures = peaks.length - succeeded.size;

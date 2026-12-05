@@ -9,9 +9,9 @@
     "lint": "oxlint",
     "test": "node --import tsx/esm src/services/decisionEngine.test.ts",
     "preview": "vite preview",
-    "seed:peaks": "tsx scripts/seedPeaks.ts",
-    "sync:weather": "tsx scripts/syncWeather.ts",
-    "check:domain": "tsx scripts/checkDomain.ts"
+    "seed:peaks": "node --import tsx/esm scripts/seedPeaks.ts",
+    "sync:weather": "node --import tsx/esm scripts/syncWeather.ts",
+    "check:domain": "node --import tsx/esm scripts/checkDomain.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

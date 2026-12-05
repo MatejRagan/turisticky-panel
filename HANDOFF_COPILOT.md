@@ -21,11 +21,12 @@
 - `src/components/LatestStartSection.tsx` (oprava lint varovania)
 
 ## 3. Etapa B
-- `scripts/syncWeather.ts` dávkuje najviac 20 súradníc na požiadavku; peak a dolina zostávajú v rovnakej dávke.
+- `scripts/syncWeather.ts` dávkuje najviac 24 súradníc (12 vrchov s referenčnou dolinou) na požiadavku; peak a dolina zostávajú v rovnakej dávke. Má najviac jednu súbežnú požiadavku, 1 s pauzu medzi HTTP volaniami a 500 ms medzi dávkami.
 - Modely sa spracúvajú oddelene s obmedzenou paralelizáciou, timeoutom a konečným exponenciálnym retry.
 - `sync_runs` zaznamenáva prechod `running` -> `success | partial | failed`; `error_summary` neobsahuje URL požiadaviek ani tajomstvá.
 - `src/services/inversionService.ts` používa teploty a vlhkosť na hladinách 925/850/700 hPa a oblačnosť pre prvé štyri dni. Pri chýbajúcich alebo rozporných dátach ponechá výsledok neistý.
-- Seed dataset obsahuje 34 vrchov; nové záznamy sa nasadia spustením `npm run seed:peaks`.
+- Seed dataset obsahuje 85 vrchov; po migráciách 002 a 003 sa záznamy nasadia spustením `npm run seed:peaks`.
+- Migrácia 003 pridáva dvojicu voliteľných `peaks.valley_lat` / `peaks.valley_lon`; sync používa tieto súradnice pri vzorkovaní doliny a staršie záznamy bez nich zachovávajú doterajší fallback na súradnice vrchu.
 
 ## 4. Etapa C
 - `src/services/weatherService.ts`: `getMapWeatherSummary(date)` vyberá len deväť mapových polí, explicitne bez `raw_payload`.
@@ -55,5 +56,11 @@ kód a komentáre anglicky. Schéma `supabase/schema.sql` je zdroj pravdy; iba s
 migrácie. `SUPABASE_SERVICE_ROLE_KEY` len v Node skriptoch a GitHub Secrets. Pracuj na vetve `dev`.
 
 Etapa D je hotová. Nasleduje Fáza 5 – finálny mobilný dizajn a UX, až po samostatnom schválení.
-Pred produkčným vydaním ešte treba overiť na reálnom Supabase projekte migráciu 002, seed 34 vrchov,
+Pred produkčným vydaním ešte treba overiť na reálnom Supabase projekte migrácie 002 a 003, seed 85 vrchov,
 bucket/RLS a end-to-end upload fotky; tieto vzdialené dáta neboli z lokálneho workspace menené.
+
+## 7. Rozšírenie katalógu a budúce úlohy
+- Katalóg bol rozšírený na 85 vrchov. Po doplnení súradníc doliny aplikovať migráciu 003 a znovu nasadiť seed pred spustením weather syncu.
+- Overenie `npm run sync:weather -- --dry-run` so sieťovým prístupom spracovalo všetkých 85 vrchov v 8 dávkach (84 snapshotov v prvých siedmich dávkach a 7 v poslednej), bez 429 a bez databázového zápisu.
+- Pre dodržanie horného limitu 85 (zo všetkých navrhnutých nových bodov by ich bolo 91) zostali na neskoršie doplnenie Kopské sedlo, Kláštorisko, Marhát, Žibrid, Vršatec a Zádielska planina.
+- Budúca úloha pre rozhodovací semafor: „Pre dáta staršie ako 12 h a mladšie ako 48 h nezobrazovať `unknown`, ale ponechať vypočítaný semafor s výkričníkom / upozornením na staršiu predpoveď (> 12 h); `unknown` až nad 48 h alebo pri chýbajúcich dátach.“

@@ -372,12 +372,13 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
             <strong>{peak.name}</strong> · {peak.peak_elevation_m.toLocaleString('sk-SK')} m · {temperatureLabel(temperature)}
           </Tooltip>;
 
-          if (zoom >= 10) {
+          if (zoom >= 11) {
             return (
               <Marker
                 key={peak.id}
                 position={[peak.latitude, peak.longitude]}
                 icon={peakIcon(status, temperature, selected)}
+                zIndexOffset={peak.id === selectedPeak?.id ? 1000 : 0}
                 eventHandlers={{
                   click: () => selectPeak(peak),
                   mouseover: () => setHoveredPeakId(peak.id),

@@ -66,8 +66,8 @@ function WeatherHero({ peak, weather }: { peak: PeakRow; weather: WeatherSnapsho
     <section className="weather-hero glass-tile" aria-label="Porovnanie vrcholu a doliny">
       <div className="tile-heading"><div><small>PREDPOVEĎ · {weather ? formatDayLabel(weather.forecast_date as IsoDate) : 'bez dát'}</small><h3>Vrchol vs. dolina</h3></div><span className="weather-source">Open-Meteo</span></div>
       <div className="weather-columns">
-        <div className="weather-column"><span className="weather-place">Vrchol <small>{peak.peak_elevation_m} m</small></span><strong className="hero-temp">{temperature(weather?.temp_peak_min_c ?? null)}</strong><dl><div><dt>Pocitovo</dt><dd>{temperature(peakFeels)}</dd></div><div><dt>Vietor / nárazy</dt><dd>{wind(weather?.wind_speed_max_kmh ?? null, weather?.wind_gust_max_kmh ?? null)}</dd></div></dl></div>
-        <div className="weather-column"><span className="weather-place">Dolina <small>{peak.valley_elevation_m} m</small></span><strong className="hero-temp">{temperature(weather?.temp_valley_min_c ?? null)}</strong><dl><div><dt>Pocitovo</dt><dd>{temperature(valleyFeels)}</dd></div><div><dt>Vietor / nárazy</dt><dd>Nie sú dostupné</dd></div></dl></div>
+        <div className="weather-column"><span className="weather-place">Vrchol <small>{peak.peak_elevation_m} m</small></span><strong className="hero-temp">{temperature(weather?.temp_peak_min_c ?? null)}</strong><dl><div><dt>Pocitovo</dt><dd>{temperature(peakFeels)}</dd></div><div><dt>Vietor</dt><dd>{wind(weather?.wind_speed_max_kmh ?? null, weather?.wind_gust_max_kmh ?? null)}</dd></div></dl></div>
+        <div className="weather-column"><span className="weather-place">Dolina <small>{peak.valley_elevation_m} m</small></span><strong className="hero-temp">{temperature(weather?.temp_valley_min_c ?? null)}</strong><dl><div><dt>Pocitovo</dt><dd>{temperature(valleyFeels)}</dd></div><div><dt>Vietor</dt><dd>Nie je dostupný</dd></div></dl></div>
       </div>
       {weather && <small className="weather-updated">Aktualizované {new Date(weather.fetched_at).toLocaleString('sk-SK')}</small>}
     </section>
@@ -90,7 +90,7 @@ export function PeakPanel({ peak, date, decision, onPhotoUploaded }: {
   return (
     <article className="peak-detail" aria-labelledby="peak-heading">
       <header className="peak-detail-header">
-        <div className="peak-detail-title"><small>{peak.mountain_range} · {formatDayLabel(date)}</small><h2 id="peak-heading">{peak.name}</h2><p>{peak.peak_elevation_m.toLocaleString('sk-SK')} m n. m. <span>·</span> {peak.region ?? peak.mountain_range}</p></div>
+        <div className="peak-detail-title"><small>{peak.mountain_range} <span className="peak-detail-date">· {formatDayLabel(date)}</span></small><h2 id="peak-heading">{peak.name}</h2><p>{peak.peak_elevation_m.toLocaleString('sk-SK')} m n. m. <span>·</span> {peak.region ?? peak.mountain_range}</p></div>
         {decision && <span className={`decision-badge decision-${decision.status}`}><i />{STATUS_LABELS[decision.status]}</span>}
         {decision && <p className="decision-verdict">{decision.reasons[0] ?? STATUS_LABELS[decision.status]}</p>}
       </header>
