@@ -24,6 +24,8 @@ interface PeakSeed {
   mountain_range: string;
   peak_elevation_m: number;
   valley_elevation_m: number;
+  valley_lat: number | null;
+  valley_lon: number | null;
   latitude: number;
   longitude: number;
   starting_point_name: string;
@@ -96,6 +98,17 @@ function validateRow(row: unknown, index: number): string[] {
   const valley = requireInt('valley_elevation_m', 0);
   if (peak !== null && valley !== null && valley >= peak) {
     problems.push(`${label}: valley_elevation_m must be < peak_elevation_m`);
+  }
+  const optionalValleyCoordinate = (key: 'valley_lat' | 'valley_lon', limit: number): void => {
+    const value = row[key];
+    if (value !== null && (typeof value !== 'number' || !(Math.abs(value) <= limit))) {
+      problems.push(`${label}: "${key}" must be null or a number within ±${limit}`);
+    }
+  };
+  optionalValleyCoordinate('valley_lat', 90);
+  optionalValleyCoordinate('valley_lon', 180);
+  if ((row.valley_lat === null) !== (row.valley_lon === null)) {
+    problems.push(`${label}: valley_lat and valley_lon must both be set or both null`);
   }
 
   const lat = requireNumber('latitude');
@@ -181,6 +194,12 @@ function requireEnv(name: string): string {
 }
 
 async function main(): Promise<void> {
+  if (process.argv.includes('--validate-only')) {
+    const peaks = await loadSeed();
+    console.log(`Validated ${peaks.length} peak rows; no database writes requested.`);
+    return;
+  }
+
   const url = requireEnv('VITE_SUPABASE_URL');
   const serviceKey = requireEnv('SUPABASE_SERVICE_ROLE_KEY');
 

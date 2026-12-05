@@ -1,53 +1,32 @@
-import { useMemo } from 'react';
-import { PeakNavigation } from './components/PeakNavigation';
-import { AsyncContent } from './components/AsyncContent';
-import { PeakPanel } from './components/PeakPanel';
+import { Suspense, lazy, useMemo } from 'react';
 import { useAsync } from './hooks/useAsync';
 import { useSelection } from './hooks/useSelection';
 import { getAllPeaks } from './services/peaksService';
 import { getSelectableDates } from './services/selectionService';
+import { getDefaultForecastDate } from './services/decisionEngine';
+
+const MapPage = lazy(() => import('./components/MapPage').then((module) => ({ default: module.MapPage })));
+const EMPTY_PEAKS: Awaited<ReturnType<typeof getAllPeaks>> = [];
 
 function App() {
   const dates = useMemo(() => getSelectableDates(), []);
-  const [selection, select] = useSelection(dates);
+  const defaultDate = useMemo(() => getDefaultForecastDate(), []);
+  const [selection, select] = useSelection(dates, defaultDate);
   const { state, reload } = useAsync(getAllPeaks);
+  const peaks = state.status === 'ready' ? state.data : EMPTY_PEAKS;
 
   return (
-    <>
-      <header>
-        <h1>Rozhodovací panel pred túrou</h1>
-      </header>
-      <main>
-        <AsyncContent state={state} onRetry={reload}>
-          {(peaks) => {
-            if (peaks.length === 0) return <p>Zoznam vrchov je prázdny.</p>;
-            const peak = peaks.find((item) => item.slug === selection.peakSlug);
-            return (
-              <>
-                <PeakNavigation peaks={peaks} dates={dates} selection={selection} onSelect={select} />
-                {peak ? (
-                  <PeakPanel peak={peak} date={selection.date} />
-                ) : (
-                  <p>Vyber vrch a dátum.</p>
-                )}
-              </>
-            );
-          }}
-        </AsyncContent>
-      </main>
-      <footer>
-        <p>
-          <small>
-            Údaje sú orientačné a nenahrádzajú vlastný úsudok. Pred túrou si over výstrahy HZS a
-            uzávery chodníkov. Počasie:{' '}
-            <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
-              Open-Meteo.com
-            </a>{' '}
-            (CC BY 4.0).
-          </small>
-        </p>
-      </footer>
-    </>
+    <Suspense fallback={<p role="status">Načítavam mapu…</p>}>
+      <MapPage
+        peaks={peaks}
+        catalogLoading={state.status === 'loading'}
+        catalogError={state.status === 'error' ? state.message : null}
+        onRetryPeaks={reload}
+        date={selection.date}
+        peakSlug={selection.peakSlug}
+        onSelect={(peakSlug, date) => select({ peakSlug, date: date ?? selection.date })}
+      />
+    </Suspense>
   );
 }
 

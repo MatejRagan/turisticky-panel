@@ -41,6 +41,8 @@ export type PeakRow = {
   mountain_range: string;
   peak_elevation_m: number;
   valley_elevation_m: number;
+  valley_lat: number | null;
+  valley_lon: number | null;
   latitude: number;
   longitude: number;
   starting_point_name: string;
@@ -68,6 +70,8 @@ export type PeakInsert = {
   mountain_range: string;
   peak_elevation_m: number;
   valley_elevation_m: number;
+  valley_lat?: number | null;
+  valley_lon?: number | null;
   latitude: number;
   longitude: number;
   starting_point_name: string;

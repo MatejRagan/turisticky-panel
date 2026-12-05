@@ -7,18 +7,23 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
+    "test": "node --import tsx/esm src/services/decisionEngine.test.ts",
     "preview": "vite preview",
-    "seed:peaks": "tsx scripts/seedPeaks.ts",
-    "sync:weather": "tsx scripts/syncWeather.ts",
-    "check:domain": "tsx scripts/checkDomain.ts"
+    "seed:peaks": "node --import tsx/esm scripts/seedPeaks.ts",
+    "sync:weather": "node --import tsx/esm scripts/syncWeather.ts",
+    "check:domain": "node --import tsx/esm scripts/checkDomain.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
+    "exifr": "^7.1.3",
+    "leaflet": "^1.9.4",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
     "suncalc": "^2.1.4"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

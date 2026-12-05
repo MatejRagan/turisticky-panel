@@ -17,6 +17,10 @@ create table if not exists public.peaks (
   mountain_range text not null,
   peak_elevation_m integer not null check (peak_elevation_m > 0),
   valley_elevation_m integer not null check (valley_elevation_m >= 0 and valley_elevation_m < peak_elevation_m),
+  valley_lat double precision check (valley_lat between -90 and 90),
+  valley_lon double precision check (valley_lon between -180 and 180),
+  constraint peaks_valley_coordinates_pair_check
+    check ((valley_lat is null) = (valley_lon is null)),
   latitude double precision not null check (latitude between -90 and 90),
   longitude double precision not null check (longitude between -180 and 180),
   starting_point_name text not null,

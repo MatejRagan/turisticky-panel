@@ -44,6 +44,21 @@ function Forecast({ peak, weather }: { peak: PeakRow; weather: WeatherSnapshotRo
         </table>
       </div>
       <dl>
+        <dt>Inverzia</dt>
+        <dd>
+          {weather.temp_inversion === null
+            ? 'Údaje nestačia na spoľahlivé určenie.'
+            : weather.temp_inversion ? 'Teplotná inverzia je pravdepodobná.' : 'Teplotná inverzia sa nepotvrdila.'}
+          {' · '}{weather.inversion_confidence === null ? 'istota neznáma' : `istota ${weather.inversion_confidence}%`}
+        </dd>
+        <dt>Poloha voči oblačnosti</dt>
+        <dd>{{
+          clear: 'Jasno',
+          above_clouds: 'Vrchol je pravdepodobne nad oblačnosťou',
+          in_clouds: 'Vrchol môže byť v oblačnosti',
+          below_clouds: 'Vrchol je pravdepodobne pod oblačnosťou',
+          uncertain: 'Poloha oblačnosti je neistá',
+        }[weather.cloud_position ?? 'uncertain']}</dd>
         <dt>Pocitová teplota na vrchu (orientačne najhorší prípad)</dt>
         <dd>{felt === null ? 'neuplatňuje sa' : value(felt, '°C')}</dd>
         <dt>Vietor / nárazy na vrchu</dt>

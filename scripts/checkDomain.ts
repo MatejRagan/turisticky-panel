@@ -6,6 +6,7 @@ import { parseModelDetails } from '../src/services/modelDetailService';
 import { windChillC } from '../src/services/weatherInsightsService';
 import { calculateLatestStart } from '../src/services/latestStartService';
 import { evaluatePhotoAge } from '../src/services/photoAgeService';
+import { evaluateInversion, type InversionInput } from '../src/services/inversionService';
 
 const rysy = { latitude: 49.1795, longitude: 20.0881, ascentMinutes: 240, descentMinutes: 180 };
 
@@ -47,5 +48,78 @@ assert.equal(windChillC(-10, 30), -19.5);
 assert.equal(windChillC(15, 30), null);
 assert.deepEqual(parseModelDetails(null), []);
 assert.equal(parseModelDetails({ models: { gfs_seamless: { wind_max: 12, snow: 'x' } } })[0]?.values.wind_max, 12);
+
+const atmosphere: InversionInput = {
+  peakElevationM: 2500,
+  valleyElevationM: 1000,
+  peak: {
+    temperatureC: { '925': 4, '850': -2, '700': -8 },
+    relativeHumidityPct: { '925': 55, '850': 48, '700': 40 },
+  },
+  valley: {
+    temperatureC: { '925': 8, '850': 2, '700': -4 },
+    relativeHumidityPct: { '925': 50, '850': 45, '700': 35 },
+  },
+  cloudCoverPct: { low: 0, mid: 10, high: 5 },
+};
+assert.deepEqual(evaluateInversion(atmosphere), {
+  tempInversion: false,
+  cloudPosition: 'clear',
+  confidence: 85,
+});
+assert.equal(
+  evaluateInversion({
+    ...atmosphere,
+    peak: {
+      ...atmosphere.peak,
+      temperatureC: { '925': -4, '850': 1, '700': -5 },
+    },
+  }).tempInversion,
+  true,
+);
+assert.equal(
+  evaluateInversion({
+    ...atmosphere,
+    peak: {
+      ...atmosphere.peak,
+      temperatureC: { '925': null, '850': null, '700': 2 },
+    },
+  }).tempInversion,
+  null,
+);
+assert.equal(
+  evaluateInversion({
+    ...atmosphere,
+    cloudCoverPct: { low: 80, mid: 50, high: 10 },
+    peak: {
+      ...atmosphere.peak,
+      relativeHumidityPct: { '925': 55, '850': 50, '700': 92 },
+    },
+  }).cloudPosition,
+  'in_clouds',
+);
+assert.equal(
+  evaluateInversion({
+    ...atmosphere,
+    cloudCoverPct: { low: 85, mid: 10, high: 0 },
+    peak: {
+      ...atmosphere.peak,
+      relativeHumidityPct: { '925': 92, '850': 50, '700': 40 },
+    },
+  }).cloudPosition,
+  'above_clouds',
+);
+assert.equal(
+  evaluateInversion({
+    ...atmosphere,
+    peakElevationM: 1800,
+    cloudCoverPct: { low: 10, mid: 80, high: 0 },
+    peak: {
+      ...atmosphere.peak,
+      relativeHumidityPct: { '925': 40, '850': 50, '700': 92 },
+    },
+  }).cloudPosition,
+  'below_clouds',
+);
 
 console.log('OK: all domain checks passed.');
