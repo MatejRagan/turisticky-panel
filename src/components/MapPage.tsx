@@ -14,6 +14,7 @@ import { getMapWeatherSummary } from '../services/weatherService';
 import type { MapWeatherSummary } from '../services/weatherService';
 import { PeakPanel } from './PeakPanel';
 import { AsyncContent } from './AsyncContent';
+import { PeakSearchBox } from './PeakSearchBox';
 
 type TileProvider = 'mapy' | 'opentopo' | 'freemap';
 
@@ -84,6 +85,16 @@ function FitSlovakia({ points }: { points: [number, number][] }) {
   return null;
 }
 
+function FlyToPeak({ peak }: { peak: PeakRow | null }) {
+  const map = useMap();
+  useEffect(() => {
+    if (!peak) return;
+    const zoom = Math.min(13, Math.max(11, map.getZoom()));
+    map.flyTo([peak.latitude, peak.longitude], zoom, { duration: 1.1, easeLinearity: 0.25 });
+  }, [map, peak]);
+  return null;
+}
+
 function dayName(index: number): string {
   return ['Dnes', 'Zajtra', '+2 dni'][index];
 }
@@ -106,6 +117,11 @@ export function MapPage({ peaks, date, peakSlug, onSelect }: {
   const selectedDecision = state.status === 'ready' && selectedPeak
     ? state.data.collection.features.find((feature) => feature.properties.id === selectedPeak.id)?.properties.decision
     : undefined;
+  const decisions = useMemo(() => new Map(
+    state.status === 'ready'
+      ? state.data.collection.features.map((feature) => [feature.properties.id, feature.properties.decision])
+      : [],
+  ), [state]);
 
   const mapyUrl = MAPY_KEY
     ? `https://api.mapy.com/v1/maptiles/outdoor/256/{z}/{x}/{y}?apikey=${encodeURIComponent(MAPY_KEY)}&lang=sk`
@@ -137,6 +153,8 @@ export function MapPage({ peaks, date, peakSlug, onSelect }: {
             },
           } : undefined}
         />
+        <FitSlovakia points={points} />
+        <FlyToPeak peak={selectedPeak} />
         <AsyncContent state={state} onRetry={reload}>
           {(data) => {
             const features = data.collection.features.filter((feature) => {
@@ -146,7 +164,6 @@ export function MapPage({ peaks, date, peakSlug, onSelect }: {
             });
             return (
               <>
-                <FitSlovakia points={points} />
                 {features.map((feature) => (
                   <CircleMarker
                     key={feature.properties.id}
@@ -169,6 +186,7 @@ export function MapPage({ peaks, date, peakSlug, onSelect }: {
 
       <header className="map-toolbar">
         <h1>Rozhodovací panel pred túrou</h1>
+        <PeakSearchBox peaks={peaks} decisions={decisions} onChoose={(peak) => onSelect(peak.slug)} />
         <label>
           Mapa
           <select value={provider} onChange={(event) => { setTileError(''); setProvider(event.target.value as TileProvider); }}>
