@@ -9,12 +9,14 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "seed:peaks": "tsx scripts/seedPeaks.ts",
-    "sync:weather": "tsx scripts/syncWeather.ts"
+    "sync:weather": "tsx scripts/syncWeather.ts",
+    "check:domain": "tsx scripts/checkDomain.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "suncalc": "^2.1.4"
   },
   "devDependencies": {
     "@types/node": "^24.19.2",
