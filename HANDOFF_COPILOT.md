@@ -10,7 +10,8 @@
 - Etapa B: implementovaný dávkový sync, výpočet inverzie a 10 nových vrchov.
   - [ ] overiť premenné/modely cez `npm run sync:weather -- --probe`
   - [ ] nasadiť 34 vrchov cez `npm run seed:peaks` a spustiť `npm run sync:weather -- --dry-run`
-- Etapy C, D: nezačaté.
+- Etapa C: implementovaná a lokálne overená; pozri nižšie.
+- Etapa D: implementovaná; mapový prototyp a fotoreporty sú v aplikácii, podrobnosti a lokálne overenie nižšie.
 
 ## 2. Zmeny v Etape A
 - `supabase/migrations/002_map_inversion_scaling.sql` (nový), `supabase/schema.sql` (doplnená rovnaká sekcia)
@@ -26,17 +27,33 @@
 - `src/services/inversionService.ts` používa teploty a vlhkosť na hladinách 925/850/700 hPa a oblačnosť pre prvé štyri dni. Pri chýbajúcich alebo rozporných dátach ponechá výsledok neistý.
 - Seed dataset obsahuje 34 vrchov; nové záznamy sa nasadia spustením `npm run seed:peaks`.
 
-## 4. Projektové zásady a ďalšie etapy
+## 4. Etapa C
+- `src/services/weatherService.ts`: `getMapWeatherSummary(date)` vyberá len deväť mapových polí, explicitne bez `raw_payload`.
+- `src/services/decisionEngine.ts`: klientsky verdikt `green | orange | red | closed | unknown`, prahy vetra a nárazov podľa expozície, uzávera má samostatný stav, počasie staršie ako 12 hodín alebo bez kľúčovej teploty, vetra, zrážok či sneženia vracia `unknown`, zimné podmienky odporúčajú mačky, termosku a vrstvy.
+- Ten istý modul poskytuje `getDefaultForecastDate()`: do 15:00 Europe/Bratislava dnes, od 15:00 zajtra.
+- `src/services/mapGeoService.ts`: prevádza vrchy a verdikty na GeoJSON-like `FeatureCollection` bez závislosti od Leafletu.
+- Testy: `npm test` (5 prípadov).
+- Overenie: `npx tsc -b`, `npm run lint`, `npm run build` a `npm test` prešli.
+- Rozhodnutie zohľadňuje aj čerstvosť fotky: bez fotky alebo pri fotke staršej ako 7 dní zhorší inak zelený verdikt na `orange`; pokojné zimné podmienky ostávajú zelené.
+
+## 5. Etapa D
+- `leaflet`, `react-leaflet`, `@types/leaflet` a `exifr` sú nainštalované.
+- Aplikácia sa otvorí na celoobrazovkovej mobile-first mape Slovenska; výber dňa ponúka dnes, zajtra a +2 dni. Predvolený deň rešpektuje hranicu 15:00 Europe/Bratislava.
+- Vrchy sú farebné podľa klientsky vypočítaného verdiktu. Filtre skrývajú chodníky s evidovanou uzáverou/dočasným obmedzením a zobrazujú vrchy nad oblačnosťou.
+- Podklady: Mapy.com Outdoor s API kľúčom, povinným logom a atribúciou; pri chybe automatický fallback na OpenTopoMap. Freemap.sk Outdoor je voliteľná vrstva s atribúciou OSM, Freemap a odkazom na licencie terénnych dát.
+- Klik na vrch otvorí existujúcu kartu rozšírenú o dynamický verdikt, inverziu, polohu voči oblakom, fotoreporty a upload formulár.
+- Upload zmenšuje a konvertuje obrázok na WebP/JPEG prísne pod 2 MB; pred kompresiou extrahuje EXIF dátum a GPS. Presný čas sa uloží do `taken_at_exact`, iba ak EXIF obsahuje časové pásmo; `taken_at` ostáva `date`. Honeypot blokuje odoslanie formulára bez uloženia.
+- Zápis fotografie používa existujúci `terrain-photos` bucket a existujúce RLS politiky. Nové tabuľky ani migrácie netreba; bucket/politiky sú definované v `supabase/schema.sql`.
+- `VITE_MAPY_API_KEY` nie je momentálne v lokálnom `.env`; používateľ ho doplní lokálne. Bez neho je Mapy.com vo výbere vypnutá a fungujú podklady OpenTopoMap/Freemap. `.env` ostáva ignorovaný Gitom.
+- Overenie: `npm test`, `npx tsc -b`, `npm run lint`, `npm run build` prešli. Produkčný build delí mapu a EXIF parser do samostatných chunkov.
+
+## 6. Projektové zásady a ďalšie kroky
 
 Projekt: Vite + React + strict TypeScript (bez `any`) + Supabase + GitHub Actions, rozpočet 0 €.
 Biznis logika v `src/services/`, komponenty v `src/components/`. Texty pre používateľa po slovensky,
 kód a komentáre anglicky. Schéma `supabase/schema.sql` je zdroj pravdy; iba spätne kompatibilné
 migrácie. `SUPABASE_SERVICE_ROLE_KEY` len v Node skriptoch a GitHub Secrets. Pracuj na vetve `dev`.
 
-Ďalšie: C = `getMapWeatherSummary(date)` bez `raw_payload`, `decisionEngine.ts`
-(green | orange | red | closed | unknown; prahy podľa `exposure_tier`; zima bez silného vetra
-a zrážok = green + zimná výbava; dáta staršie ako 12 h = unknown; neukladať do DB; predvolený deň
-do 15:00 Europe/Bratislava dnes, potom zajtra), `mapGeoService.ts`, testy.
-D = Leaflet mapa (Mapy.com Outdoor cez `VITE_MAPY_API_KEY`, fallback OpenTopoMap, voliteľne
-Freemap.sk, atribúcie), filtre, upload fotiek (WebP/JPEG < 2 MB, EXIF, honeypot;
-`taken_at` je date, presný čas ide do `taken_at_exact`). Potom STOP pred Fázou 5 (dizajn).
+Etapa D je hotová. Nasleduje Fáza 5 – finálny mobilný dizajn a UX, až po samostatnom schválení.
+Pred produkčným vydaním ešte treba overiť na reálnom Supabase projekte migráciu 002, seed 34 vrchov,
+bucket/RLS a end-to-end upload fotky; tieto vzdialené dáta neboli z lokálneho workspace menené.

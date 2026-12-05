@@ -10,12 +10,12 @@ export function getSelectableDates(now: Date = new Date()): IsoDate[] {
 }
 
 /** Reads "?vrch=<slug>&datum=<YYYY-MM-DD>"; dates outside the forecast window fall back to today. */
-export function parseSelection(search: string, dates: IsoDate[]): Selection {
+export function parseSelection(search: string, dates: IsoDate[], defaultDate: IsoDate = dates[0]): Selection {
   const params = new URLSearchParams(search);
   const date = params.get('datum');
   return {
     peakSlug: params.get('vrch'),
-    date: date && dates.includes(date) ? date : dates[0],
+    date: date && dates.includes(date) ? date : defaultDate,
   };
 }
 

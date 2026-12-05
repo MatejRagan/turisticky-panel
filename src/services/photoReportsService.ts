@@ -1,5 +1,6 @@
 import { supabase } from './supabaseClient';
 import type { PhotoReportInsert, PhotoReportRow } from '../types/database';
+import { compressPhoto, readPhotoMetadata } from './imageUploadService';
 
 /**
  * Data access for terrain photo reports.
@@ -33,6 +34,23 @@ export async function getPhotoReportsForPeak(
 /** Input for a new report; is_approved is fixed by the service. */
 export type NewPhotoReport = Omit<PhotoReportInsert, 'id' | 'is_approved' | 'created_at'>;
 
+export type PhotoReportSummary = Pick<PhotoReportRow, 'peak_id' | 'taken_at' | 'taken_at_exact'>;
+
+/** Small, recent-first photo projection used to color map markers. */
+export async function getRecentPhotoSummaries(limit = 1000): Promise<PhotoReportSummary[]> {
+  const { data, error } = await supabase
+    .from('photo_reports')
+    .select('peak_id, taken_at, taken_at_exact')
+    .eq('is_approved', true)
+    .order('taken_at', { ascending: false })
+    .limit(limit);
+
+  if (error) {
+    throw new Error(`photoReportsService.getRecentPhotoSummaries failed: ${error.message}`);
+  }
+  return data;
+}
+
 /** Creates a new report row and returns the stored row. */
 export async function createPhotoReport(report: NewPhotoReport): Promise<PhotoReportRow> {
   const { data, error } = await supabase
@@ -45,4 +63,41 @@ export async function createPhotoReport(report: NewPhotoReport): Promise<PhotoRe
     throw new Error(`photoReportsService.createPhotoReport failed: ${error.message}`);
   }
   return data;
+}
+
+export type TerrainPhotoInput = Omit<NewPhotoReport, 'image_path' | 'image_url' | 'taken_at' | 'taken_at_exact' | 'exif_lat' | 'exif_lon'> & {
+  file: File;
+  takenAtFallback: string;
+};
+
+/** Compresses, uploads and records a public terrain photo report. */
+export async function uploadTerrainPhoto(input: TerrainPhotoInput): Promise<PhotoReportRow> {
+  const [file, metadata] = await Promise.all([
+    compressPhoto(input.file),
+    readPhotoMetadata(input.file),
+  ]);
+  const fileExtension = file.type === 'image/webp' ? 'webp' : 'jpg';
+  const imagePath = `${input.peak_id}/${crypto.randomUUID()}.${fileExtension}`;
+  const { error: uploadError } = await supabase.storage
+    .from('terrain-photos')
+    .upload(imagePath, file, { contentType: file.type, upsert: false });
+
+  if (uploadError) {
+    throw new Error(`Fotografiu sa nepodarilo nahrať: ${uploadError.message}`);
+  }
+
+  const { data: publicUrl } = supabase.storage.from('terrain-photos').getPublicUrl(imagePath);
+  return createPhotoReport({
+    peak_id: input.peak_id,
+    image_path: imagePath,
+    image_url: publicUrl.publicUrl,
+    taken_at: metadata.takenAt ?? input.takenAtFallback,
+    taken_at_exact: metadata.takenAtExact,
+    exif_lat: metadata.latitude,
+    exif_lon: metadata.longitude,
+    surface_condition: input.surface_condition,
+    recommended_gear: input.recommended_gear,
+    note: input.note,
+    author_name: input.author_name,
+  });
 }

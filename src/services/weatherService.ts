@@ -1,6 +1,20 @@
 import { supabase } from './supabaseClient';
 import type { WeatherSnapshotRow } from '../types/database';
 
+/** Small projection used by the map; intentionally excludes raw_payload. */
+export type MapWeatherSummary = Pick<
+  WeatherSnapshotRow,
+  | 'peak_id'
+  | 'forecast_date'
+  | 'fetched_at'
+  | 'temp_peak_min_c'
+  | 'wind_speed_max_kmh'
+  | 'wind_gust_max_kmh'
+  | 'precipitation_mm'
+  | 'snowfall_cm'
+  | 'cloud_position'
+>;
+
 /**
  * Read-only access to weather snapshots (written by the sync worker
  * via service_role, see scripts/syncWeather.ts in a later step).
@@ -54,6 +68,21 @@ export async function getWeatherRange(
 
   if (error) {
     throw new Error(`weatherService.getWeatherRange failed: ${error.message}`);
+  }
+  return data;
+}
+
+/** Fetches compact weather data for every peak on a date, without model payloads. */
+export async function getMapWeatherSummary(forecastDate: string): Promise<MapWeatherSummary[]> {
+  assertIsoDate(forecastDate, 'forecastDate');
+
+  const { data, error } = await supabase
+    .from('weather_snapshots')
+    .select('peak_id, forecast_date, fetched_at, temp_peak_min_c, wind_speed_max_kmh, wind_gust_max_kmh, precipitation_mm, snowfall_cm, cloud_position')
+    .eq('forecast_date', forecastDate);
+
+  if (error) {
+    throw new Error(`weatherService.getMapWeatherSummary failed: ${error.message}`);
   }
   return data;
 }

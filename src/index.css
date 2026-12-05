@@ -1,25 +1,102 @@
-/* Minimal layout for the functional prototype; the real design comes in phase 5. */
-body {
-  max-width: 48rem;
-  margin: 0 auto;
+@import 'leaflet/dist/leaflet.css';
+
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #17212b;
+  background: #e8edf1;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; }
+body { min-width: 320px; overflow: hidden; }
+button, select, input, textarea { font: inherit; }
+button, select { min-height: 2.5rem; }
+a { color: #155da8; }
+
+.map-shell { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
+.full-map { width: 100%; height: 100%; background: #dce5e9; }
+.map-toolbar {
+  position: absolute;
+  z-index: 500;
+  inset: 0.75rem auto auto 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(8rem, 1fr));
+  align-items: end;
+  gap: 0.55rem;
+  width: min(34rem, calc(100vw - 1.5rem));
+  padding: 0.75rem;
+  border: 1px solid #d5dce1;
+  border-radius: 0.8rem;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 2px 12px rgb(22 38 51 / 18%);
+}
+.map-toolbar h1 { grid-column: 1 / -1; margin: 0; font-size: 1.1rem; line-height: 1.3; }
+.map-toolbar > label:not(.map-toggle) { display: grid; gap: 0.2rem; font-size: 0.78rem; font-weight: 650; }
+.map-toolbar select { width: 100%; min-width: 0; padding: 0.35rem; }
+.map-toggle { display: flex; align-items: center; gap: 0.35rem; min-height: 2.4rem; font-size: 0.86rem; }
+.map-legend { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; font-size: 0.72rem; }
+.map-legend span { display: inline-flex; align-items: center; gap: 0.25rem; }
+.map-legend i { width: 0.65rem; height: 0.65rem; border-radius: 50%; }
+.map-note { grid-column: 1 / -1; color: #53616c; }
+.mapy-logo { position: absolute; z-index: 450; bottom: 1.8rem; left: 0.7rem; display: block; padding: 0.2rem 0.35rem; border-radius: 0.25rem; background: rgb(255 255 255 / 92%); }
+.mapy-logo img { display: block; width: 5rem; height: 1.5rem; }
+.leaflet-control-attribution { font-size: 0.65rem !important; }
+.leaflet-tooltip { line-height: 1.45; }
+
+.peak-drawer {
+  position: absolute;
+  z-index: 600;
+  inset: 0.75rem 0.75rem 0.75rem auto;
+  width: min(29rem, calc(100vw - 1.5rem));
+  overflow: auto;
   padding: 1rem;
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
+  border: 1px solid #d2dbe1;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 3px 20px rgb(22 38 51 / 22%);
 }
+.drawer-close { position: sticky; z-index: 2; top: -0.5rem; float: right; padding: 0.35rem 0.65rem; border: 1px solid #b8c2ca; border-radius: 0.45rem; background: #fff; cursor: pointer; }
+.peak-drawer article { clear: both; padding-top: 0.25rem; }
+.peak-drawer h2 { margin: 0.2rem 0; font-size: 1.45rem; }
+.peak-drawer h3 { margin: 1.2rem 0 0.35rem; padding-top: 0.65rem; border-top: 1px solid #e2e7eb; font-size: 1.05rem; }
+.peak-drawer h4 { margin: 0.75rem 0 0.4rem; }
+.peak-drawer section { margin-bottom: 0.75rem; }
+.decision-card { padding: 0.65rem; border-left: 0.35rem solid #6f7782; border-radius: 0.35rem; background: #f0f3f5; }
+.decision-card ul { margin: 0.35rem 0; padding-left: 1.2rem; }
+.decision-card p { margin: 0.35rem 0 0; }
+.decision-green { border-color: #178344; background: #eaf5ee; }
+.decision-orange { border-color: #e58a00; background: #fff4df; }
+.decision-red, .decision-closed { border-color: #c63232; background: #fff0ef; }
+.peak-drawer dl { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(8rem, 1.2fr); gap: 0.3rem 0.6rem; }
+.peak-drawer dt { color: #54626d; }
+.peak-drawer dd { margin: 0; font-weight: 550; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; }
+th, td { padding: 0.25rem 0.5rem; border: 1px solid #ccd4da; text-align: left; }
+.photo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+.photo-grid figure { min-width: 0; margin: 0; border: 1px solid #dce2e6; border-radius: 0.45rem; overflow: hidden; }
+.photo-grid img { display: block; width: 100%; height: 8rem; object-fit: cover; background: #e9eef1; }
+.photo-grid figcaption { padding: 0.45rem; font-size: 0.78rem; }
+.photo-grid figcaption p { margin: 0.3rem 0; }
+.photo-archived img { filter: grayscale(1); }
+.archive-warning { grid-column: 1 / -1; margin: 0; padding: 0.55rem; background: #fff1d2; }
+.photo-form { display: grid; gap: 0.65rem; margin-top: 1rem; padding: 0.75rem; border: 1px solid #dce2e6; border-radius: 0.55rem; }
+.photo-form label:not(.inline-choice) { display: grid; gap: 0.25rem; font-size: 0.87rem; }
+.photo-form input:not([type="checkbox"]), .photo-form select, .photo-form textarea { width: 100%; padding: 0.4rem; }
+.photo-form fieldset { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; margin: 0; padding: 0.5rem; }
+.photo-form legend { font-size: 0.85rem; }
+.inline-choice { display: inline-flex; align-items: center; gap: 0.2rem; font-size: 0.82rem; }
+.honeypot { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.photo-form button { padding: 0.55rem; border: 0; border-radius: 0.45rem; color: #fff; background: #205a43; cursor: pointer; }
+.photo-form button:disabled { opacity: 0.6; cursor: wait; }
 
-nav label,
-fieldset label {
-  display: inline-grid;
-  margin: 0 1rem 0.5rem 0;
-}
-
-.scroll {
-  overflow-x: auto;
-}
-
-th,
-td {
-  padding: 0.25rem 0.5rem;
-  border: 1px solid #ccc;
-  text-align: left;
+@media (max-width: 700px) {
+  .map-toolbar { inset: max(0.5rem, env(safe-area-inset-top)) 0.5rem auto; width: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0.55rem; gap: 0.4rem; }
+  .map-toolbar h1 { font-size: 1rem; }
+  .map-legend { max-height: 2.7rem; overflow: auto; }
+  .peak-drawer { inset: auto 0 0; width: 100%; max-height: min(78dvh, 48rem); padding: 0.8rem; border-radius: 1rem 1rem 0 0; border-bottom: 0; }
+  .mapy-logo { bottom: max(1.7rem, env(safe-area-inset-bottom)); }
 }
