@@ -4,11 +4,11 @@ import type { DecisionStatus, PeakDecision } from '../services/decisionEngine';
 import { searchPeaks } from '../services/peakSearchService';
 
 const STATUS_COLORS: Record<DecisionStatus, string> = {
-  green: '#178344',
-  orange: '#e58a00',
-  red: '#c63232',
-  closed: '#6b2632',
-  unknown: '#6f7782',
+  green: '#347a50',
+  orange: '#b56b32',
+  red: '#a63d42',
+  closed: '#48535b',
+  unknown: '#79838a',
 };
 
 const STATUS_LABELS: Record<DecisionStatus, string> = {
@@ -23,9 +23,10 @@ interface Props {
   peaks: readonly PeakRow[];
   decisions: ReadonlyMap<string, PeakDecision>;
   onChoose: (peak: PeakRow) => void;
+  loading?: boolean;
 }
 
-export function PeakSearchBox({ peaks, decisions, onChoose }: Props) {
+export function PeakSearchBox({ peaks, decisions, onChoose, loading = false }: Props) {
   const [query, setQuery] = useState('');
   const [isOpen, setIsOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -75,13 +76,14 @@ export function PeakSearchBox({ peaks, decisions, onChoose }: Props) {
           ref={inputRef}
           id="peak-search-input"
           type="text"
+          disabled={loading}
           role="combobox"
           aria-autocomplete="list"
           aria-expanded={showResults}
           aria-controls={showResults ? listboxId : undefined}
           aria-activedescendant={showResults && activeIndex >= 0 ? `${listboxId}-option-${activeIndex}` : undefined}
           autoComplete="off"
-          placeholder="Názov, pohorie alebo región"
+          placeholder={loading ? 'Načítavam vrchy…' : 'Názov, pohorie alebo región'}
           value={query}
           onFocus={() => { if (query.trim()) setIsOpen(true); }}
           onChange={(event) => {
