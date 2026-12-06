@@ -21,10 +21,11 @@ const FORECAST_DAYS = 7;
 const INVERSION_DAYS = 4;
 const POINTS_PER_BATCH = 24;
 const MAX_CONCURRENT_REQUESTS = 1;
-const MAX_ATTEMPTS = 3;
+const MAX_ATTEMPTS = 5;
 const REQUEST_TIMEOUT_MS = 20_000;
-const REQUEST_DELAY_MS = 1_000;
-const BATCH_DELAY_MS = 500;
+const REQUEST_DELAY_MS = 2_000;
+const RATE_LIMIT_RETRY_DELAY_MS = 15_000;
+const BATCH_DELAY_MS = 2_000;
 const SEED_FILE = fileURLToPath(new URL('../src/data/peaks-seed.json', import.meta.url));
 
 const DAILY_VARIABLES = [
@@ -197,11 +198,30 @@ async function fetchForecast(params: URLSearchParams): Promise<unknown> {
   const url = `${API_URL}?${params.toString()}`;
 
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    let retryDelayMs = REQUEST_DELAY_MS;
+    let rateLimited = false;
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) });
       if (!response.ok) {
         lastError = new OpenMeteoError(`Open-Meteo HTTP ${response.status}`, response.status);
         if (response.status !== 429 && response.status < 500) break;
+        if (response.status === 429) {
+          rateLimited = true;
+          const retryAfter = response.headers.get('retry-after');
+          const retryAfterSeconds = retryAfter === null ? Number.NaN : Number(retryAfter);
+          const retryAfterDate = retryAfter === null ? Number.NaN : Date.parse(retryAfter);
+          const serverDelayMs = Number.isFinite(retryAfterSeconds)
+            ? retryAfterSeconds * 1_000
+            : Number.isFinite(retryAfterDate)
+              ? Math.max(0, retryAfterDate - Date.now())
+              : 0;
+          const fallbackDelayMs = RATE_LIMIT_RETRY_DELAY_MS * 2 ** (attempt - 1);
+          retryDelayMs = Math.max(REQUEST_DELAY_MS, serverDelayMs, fallbackDelayMs);
+          lastError = new OpenMeteoError(
+            `Open-Meteo HTTP 429 (retry ${Math.ceil(retryDelayMs / 1_000)}s)`,
+            response.status,
+          );
+        }
       } else {
         return await response.json();
       }
@@ -211,10 +231,10 @@ async function fetchForecast(params: URLSearchParams): Promise<unknown> {
         null,
       );
     } finally {
-      await sleep(REQUEST_DELAY_MS);
+      if (attempt < MAX_ATTEMPTS) await sleep(retryDelayMs);
     }
 
-    if (attempt < MAX_ATTEMPTS) await sleep(750 * 2 ** (attempt - 1));
+    if (attempt < MAX_ATTEMPTS && !rateLimited) await sleep(1_000 * 2 ** (attempt - 1));
   }
 
   throw lastError;
