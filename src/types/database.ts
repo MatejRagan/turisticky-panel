@@ -59,6 +59,10 @@ export type PeakRow = {
   trailhead_lat: number | null;
   trailhead_lon: number | null;
   temporary_closure_note: string | null;
+  hero_image_url: string | null;
+  hero_image_credit: string | null;
+  hero_image_caption: string | null;
+  fun_facts: Json;
   created_at: string;
   updated_at: string;
 };
@@ -87,6 +91,10 @@ export type PeakInsert = {
   trailhead_lat?: number | null;
   trailhead_lon?: number | null;
   temporary_closure_note?: string | null;
+  hero_image_url?: string | null;
+  hero_image_credit?: string | null;
+  hero_image_caption?: string | null;
+  fun_facts?: Json;
   created_at?: string;
   updated_at?: string;
 };
@@ -107,6 +115,12 @@ export type WeatherSnapshotRow = {
   temp_peak_max_c: number | null;
   temp_valley_min_c: number | null;
   temp_valley_max_c: number | null;
+  temp_peak_day_c: number | null;
+  temp_valley_day_c: number | null;
+  wind_peak_day_kmh: number | null;
+  gust_peak_day_kmh: number | null;
+  wind_valley_day_kmh: number | null;
+  gust_valley_day_kmh: number | null;
   wind_speed_max_kmh: number | null;
   wind_gust_max_kmh: number | null;
   precipitation_mm: number | null;
@@ -130,6 +144,12 @@ export type WeatherSnapshotInsert = {
   temp_peak_max_c?: number | null;
   temp_valley_min_c?: number | null;
   temp_valley_max_c?: number | null;
+  temp_peak_day_c?: number | null;
+  temp_valley_day_c?: number | null;
+  wind_peak_day_kmh?: number | null;
+  gust_peak_day_kmh?: number | null;
+  wind_valley_day_kmh?: number | null;
+  gust_valley_day_kmh?: number | null;
   wind_speed_max_kmh?: number | null;
   wind_gust_max_kmh?: number | null;
   precipitation_mm?: number | null;
@@ -311,7 +331,12 @@ export type Database = {
         Relationships: [];
       };
     };
-    Views: Record<string, never>;
+    Views: {
+      latest_peak_photos: {
+        Row: Pick<PhotoReportRow, 'peak_id' | 'taken_at' | 'taken_at_exact'>;
+        Relationships: [];
+      };
+    };
     Functions: Record<string, never>;
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;

@@ -31,6 +31,12 @@ create table if not exists public.peaks (
   seasonal_closure_start text check (seasonal_closure_start ~ '^\d{2}-\d{2}$'),
   seasonal_closure_end text check (seasonal_closure_end ~ '^\d{2}-\d{2}$'),
   seasonal_closure_note text,
+  hero_image_url text,
+  hero_image_credit text,
+  hero_image_caption text,
+  fun_facts jsonb not null default '[]'::jsonb
+    check (jsonb_typeof(fun_facts) = 'array' and jsonb_array_length(fun_facts) <= 5
+      and not jsonb_path_exists(fun_facts, '$[*] ? (@.type() != "object" || !exists(@.title) || @.title.type() != "string" || !exists(@.text) || @.text.type() != "string")')),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
@@ -45,6 +51,12 @@ create table if not exists public.weather_snapshots (
   temp_peak_max_c numeric(4, 1),
   temp_valley_min_c numeric(4, 1),
   temp_valley_max_c numeric(4, 1),
+  temp_peak_day_c numeric(4, 1),
+  temp_valley_day_c numeric(4, 1),
+  wind_peak_day_kmh numeric(5, 1),
+  gust_peak_day_kmh numeric(5, 1),
+  wind_valley_day_kmh numeric(5, 1),
+  gust_valley_day_kmh numeric(5, 1),
   wind_speed_max_kmh numeric(5, 1),
   wind_gust_max_kmh numeric(5, 1),
   precipitation_mm numeric(5, 1),
@@ -279,5 +291,13 @@ create policy "Public can read sync runs"
 revoke all on public.sync_runs from anon, authenticated;
 grant select on public.sync_runs to anon, authenticated;
 grant select, insert, update, delete on public.sync_runs to service_role;
+
+create or replace view public.latest_peak_photos as
+select distinct on (peak_id) peak_id, taken_at, taken_at_exact
+from public.photo_reports
+where is_approved = true
+order by peak_id, taken_at desc, created_at desc;
+
+grant select on public.latest_peak_photos to anon, authenticated;
 
 commit;

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CloudSun, Compass, Layers3, Moon, Sun } from 'lucide-react';
 import { divIcon } from 'leaflet';
 import type { Map as LeafletMap } from 'leaflet';
 import { CircleMarker, MapContainer, Marker, TileLayer, Tooltip, useMap, useMapEvents } from 'react-leaflet';
@@ -16,9 +17,13 @@ import { getRecentPhotoSummaries } from '../services/photoReportsService';
 import { getMapWeatherSummary } from '../services/weatherService';
 import type { MapWeatherSummary } from '../services/weatherService';
 import { PeakPanel } from './PeakPanel';
+import { PeakListPanel } from './PeakListPanel';
 import { PeakSearchBox } from './PeakSearchBox';
+import { DiscoverView, type DetailTab } from './DiscoverView';
+import { type HikeDuration } from './PeakFilters';
 
 type TileProvider = 'mapy' | 'opentopo' | 'freemap';
+type ExperienceMode = 'conditions' | 'discover';
 
 interface MapData {
   collection: ReturnType<typeof toPeakFeatureCollection>;
@@ -34,14 +39,6 @@ const STATUS_COLORS: Record<DecisionStatus, string> = {
   red: '#a63d42',
   closed: '#48535b',
   unknown: '#79838a',
-};
-
-const STATUS_LABELS: Record<DecisionStatus, string> = {
-  green: 'Vhodné podmienky',
-  orange: 'Zvýšená opatrnosť',
-  red: 'Nevhodné podmienky',
-  closed: 'Uzavretý chodník',
-  unknown: 'Chýbajúce alebo staré údaje',
 };
 
 const MAPY_KEY = import.meta.env.VITE_MAPY_API_KEY;
@@ -81,7 +78,7 @@ async function loadMapData(peaks: PeakRow[], date: IsoDate): Promise<MapData> {
     const age = evaluatePhotoAge(photosByPeak.get(peak.id) ?? null);
     closures.set(peak.id, evaluatedClosure);
     cloudPositions.set(peak.id, weather?.cloud_position ?? null);
-    temperatures.set(peak.id, weather?.temp_peak_min_c ?? null);
+    temperatures.set(peak.id, weather?.temp_peak_day_c ?? weather?.temp_peak_max_c ?? weather?.temp_peak_min_c ?? null);
     decisions.set(peak.id, evaluatePeakCondition(peak, weather, evaluatedClosure, age.ageDays));
   }
   const warnings = [
@@ -139,15 +136,6 @@ function temperatureLabel(value: number | null | undefined): string {
     : `${value.toLocaleString('sk-SK', { maximumFractionDigits: 1 })}°`;
 }
 
-function statusRank(status: DecisionStatus, cloudPosition: string | null): number {
-  if (status === 'green' && cloudPosition === 'above_clouds') return 0;
-  if (status === 'green') return 1;
-  if (status === 'orange') return 2;
-  if (status === 'red') return 3;
-  if (status === 'closed') return 4;
-  return 5;
-}
-
 function peakIcon(status: DecisionStatus, temperature: number | null | undefined, selected: boolean) {
   const glyph = status === 'closed'
     ? '<svg class="peak-pin-lock" viewBox="0 0 16 18" aria-hidden="true"><path d="M4 7V5a4 4 0 1 1 8 0v2M3 7h10v9H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -169,7 +157,7 @@ function ThemeMenu({ preference, onChange }: { preference: ThemePreference; onCh
   ];
   return (
     <details className="hud-menu theme-menu">
-      <summary aria-label="Vzhľad aplikácie" title="Vzhľad aplikácie"><span aria-hidden="true">◐</span><span className="control-text">Vzhľad</span></summary>
+      <summary aria-label="Vzhľad aplikácie" title="Vzhľad aplikácie">{preference === 'dark' ? <Moon size={16}/> : <Sun size={16}/>}<span className="control-text">Vzhľad</span></summary>
       <div className="hud-menu-popover" role="group" aria-label="Farebná téma">
         {options.map((option) => (
           <button type="button" key={option.value} aria-pressed={preference === option.value} onClick={(event) => {
@@ -185,12 +173,11 @@ function ThemeMenu({ preference, onChange }: { preference: ThemePreference; onCh
 function LayerMenu({ provider, onChange }: { provider: TileProvider; onChange: (value: TileProvider) => void }) {
   const options: { value: TileProvider; label: string; disabled?: boolean }[] = [
     { value: 'mapy', label: 'Mapy.com Outdoor', disabled: !MAPY_KEY },
-    { value: 'opentopo', label: 'OpenTopoMap' },
     { value: 'freemap', label: 'Freemap.sk Outdoor' },
   ];
   return (
     <details className="hud-menu layer-menu">
-      <summary aria-label="Mapové vrstvy" title="Mapové vrstvy"><span aria-hidden="true">▦</span><span className="control-text">Mapa</span></summary>
+      <summary aria-label="Mapové vrstvy" title="Mapové vrstvy"><Layers3 size={16}/><span className="control-text">Mapa</span></summary>
       <div className="hud-menu-popover" role="group" aria-label="Mapová vrstva">
         {options.map((option) => (
           <button type="button" key={option.value} disabled={option.disabled} aria-pressed={provider === option.value} onClick={(event) => {
@@ -198,10 +185,17 @@ function LayerMenu({ provider, onChange }: { provider: TileProvider; onChange: (
             event.currentTarget.closest('details')?.removeAttribute('open');
           }}>{option.label}</button>
         ))}
-        {!MAPY_KEY && <small>Mapy.com vyžaduje `VITE_MAPY_API_KEY`.</small>}
+        {!MAPY_KEY && <small>Mapy.com vyžaduje VITE_MAPY_API_KEY.</small>}
       </div>
     </details>
   );
+}
+
+function ExperienceSwitcher({ mode, onChange }: { mode: ExperienceMode; onChange: (mode: ExperienceMode) => void }) {
+  return <div className="experience-switcher" role="group" aria-label="Režim aplikácie">
+    <button type="button" aria-pressed={mode === 'conditions'} onClick={() => onChange('conditions')}><CloudSun size={16}/>Podmienky</button>
+    <button type="button" aria-pressed={mode === 'discover'} onClick={() => onChange('discover')}><Compass size={16}/>Objavuj</button>
+  </div>;
 }
 
 function DaySwitcher({ dates, date, onChange }: { dates: IsoDate[]; date: IsoDate; onChange: (date: IsoDate) => void }) {
@@ -211,16 +205,6 @@ function DaySwitcher({ dates, date, onChange }: { dates: IsoDate[]; date: IsoDat
         <button type="button" key={value} aria-pressed={date === value} onClick={() => onChange(value)}>
           <span>{dayName(index)}</span><small>{index === 0 ? '' : formatDayLabel(value)}</small>
         </button>
-      ))}
-    </div>
-  );
-}
-
-function MiniLegend() {
-  return (
-    <div className="status-legend" aria-label="Legenda podmienok">
-      {Object.entries(STATUS_LABELS).map(([status, label]) => (
-        <span key={status}><i style={{ backgroundColor: STATUS_COLORS[status as DecisionStatus] }} />{label}</span>
       ))}
     </div>
   );
@@ -238,10 +222,13 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
   const dates = useMemo(() => getSelectableDates(), []);
   const load = useCallback(() => loadMapData(peaks, date), [peaks, date]);
   const { state, reload } = useAsync(load);
-  const [provider, setProvider] = useState<TileProvider>(MAPY_KEY ? 'mapy' : 'opentopo');
+  const [provider, setProvider] = useState<TileProvider>(MAPY_KEY ? 'mapy' : 'freemap');
   const [onlyOpen, setOnlyOpen] = useState(false);
   const [aboveClouds, setAboveClouds] = useState(false);
-  const [tileError, setTileError] = useState('');
+  const [mountainRange, setMountainRange] = useState('all');
+  const [duration, setDuration] = useState<HikeDuration>('all');
+  const [mode, setMode] = useState<ExperienceMode>('conditions');
+  const [detailTab, setDetailTab] = useState<DetailTab>('conditions');
   const mapRef = useRef<LeafletMap | null>(null);
   const [zoom, setZoom] = useState(7);
   const [hoveredPeakId, setHoveredPeakId] = useState<string | null>(null);
@@ -251,6 +238,7 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
   const { preference, theme, setPreference } = useMapTheme();
   const selectedPeak = peaks.find((peak) => peak.slug === peakSlug) ?? null;
   const points = useMemo(() => peaks.map((peak) => [peak.latitude, peak.longitude] as [number, number]), [peaks]);
+  const mountainRanges = useMemo(() => [...new Set(peaks.map((peak) => peak.mountain_range))].sort((a, b) => a.localeCompare(b, 'sk')), [peaks]);
   const selectedDecision = state.status === 'ready' && selectedPeak
     ? state.data.collection.features.find((feature) => feature.properties.id === selectedPeak.id)?.properties.decision
     : undefined;
@@ -297,6 +285,16 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
   }, [entranceClosing, entranceVisible]);
 
   const selectPeak = useCallback((peak: PeakRow) => {
+    setMode('conditions');
+    setDetailTab('conditions');
+    setSheetExpanded(true);
+    onSelect(peak.slug);
+    dismissEntrance();
+  }, [dismissEntrance, onSelect]);
+
+  const selectDiscoverPeak = useCallback((peak: PeakRow, tab: DetailTab) => {
+    setMode('conditions');
+    setDetailTab(tab);
     setSheetExpanded(true);
     onSelect(peak.slug);
     dismissEntrance();
@@ -307,19 +305,21 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
   }, [onSelect]);
 
   const filteredFeatures = features.filter((feature) => {
+    const peak = peaks.find((item) => item.id === feature.properties.id);
+    if (!peak) return false;
     if (onlyOpen && state.status === 'ready' && state.data.closures.get(feature.properties.id)?.status === 'closed') return false;
     if (aboveClouds && state.status === 'ready' && (
       feature.properties.decision.status === 'unknown'
       || state.data.cloudPositions.get(feature.properties.id) !== 'above_clouds'
     )) return false;
+    if (mountainRange !== 'all' && peak.mountain_range !== mountainRange) return false;
+    const minutes = peak.ascent_minutes + peak.descent_minutes;
+    if (duration === 'short' && minutes >= 180) return false;
+    if (duration === 'medium' && (minutes < 180 || minutes >= 300)) return false;
+    if (duration === 'long' && minutes < 300) return false;
     return true;
   });
 
-  const quickList = [...filteredFeatures].sort((a, b) => {
-    const aRank = statusRank(a.properties.decision.status, state.status === 'ready' ? state.data.cloudPositions.get(a.properties.id) ?? null : null);
-    const bRank = statusRank(b.properties.decision.status, state.status === 'ready' ? state.data.cloudPositions.get(b.properties.id) ?? null : null);
-    return aRank - bRank || a.properties.name.localeCompare(b.properties.name, 'sk');
-  });
   const greenCount = features.filter((feature) => feature.properties.decision.status === 'green').length;
   const aboveCloudsCount = features.filter((feature) => state.status === 'ready'
     && feature.properties.decision.status !== 'unknown'
@@ -335,7 +335,7 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
     : state.status === 'error' ? 'Súhrn podmienok nie je dostupný.' : 'Načítavam podmienky vrchov…';
 
   return (
-    <div className="map-shell" data-theme={theme} data-sheet-expanded={sheetExpanded}>
+    <div className="map-shell" data-theme={theme} data-sheet-expanded={sheetExpanded} data-mode={mode}>
       <MapContainer
         className="full-map"
         center={[48.7, 19.5]}
@@ -352,11 +352,8 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
           maxZoom={provider === 'mapy' ? 20 : provider === 'freemap' ? 20 : 17}
           maxNativeZoom={provider === 'opentopo' ? 17 : 18}
           eventHandlers={provider === 'mapy' ? {
-            tileerror: () => {
-              setProvider('opentopo');
-              setTileError('Mapy.com Outdoor nie je dostupná. Mapa sa prepla na OpenTopoMap.');
-            },
-          } : undefined}
+            tileerror: () => setProvider('opentopo'),
+          } : provider === 'freemap' ? { tileerror: () => setProvider('opentopo') } : undefined}
         />
         <FitSlovakia points={points} />
         <FlyToPeak peak={selectedPeak} />
@@ -394,8 +391,8 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
             <CircleMarker
               key={peak.id}
               center={[peak.latitude, peak.longitude]}
-              radius={selected ? 10 : 7}
-              pathOptions={{ color: '#fff', weight: selected ? 3 : 2, fillColor: STATUS_COLORS[status], fillOpacity: 0.97 }}
+              radius={selected ? 9 : 5.5}
+              pathOptions={{ color: 'rgba(255,255,255,.92)', weight: selected ? 2 : 1.25, fillColor: STATUS_COLORS[status], fillOpacity: 0.96 }}
               eventHandlers={{
                 click: () => selectPeak(peak),
                 mouseover: () => setHoveredPeakId(peak.id),
@@ -409,62 +406,36 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
       </MapContainer>
 
       <div className="map-hud">
+        <ExperienceSwitcher mode={mode} onChange={setMode}/>
         <aside className="desktop-side-panel hud-panel" aria-label={panelView === 'detail' ? 'Detail vrchu' : 'Zoznam vrchov'}>
-          {tileError && <p className="data-warning" role="status">{tileError}</p>}
           {panelView === 'detail' && selectedPeak ? (
             <>
-              <button type="button" className="back-to-list" onClick={returnToList}>← Späť na zoznam</button>
               <div className="desktop-detail-scroll">
-                <PeakPanel peak={selectedPeak} date={date} decision={selectedDecision} onPhotoUploaded={reload} />
+                <PeakPanel key={`${selectedPeak.id}-${detailTab}`} peak={selectedPeak} date={date} decision={selectedDecision} onPhotoUploaded={reload} onBack={returnToList} onSelectDate={(next) => onSelect(peakSlug, next)} initialTab={detailTab} />
               </div>
             </>
           ) : (
             <>
-              <PeakSearchBox peaks={peaks} decisions={decisions} onChoose={selectPeak} loading={catalogLoading} />
               <DaySwitcher dates={dates} date={date} onChange={(next) => onSelect(peakSlug, next)} />
-              <div className="quick-filters">
-                <label><input type="checkbox" checked={onlyOpen} onChange={(event) => setOnlyOpen(event.target.checked)} />Len otvorené</label>
-                <label><input type="checkbox" checked={aboveClouds} onChange={(event) => setAboveClouds(event.target.checked)} />Nad oblakmi</label>
-              </div>
-              <p className="conditions-summary">{summary}</p>
-              {catalogError && <p className="data-warning" role="alert">Zoznam vrchov sa nepodarilo načítať. {onRetryPeaks && <button type="button" onClick={onRetryPeaks}>Skúsiť znova</button>}</p>}
-              {state.status === 'ready' && state.data.warnings.length > 0 && <p className="data-warning" role="status">{state.data.warnings.join(' ')}</p>}
-              <MiniLegend />
-              <div className="quick-list" aria-label="Vrchy zoradené podľa podmienok">
-                {(catalogLoading || state.status === 'loading') && <p>Načítavam vrchy…</p>}
-                {catalogError && onRetryPeaks && <button type="button" onClick={onRetryPeaks}>Zoznam vrchov sa nepodarilo načítať. Skúsiť znova</button>}
-                {state.status === 'error' && <button type="button" onClick={reload}>Údaje sa nepodarilo načítať. Skúsiť znova</button>}
-                {!catalogLoading && !catalogError && state.status === 'ready' && quickList.length === 0 && <p>Žiadne vrchy nezodpovedajú filtrom.</p>}
-                {quickList.map((feature) => {
-                  const peak = peaks.find((item) => item.id === feature.properties.id);
-                  if (!peak || state.status !== 'ready') return null;
-                  const status = feature.properties.decision.status;
-                  return (
-                    <button
-                      type="button"
-                      key={peak.id}
-                      className={`quick-list-row${peak.id === hoveredPeakId || peak.id === selectedPeak?.id ? ' is-highlighted' : ''}`}
-                      onMouseEnter={() => setHoveredPeakId(peak.id)}
-                      onMouseLeave={() => setHoveredPeakId(null)}
-                      onFocus={() => setHoveredPeakId(peak.id)}
-                      onBlur={() => setHoveredPeakId(null)}
-                      onClick={() => selectPeak(peak)}
-                    >
-                      <i style={{ backgroundColor: STATUS_COLORS[status] }} aria-label={STATUS_LABELS[status]} />
-                      <span className="quick-list-copy"><strong>{peak.name}</strong><small>{peak.mountain_range}</small></span>
-                      <span className="quick-list-data"><b>{temperatureLabel(status === 'unknown' ? null : state.data.temperatures.get(peak.id))}</b><small>{peak.peak_elevation_m.toLocaleString('sk-SK')} m</small></span>
-                    </button>
-                  );
-                })}
-              </div>
-              <small className="safety-note">Údaje sú orientačné. Over si <a href="https://www.hzs.sk/" target="_blank" rel="noreferrer">výstrahy HZS</a> a uzávery.</small>
+              <PeakListPanel
+                peaks={peaks} features={filteredFeatures} decisions={decisions}
+                closures={state.status === 'ready' ? state.data.closures : new Map()}
+                cloudPositions={state.status === 'ready' ? state.data.cloudPositions : new Map()}
+                temperatures={state.status === 'ready' ? state.data.temperatures : new Map()}
+                summary={summary} catalogLoading={catalogLoading} catalogError={catalogError}
+                onRetryPeaks={onRetryPeaks} dataLoading={state.status === 'loading'} dataError={state.status === 'error'}
+                dataWarnings={state.status === 'ready' ? state.data.warnings : []} onRetryData={reload}
+                hoveredPeakId={hoveredPeakId} onHover={setHoveredPeakId} selectedPeakId={selectedPeak?.id ?? null}
+                onChoose={selectPeak} onlyOpen={onlyOpen} onOnlyOpen={setOnlyOpen}
+                aboveClouds={aboveClouds} onAboveClouds={setAboveClouds} mountainRange={mountainRange} mountainRanges={mountainRanges} onMountainRange={setMountainRange} duration={duration} onDuration={setDuration} showSearch
+              />
             </>
           )}
         </aside>
 
         <div className="desktop-map-controls hud-panel" aria-label="Ovládanie mapy">
           <ThemeMenu preference={preference} onChange={setPreference} />
-          <LayerMenu provider={provider} onChange={(next) => { setTileError(''); setProvider(next); }} />
+          <LayerMenu provider={provider} onChange={setProvider} />
           {provider === 'mapy' && MAPY_KEY && <MapyLogo />}
         </div>
 
@@ -472,7 +443,7 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
           <PeakSearchBox peaks={peaks} decisions={decisions} onChoose={selectPeak} loading={catalogLoading} />
           <div className="mobile-map-controls hud-panel">
             <ThemeMenu preference={preference} onChange={setPreference} />
-            <LayerMenu provider={provider} onChange={(next) => { setTileError(''); setProvider(next); }} />
+            <LayerMenu provider={provider} onChange={setProvider} />
           </div>
         </div>
 
@@ -503,57 +474,38 @@ export function MapPage({ peaks, catalogLoading = false, catalogError = null, on
           <div className="sheet-collapsed-summary">
             <DaySwitcher dates={dates} date={date} onChange={(next) => onSelect(peakSlug, next)} />
             <p className="conditions-summary">{summary}</p>
-            {tileError && <p className="data-warning" role="status">{tileError}</p>}
           </div>
           {sheetExpanded && (
             <div className="sheet-expanded-content">
               {panelView === 'detail' && selectedPeak ? (
                 <>
-                  <button type="button" className="back-to-list" onClick={returnToList}>← Späť na zoznam</button>
-                  <PeakPanel peak={selectedPeak} date={date} decision={selectedDecision} onPhotoUploaded={reload} />
+                  <PeakPanel key={`${selectedPeak.id}-${detailTab}`} peak={selectedPeak} date={date} decision={selectedDecision} onPhotoUploaded={reload} onBack={returnToList} onSelectDate={(next) => onSelect(peakSlug, next)} initialTab={detailTab} />
                 </>
               ) : (
                 <>
-                  <div className="quick-filters">
-                    <label><input type="checkbox" checked={onlyOpen} onChange={(event) => setOnlyOpen(event.target.checked)} />Len otvorené</label>
-                    <label><input type="checkbox" checked={aboveClouds} onChange={(event) => setAboveClouds(event.target.checked)} />Nad oblakmi</label>
-                  </div>
-                  {state.status === 'ready' && state.data.warnings.length > 0 && <p className="data-warning" role="status">{state.data.warnings.join(' ')}</p>}
-                  {catalogError && <p className="data-warning" role="alert">Zoznam vrchov sa nepodarilo načítať. {onRetryPeaks && <button type="button" onClick={onRetryPeaks}>Skúsiť znova</button>}</p>}
-                  <MiniLegend />
-                  <div className="quick-list" aria-label="Vrchy zoradené podľa podmienok">
-                    {(catalogLoading || state.status === 'loading') && <p>Načítavam vrchy…</p>}
-                    {catalogError && onRetryPeaks && <button type="button" onClick={onRetryPeaks}>Zoznam vrchov sa nepodarilo načítať. Skúsiť znova</button>}
-                    {state.status === 'error' && <button type="button" onClick={reload}>Údaje sa nepodarilo načítať. Skúsiť znova</button>}
-                    {!catalogLoading && !catalogError && state.status === 'ready' && quickList.length === 0 && <p>Žiadne vrchy nezodpovedajú filtrom.</p>}
-                    {quickList.map((feature) => {
-                      const peak = peaks.find((item) => item.id === feature.properties.id);
-                      if (!peak || state.status !== 'ready') return null;
-                      const status = feature.properties.decision.status;
-                      return (
-                        <button
-                          type="button"
-                          key={peak.id}
-                          className={`quick-list-row${peak.id === hoveredPeakId || peak.id === selectedPeak?.id ? ' is-highlighted' : ''}`}
-                          onMouseEnter={() => setHoveredPeakId(peak.id)}
-                          onMouseLeave={() => setHoveredPeakId(null)}
-                          onFocus={() => setHoveredPeakId(peak.id)}
-                          onBlur={() => setHoveredPeakId(null)}
-                          onClick={() => selectPeak(peak)}
-                        >
-                          <i style={{ backgroundColor: STATUS_COLORS[status] }} aria-label={STATUS_LABELS[status]} />
-                          <span className="quick-list-copy"><strong>{peak.name}</strong><small>{peak.mountain_range}</small></span>
-                          <span className="quick-list-data"><b>{temperatureLabel(status === 'unknown' ? null : state.data.temperatures.get(peak.id))}</b><small>{peak.peak_elevation_m.toLocaleString('sk-SK')} m</small></span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                  <small className="safety-note">Údaje sú orientačné. Over si <a href="https://www.hzs.sk/" target="_blank" rel="noreferrer">výstrahy HZS</a> a uzávery.</small>
+                  <PeakListPanel
+                    peaks={peaks} features={filteredFeatures} decisions={decisions}
+                    closures={state.status === 'ready' ? state.data.closures : new Map()}
+                    cloudPositions={state.status === 'ready' ? state.data.cloudPositions : new Map()}
+                    temperatures={state.status === 'ready' ? state.data.temperatures : new Map()}
+                    summary={summary} catalogLoading={catalogLoading} catalogError={catalogError}
+                    onRetryPeaks={onRetryPeaks} dataLoading={state.status === 'loading'} dataError={state.status === 'error'}
+                    dataWarnings={state.status === 'ready' ? state.data.warnings : []} onRetryData={reload}
+                    hoveredPeakId={hoveredPeakId} onHover={setHoveredPeakId} selectedPeakId={selectedPeak?.id ?? null}
+                    onChoose={selectPeak} onlyOpen={onlyOpen} onOnlyOpen={setOnlyOpen}
+                    aboveClouds={aboveClouds} onAboveClouds={setAboveClouds} mountainRange={mountainRange} mountainRanges={mountainRanges} onMountainRange={setMountainRange} duration={duration} onDuration={setDuration}
+                  />
                 </>
               )}
             </div>
           )}
         </section>
+
+        {mode === 'discover' && <DiscoverView peaks={peaks} features={filteredFeatures} decisions={decisions}
+          temperatures={state.status === 'ready' ? state.data.temperatures : new Map()}
+          onlyOpen={onlyOpen} onOnlyOpen={setOnlyOpen} aboveClouds={aboveClouds} onAboveClouds={setAboveClouds}
+          mountainRange={mountainRange} mountainRanges={mountainRanges} onMountainRange={setMountainRange}
+          duration={duration} onDuration={setDuration} onChoose={selectDiscoverPeak}/>}
 
         <div className="zoom-controls hud-panel" aria-label="Priblíženie mapy">
           <button type="button" aria-label="Priblížiť mapu" onClick={() => mapRef.current?.zoomIn()}>+</button>

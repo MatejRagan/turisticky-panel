@@ -1,4 +1,5 @@
 import { useCallback, useState, type FormEvent } from 'react';
+import { X } from 'lucide-react';
 import type { PeakRow, SurfaceCondition } from '../types/database';
 import { useAsync } from '../hooks/useAsync';
 import { evaluatePhotoAge } from '../services/photoAgeService';
@@ -155,7 +156,7 @@ export function PhotoReportsSection({ peak, onUploaded }: { peak: PeakRow; onUpl
                 if (!report) return null;
                 const age = evaluatePhotoAge(report.taken_at_exact ?? report.taken_at);
                 return <div className="photo-lightbox" role="dialog" aria-modal="true" aria-label="Detail fotoreportu" onClick={() => setLightboxId(null)}>
-                  <button type="button" className="lightbox-close" aria-label="Zavrieť fotografiu" onClick={() => setLightboxId(null)}>×</button>
+                  <button type="button" className="lightbox-close" aria-label="Zavrieť fotografiu" onClick={() => setLightboxId(null)}><X size={21}/></button>
                   <figure onClick={(event) => event.stopPropagation()}><img src={report.image_url} alt={`Terén pri vrchu ${peak.name}`} /><figcaption><strong>{report.taken_at} · {age.label}</strong><span>{SURFACES.find((option) => option.value === report.surface_condition)?.label ?? report.surface_condition}</span>{report.note && <p>{report.note}</p>}{report.recommended_gear.length > 0 && <small>Označenia: {report.recommended_gear.join(', ')}</small>}</figcaption></figure>
                 </div>;
               })()}

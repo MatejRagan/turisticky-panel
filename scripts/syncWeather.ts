@@ -36,7 +36,7 @@ const DAILY_VARIABLES = [
   'precipitation_sum',
   'snowfall_sum',
 ] as const;
-const CORE_HOURLY_VARIABLES = ['cloud_cover'] as const;
+const CORE_HOURLY_VARIABLES = ['cloud_cover', 'temperature_2m', 'wind_speed_10m', 'wind_gusts_10m'] as const;
 const PROFILE_HOURLY_VARIABLES = [
   'temperature_925hPa',
   'temperature_850hPa',
@@ -70,6 +70,12 @@ interface LocationPoint {
 }
 
 interface DayValues {
+  temp_peak_day: number | null;
+  temp_valley_day: number | null;
+  wind_peak_day: number | null;
+  gust_peak_day: number | null;
+  wind_valley_day: number | null;
+  gust_valley_day: number | null;
   temp_peak_max: number | null;
   temp_peak_min: number | null;
   temp_valley_max: number | null;
@@ -167,9 +173,11 @@ function valueAt(series: Series | null, index: number): number | null {
   return series?.[index] ?? null;
 }
 
-function dailyMeans(times: string[], series: Series | null): Map<string, number | null> {
+function dailyMeans(times: string[], series: Series | null, startHour = 0, endHour = 24): Map<string, number | null> {
   const totals = new Map<string, { sum: number; count: number }>();
   times.forEach((time, index) => {
+    const hour = Number(time.slice(11, 13));
+    if (hour < startHour || hour > endHour || (endHour === 24 && hour === 24)) return;
     const value = series?.[index];
     if (value === null || value === undefined) return;
     const date = time.slice(0, 10);
@@ -179,6 +187,18 @@ function dailyMeans(times: string[], series: Series | null): Map<string, number 
     totals.set(date, entry);
   });
   return new Map([...totals].map(([date, entry]) => [date, entry.sum / entry.count]));
+}
+
+function dailyExtremes(times: string[], series: Series | null, startHour: number, endHour: number): Map<string, number | null> {
+  const values = new Map<string, number[]>();
+  times.forEach((time, index) => {
+    const hour = Number(time.slice(11, 13));
+    const value = series?.[index];
+    if (hour < startHour || hour > endHour || value == null) return;
+    const date = time.slice(0, 10);
+    values.set(date, [...(values.get(date) ?? []), value]);
+  });
+  return new Map([...values].map(([date, items]) => [date, Math.max(...items)]));
 }
 
 function buildParams(points: LocationPoint[], model: ModelId, hourly: readonly string[]): URLSearchParams {
@@ -338,13 +358,13 @@ function profileForDate(
     relativeHumidityPct: { '925': null, '850': null, '700': null },
   };
   for (const level of PRESSURE_LEVELS) {
-    const temperature = dailyMeans(times, findSeries(block, `temperature_${level}hPa`, model)).get(date);
-    const humidity = dailyMeans(times, findSeries(block, `relative_humidity_${level}hPa`, model)).get(date);
+    const temperature = dailyMeans(times, findSeries(block, `temperature_${level}hPa`, model), 8, 14).get(date);
+    const humidity = dailyMeans(times, findSeries(block, `relative_humidity_${level}hPa`, model), 8, 14).get(date);
     profile.temperatureC[level] = temperature == null ? null : round1(temperature);
     profile.relativeHumidityPct[level] = humidity == null ? null : clampPercent(humidity);
   }
   const cloudValue = (layer: 'low' | 'mid' | 'high'): number | null => {
-    const value = dailyMeans(times, findSeries(block, `cloud_cover_${layer}`, model)).get(date);
+    const value = dailyMeans(times, findSeries(block, `cloud_cover_${layer}`, model), 8, 14).get(date);
     return value == null ? null : clampPercent(value);
   };
   return {
@@ -381,11 +401,13 @@ function parseCoreBatch(
     const peakDaily = readBlock(coreLocations[peakLocationIndex], 'daily');
     const valleyDaily = readBlock(coreLocations[valleyLocationIndex], 'daily');
     const peakHourly = readBlock(coreLocations[peakLocationIndex], 'hourly');
+    const valleyHourly = readBlock(coreLocations[valleyLocationIndex], 'hourly');
     const peakProfile = readBlock(profileLocations[peakLocationIndex], 'hourly');
     const valleyProfile = readBlock(profileLocations[valleyLocationIndex], 'hourly');
     const days = readTimes(peakDaily);
     const valleyDayIndices = new Map(readTimes(valleyDaily).map((date, index) => [date, index]));
     const peakHourlyTimes = readTimes(peakHourly);
+    const valleyHourlyTimes = readTimes(valleyHourly);
     const peakProfileTimes = readTimes(peakProfile);
     const valleyProfileTimes = readTimes(valleyProfile);
     const peakDays = new Map<string, DayValues>();
@@ -408,6 +430,12 @@ function parseCoreBatch(
         : null;
 
       peakDays.set(date, {
+        temp_peak_day: dailyMeans(peakHourlyTimes, findSeries(peakHourly, 'temperature_2m', model), 8, 16).get(date) ?? null,
+        temp_valley_day: dailyMeans(valleyHourlyTimes, findSeries(valleyHourly, 'temperature_2m', model), 8, 16).get(date) ?? null,
+        wind_peak_day: dailyExtremes(peakHourlyTimes, findSeries(peakHourly, 'wind_speed_10m', model), 8, 16).get(date) ?? null,
+        gust_peak_day: dailyExtremes(peakHourlyTimes, findSeries(peakHourly, 'wind_gusts_10m', model), 8, 16).get(date) ?? null,
+        wind_valley_day: dailyExtremes(valleyHourlyTimes, findSeries(valleyHourly, 'wind_speed_10m', model), 8, 16).get(date) ?? null,
+        gust_valley_day: dailyExtremes(valleyHourlyTimes, findSeries(valleyHourly, 'wind_gusts_10m', model), 8, 16).get(date) ?? null,
         temp_peak_max: dailyValue(peakDaily, 'temperature_2m_max', index),
         temp_peak_min: dailyValue(peakDaily, 'temperature_2m_min', index),
         temp_valley_max: dailyValue(valleyDaily, 'temperature_2m_max', valleyIndex),
@@ -470,6 +498,12 @@ function formatError(error: unknown): string {
 function hasWeatherValue(values: DayValues): boolean {
   return [
     values.temp_peak_max,
+    values.temp_peak_day,
+    values.temp_valley_day,
+    values.wind_peak_day,
+    values.gust_peak_day,
+    values.wind_valley_day,
+    values.gust_valley_day,
     values.temp_peak_min,
     values.temp_valley_max,
     values.temp_valley_min,
@@ -554,6 +588,7 @@ function combinedInversion(results: ModelDayResult[]): {
         ? iconCloud
         : 'uncertain'
       : iconCloud ?? ecmwfCloud ?? gfs?.cloudPosition ?? null;
+  if (cloudPosition === 'uncertain') confidence = confidence === null ? null : Math.min(confidence, 40);
   return {
     tempInversion,
     cloudPosition,
@@ -564,6 +599,12 @@ function combinedInversion(results: ModelDayResult[]): {
 function modelJson(values: DayValues, inversion: ReturnType<typeof evaluateInversion> | null): Json {
   return {
     temp_peak_max: values.temp_peak_max,
+    temp_peak_day: values.temp_peak_day,
+    temp_valley_day: values.temp_valley_day,
+    wind_peak_day: values.wind_peak_day,
+    gust_peak_day: values.gust_peak_day,
+    wind_valley_day: values.wind_valley_day,
+    gust_valley_day: values.gust_valley_day,
     temp_peak_min: values.temp_peak_min,
     temp_valley_max: values.temp_valley_max,
     temp_valley_min: values.temp_valley_min,
@@ -614,6 +655,12 @@ function buildSnapshots(
       temp_peak_max_c: average(values.map((value) => value.temp_peak_max)),
       temp_valley_min_c: average(values.map((value) => value.temp_valley_min)),
       temp_valley_max_c: average(values.map((value) => value.temp_valley_max)),
+      temp_peak_day_c: average(values.map((value) => value.temp_peak_day)),
+      temp_valley_day_c: average(values.map((value) => value.temp_valley_day)),
+      wind_peak_day_kmh: average(values.map((value) => value.wind_peak_day)),
+      gust_peak_day_kmh: average(values.map((value) => value.gust_peak_day)),
+      wind_valley_day_kmh: average(values.map((value) => value.wind_valley_day)),
+      gust_valley_day_kmh: average(values.map((value) => value.gust_valley_day)),
       wind_speed_max_kmh: average(values.map((value) => value.wind_max)),
       wind_gust_max_kmh: average(values.map((value) => value.gust_max)),
       precipitation_mm: average(values.map((value) => value.precip)),

@@ -40,6 +40,10 @@ interface PeakSeed {
   trailhead_name: string | null;
   trailhead_lat: number | null;
   trailhead_lon: number | null;
+  hero_image_url?: string | null;
+  hero_image_credit?: string | null;
+  hero_image_caption?: string | null;
+  fun_facts: { title: string; text: string }[];
 }
 
 const SEED_FILE = fileURLToPath(new URL('../src/data/peaks-seed.json', import.meta.url));
@@ -139,6 +143,18 @@ function validateRow(row: unknown, index: number): string[] {
     if (v !== null && (typeof v !== 'string' || v.trim().length === 0)) {
       problems.push(`${label}: "${key}" must be a non-empty string or null`);
     }
+  }
+  for (const key of ['hero_image_url', 'hero_image_credit', 'hero_image_caption']) {
+    const value = row[key];
+    if (value !== undefined && value !== null && typeof value !== 'string') {
+      problems.push(`${label}: "${key}" must be a string or null when provided`);
+    }
+  }
+  if (!Array.isArray(row.fun_facts) || row.fun_facts.length !== 5 || !row.fun_facts.every((fact) =>
+      isRecord(fact) && typeof fact.title === 'string' && fact.title.trim().length > 0
+      && typeof fact.text === 'string' && fact.text.trim().length > 0
+    )) {
+    problems.push(`${label}: "fun_facts" must be an array of exactly 5 { title, text } objects`);
   }
   if (!EXPOSURE_TIERS.some((tier) => tier === row.exposure_tier)) {
     problems.push(`${label}: "exposure_tier" must be one of ${EXPOSURE_TIERS.join(', ')}`);

@@ -21,10 +21,10 @@ for (const date of ['2026-06-21', '2026-12-05']) {
 assert.equal(calculateLatestStart({ ...rysy, date: '2026-12-05' }).status, 'before-sunrise');
 assert.equal(calculateLatestStart({ ...rysy, date: '2026-06-21' }).status, 'ok');
 
-const closure = (date: string) => evaluateClosure(date, '11-01', '06-14');
-assert.deepEqual(closure('2026-12-05'), { status: 'closed', closedFrom: '2026-11-01', closedUntil: '2027-06-14' });
-assert.deepEqual(closure('2027-06-14'), { status: 'closed', closedFrom: '2026-11-01', closedUntil: '2027-06-14' });
-assert.deepEqual(closure('2027-06-15'), { status: 'open', nextClosureFrom: '2027-11-01' });
+const closure = (date: string) => evaluateClosure(date, '11-01', '05-31');
+assert.deepEqual(closure('2026-12-05'), { status: 'closed', closedFrom: '2026-11-01', closedUntil: '2027-05-31' });
+assert.deepEqual(closure('2027-05-31'), { status: 'closed', closedFrom: '2026-11-01', closedUntil: '2027-05-31' });
+assert.deepEqual(closure('2027-06-01'), { status: 'open', nextClosureFrom: '2027-11-01' });
 assert.deepEqual(closure('2026-10-31'), { status: 'open', nextClosureFrom: '2026-11-01' });
 assert.equal(closure('2026-11-01').status, 'closed');
 assert.deepEqual(evaluateClosure('2026-08-01', '03-01', '05-31'), { status: 'open', nextClosureFrom: '2027-03-01' });
@@ -121,5 +121,14 @@ assert.equal(
   }).cloudPosition,
   'below_clouds',
 );
+assert.equal(evaluateInversion({
+  ...atmosphere,
+  peakElevationM: 500,
+  peak: { ...atmosphere.peak, temperatureC: { '925': -4, '850': 3, '700': -10 } },
+}).tempInversion, true, 'low peak only considers the 925–850 hPa pair');
+assert.equal(evaluateInversion({
+  ...atmosphere,
+  cloudCoverPct: { low: null, mid: null, high: null },
+}).confidence, 40, 'uncertain cloud position lowers confidence');
 
 console.log('OK: all domain checks passed.');

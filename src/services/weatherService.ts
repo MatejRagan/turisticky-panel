@@ -8,6 +8,13 @@ export type MapWeatherSummary = Pick<
   | 'forecast_date'
   | 'fetched_at'
   | 'temp_peak_min_c'
+  | 'temp_peak_max_c'
+  | 'temp_peak_day_c'
+  | 'temp_valley_day_c'
+  | 'wind_peak_day_kmh'
+  | 'gust_peak_day_kmh'
+  | 'wind_valley_day_kmh'
+  | 'gust_valley_day_kmh'
   | 'wind_speed_max_kmh'
   | 'wind_gust_max_kmh'
   | 'precipitation_mm'
@@ -78,7 +85,7 @@ export async function getMapWeatherSummary(forecastDate: string): Promise<MapWea
 
   const { data, error } = await supabase
     .from('weather_snapshots')
-    .select('peak_id, forecast_date, fetched_at, temp_peak_min_c, wind_speed_max_kmh, wind_gust_max_kmh, precipitation_mm, snowfall_cm, cloud_position')
+    .select('peak_id, forecast_date, fetched_at, temp_peak_min_c, temp_peak_max_c, temp_peak_day_c, temp_valley_day_c, wind_peak_day_kmh, gust_peak_day_kmh, wind_valley_day_kmh, gust_valley_day_kmh, wind_speed_max_kmh, wind_gust_max_kmh, precipitation_mm, snowfall_cm, cloud_position')
     .eq('forecast_date', forecastDate);
 
   if (error) {

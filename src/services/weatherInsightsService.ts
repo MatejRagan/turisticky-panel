@@ -27,17 +27,30 @@ export function isStale(fetchedAt: string, now: Date = new Date()): boolean {
 }
 
 /** Simple rule-of-thumb recommendations from daily forecast values. Thresholds are heuristics. */
-export function recommendGear(weather: WeatherSnapshotRow): string[] {
-  const { temp_peak_min_c: temp, wind_speed_max_kmh: wind } = weather;
+export function recommendGear(
+  weather: Pick<WeatherSnapshotRow,
+    | 'temp_peak_min_c' | 'temp_peak_max_c' | 'temp_peak_day_c'
+    | 'wind_speed_max_kmh' | 'wind_peak_day_kmh' | 'wind_gust_max_kmh' | 'gust_peak_day_kmh'
+    | 'precipitation_mm' | 'snowfall_cm'
+  >,
+  exposureTier: 'forest' | 'ridge' | 'alpine',
+): string[] {
+  const temp = weather.temp_peak_day_c ?? weather.temp_peak_max_c ?? weather.temp_peak_min_c;
+  const wind = weather.wind_peak_day_kmh ?? weather.wind_speed_max_kmh;
+  const gust = weather.gust_peak_day_kmh ?? weather.wind_gust_max_kmh;
   const felt = windChillC(temp, wind) ?? temp;
   const gear = ['čelovka (vždy v batohu)'];
 
-  if (temp !== null && temp <= 0) gear.push('mačky alebo protišmykové návleky (možný ľad)');
+  if ((temp !== null && temp <= 0) || (weather.snowfall_cm ?? 0) >= 1) {
+    gear.push(exposureTier === 'forest'
+      ? 'protišmykové návleky (nesmeky)'
+      : 'mačky / turistické retiazky a paličky');
+  }
   if (felt !== null && felt <= 0) gear.push('čiapka, rukavice a teplá vrstva');
-  if (felt !== null && felt <= -15) gear.push('kukla a náhradné rukavice (riziko omrzlín)');
+  if (felt !== null && felt <= -15) gear.push('kukla a termoska (silný windchill)');
   if ((weather.precipitation_mm ?? 0) >= 1) gear.push('nepremokavá bunda');
   if ((weather.snowfall_cm ?? 0) >= 5) gear.push('návleky na topánky (nový sneh)');
-  if ((weather.wind_gust_max_kmh ?? 0) >= 50) gear.push('vetruodolná vrstva (silné nárazy vetra)');
+  if (Math.max(wind ?? 0, gust ?? 0) >= 40) gear.push('vetruodolná vrstva');
 
   return gear;
 }
