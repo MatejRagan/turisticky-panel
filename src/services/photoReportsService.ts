@@ -36,15 +36,37 @@ export type NewPhotoReport = Omit<PhotoReportInsert, 'id' | 'is_approved' | 'cre
 
 export type PhotoReportSummary = Pick<PhotoReportRow, 'peak_id' | 'taken_at' | 'taken_at_exact'>;
 
+/** Exact count of visible approved reports for a peak. */
+export async function getPhotoReportCount(peakId: string): Promise<number> {
+  const { count, error } = await supabase
+    .from('photo_reports')
+    .select('id', { count: 'exact', head: true })
+    .eq('peak_id', peakId)
+    .eq('is_approved', true);
+  if (error) throw new Error(`photoReportsService.getPhotoReportCount failed: ${error.message}`);
+  return count ?? 0;
+}
+
 /** Small, recent-first photo projection used to color map markers. */
 export async function getRecentPhotoSummaries(limit = 1000): Promise<PhotoReportSummary[]> {
   const { data, error } = await supabase
-    .from('photo_reports')
+    .from('latest_peak_photos')
     .select('peak_id, taken_at, taken_at_exact')
-    .eq('is_approved', true)
     .order('taken_at', { ascending: false })
     .limit(limit);
 
+  if (error?.code === 'PGRST205' || error?.code === '42P01') {
+    const fallback = await supabase
+      .from('photo_reports')
+      .select('peak_id, taken_at, taken_at_exact')
+      .eq('is_approved', true)
+      .order('taken_at', { ascending: false })
+      .limit(limit);
+    if (fallback.error) {
+      throw new Error(`photoReportsService.getRecentPhotoSummaries failed: ${fallback.error.message}`);
+    }
+    return fallback.data;
+  }
   if (error) {
     throw new Error(`photoReportsService.getRecentPhotoSummaries failed: ${error.message}`);
   }

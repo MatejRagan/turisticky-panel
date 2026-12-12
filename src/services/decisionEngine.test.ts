@@ -13,6 +13,10 @@ const now = new Date('2026-12-05T10:00:00Z');
 const weather = {
   fetched_at: now.toISOString(),
   temp_peak_min_c: 4,
+  temp_peak_max_c: 7,
+  temp_peak_day_c: null,
+  wind_peak_day_kmh: null,
+  gust_peak_day_kmh: null,
   wind_speed_max_kmh: 30,
   wind_gust_max_kmh: 40,
   precipitation_mm: 0,
@@ -34,16 +38,22 @@ function testSeasonalClosure(): void {
 }
 
 function testWinterGear(): void {
-  const winter = { ...weather, temp_peak_min_c: -5 };
+  const winter = { ...weather, temp_peak_min_c: -5, temp_peak_max_c: -3 };
   const result = evaluatePeakCondition({ exposure_tier: 'ridge' }, winter, open, 1, now);
   assertEqual(result.status, 'green', 'winter status');
   assert(result.recommendedGear.some((item) => item.includes('mačky')), 'winter crampons recommendation');
-  assert(result.recommendedGear.some((item) => item.includes('termoska')), 'winter thermos recommendation');
+  assert(result.recommendedGear.some((item) => item.includes('čiapka')), 'winter warm gear recommendation');
+  const forest = evaluatePeakCondition({ exposure_tier: 'forest' }, winter, open, 1, now);
+  assert(forest.recommendedGear.some((item) => item.includes('nesmeky')), 'forest microspikes recommendation');
   assertEqual(
     evaluatePeakCondition({ exposure_tier: 'ridge' }, winter, open, null, now).status,
     'green',
     'calm winter remains green without a recent photo',
   );
+}
+
+function testPhotoDoesNotChangeWeatherStatus(): void {
+  assertEqual(evaluatePeakCondition({ exposure_tier: 'forest' }, weather, open, null, now).status, 'green', 'missing photo does not downgrade weather');
 }
 
 function testMissingAndStaleWeather(): void {
@@ -62,6 +72,7 @@ function testDefaultForecastDate(): void {
 testExposureThresholds();
 testSeasonalClosure();
 testWinterGear();
+testPhotoDoesNotChangeWeatherStatus();
 testMissingAndStaleWeather();
 testDefaultForecastDate();
 console.log('decisionEngine tests passed (5 cases)');

@@ -5,8 +5,8 @@
     "mountain_range": "Vysoké Tatry",
     "peak_elevation_m": 2503,
     "valley_elevation_m": 1494,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.1519,
+    "valley_lon": 20.0814,
     "latitude": 49.1795,
     "longitude": 20.0881,
     "starting_point_name": "Popradské pleso",
@@ -14,13 +14,38 @@
     "descent_minutes": 170,
     "distance_km": 14,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: turistické chodníky nad Chatou pod Rysmi sú zatvorené od 1. novembra do 14. júna.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Prešovský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Popradské pleso",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Dva štáty pod jedným vrcholom",
+        "text": "Rysy ležia na hlavnom hrebeni Vysokých Tatier priamo na slovensko-poľskej hranici; ich severný vrchol je najvyšším bodom Poľska."
+      },
+      {
+        "title": "Od Popradské pleso až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Popradské pleso; od referenčnej doliny vo výške 1494 m vystúpaš na vrchol Rysy vo výške 2503 m."
+      },
+      {
+        "title": "1009 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Rysy je 1009 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Rysy",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 2 h 50 min; spolu je to približne 6 h 50 min čistej chôdze."
+      },
+      {
+        "title": "14 km v horskom teréne",
+        "text": "Plánovaná trasa na Rysy meria 14 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Vysok%C3%A9_Tatry%2C_Mengusovsk%C3%A1_dolina%2C_v_pozad%C3%AD_vrcholy_Rysy%2C_z%C3%A1%C5%99%C3%AD_2011_%2820%29.JPG/1280px-Vysok%C3%A9_Tatry%2C_Mengusovsk%C3%A1_dolina%2C_v_pozad%C3%AD_vrcholy_Rysy%2C_z%C3%A1%C5%99%C3%AD_2011_%2820%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Michal Klajban · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Rysy v pohorí Vysoké Tatry."
   },
   {
     "slug": "krivan",
@@ -28,8 +53,8 @@
     "mountain_range": "Vysoké Tatry",
     "peak_elevation_m": 2494,
     "valley_elevation_m": 1351,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.1197,
+    "valley_lon": 20.0628,
     "latitude": 49.1628,
     "longitude": 19.9917,
     "starting_point_name": "Štrbské Pleso",
@@ -37,13 +62,38 @@
     "descent_minutes": 150,
     "distance_km": 12,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: chodník nad hornou hranicou lesa je zatvorený od 1. novembra do 14. júna.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Prešovský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Štrbské Pleso",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Hora slovenskej identity",
+        "text": "Kriváň sa stal výrazným symbolom Slovenska a národného obrodenia; od 19. storočia sa naň konali pamätné národné výstupy."
+      },
+      {
+        "title": "Od Štrbské Pleso až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Štrbské Pleso; od referenčnej doliny vo výške 1351 m vystúpaš na vrchol Kriváň vo výške 2494 m."
+      },
+      {
+        "title": "1143 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Kriváň je 1143 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Kriváň",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 30 min; spolu je to približne 6 h 00 min čistej chôdze."
+      },
+      {
+        "title": "12 km v horskom teréne",
+        "text": "Plánovaná trasa na Kriváň meria 12 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Krivan10Slovakia3.JPG/1280px-Krivan10Slovakia3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Doko Ing. Mgr. Jozef Kotulič · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Kriváň v pohorí Vysoké Tatry."
   },
   {
     "slug": "slavkovsky-stit",
@@ -51,8 +101,8 @@
     "mountain_range": "Vysoké Tatry",
     "peak_elevation_m": 2452,
     "valley_elevation_m": 1010,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.1419,
+    "valley_lon": 20.22,
     "latitude": 49.17,
     "longitude": 20.1885,
     "starting_point_name": "Starý Smokovec",
@@ -60,27 +110,52 @@
     "descent_minutes": 300,
     "distance_km": 20,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: chodníky nad horskými chatami sú zatvorené od 1. novembra do 14. júna.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Prešovský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Starý Smokovec",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Dlhý hrebeň nad Smokovcom",
+        "text": "Slavkovský štít má charakteristický dlhý juhozápadný hrebeň, po ktorom vedie značený výstup zo Starého Smokovca."
+      },
+      {
+        "title": "Od Starý Smokovec až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Starý Smokovec; od referenčnej doliny vo výške 1010 m vystúpaš na vrchol Slavkovský štít vo výške 2452 m."
+      },
+      {
+        "title": "1442 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Slavkovský štít je 1442 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Slavkovský štít",
+        "text": "Katalógový odhad ráta s výstupom 6 h 30 min a zostupom 5 h 00 min; spolu je to približne 11 h 30 min čistej chôdze."
+      },
+      {
+        "title": "20 km v horskom teréne",
+        "text": "Plánovaná trasa na Slavkovský štít meria 20 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Slavkovsky_stit.jpg/1280px-Slavkovsky_stit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "No machine-readable author provided. Juloml assumed (based on copyright claims). · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Slavkovský štít v pohorí Vysoké Tatry."
   },
   {
     "slug": "predne-solisko",
     "name": "Predné Solisko",
     "mountain_range": "Vysoké Tatry",
-    "peak_elevation_m": 1813,
+    "peak_elevation_m": 2117,
     "valley_elevation_m": 1351,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.1197,
+    "valley_lon": 20.0628,
     "latitude": 49.1306,
     "longitude": 20.0553,
     "starting_point_name": "Štrbské Pleso",
-    "ascent_minutes": 100,
-    "descent_minutes": 70,
+    "ascent_minutes": 150,
+    "descent_minutes": 110,
     "distance_km": 6,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
@@ -89,7 +164,32 @@
     "exposure_tier": "alpine",
     "trailhead_name": "Štrbské Pleso",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Ľahko rozpoznateľný tatranský cieľ",
+        "text": "Predné Solisko je zakončením bočného hrebeňa nad Štrbským Plesom; pod vrcholom stojí Chata pod Soliskom."
+      },
+      {
+        "title": "Od Štrbské Pleso až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Štrbské Pleso; od referenčnej doliny vo výške 1351 m vystúpaš na vrchol Predné Solisko vo výške 2117 m."
+      },
+      {
+        "title": "766 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Predné Solisko je 766 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Predné Solisko",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "6 km v horskom teréne",
+        "text": "Plánovaná trasa na Predné Solisko meria 6 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Hohe_Tatra_%28slowakisch_Vysok%C3%A9_Tatry%2C_polnisch_Tatry_Wysokie%29_-_N%C3%A4he_Predn%C3%A9_Solisko.jpg/1280px-Hohe_Tatra_%28slowakisch_Vysok%C3%A9_Tatry%2C_polnisch_Tatry_Wysokie%29_-_N%C3%A4he_Predn%C3%A9_Solisko.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "s.melzig · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Predné Solisko v pohorí Vysoké Tatry."
   },
   {
     "slug": "velka-svistovka",
@@ -97,8 +197,8 @@
     "mountain_range": "Vysoké Tatry",
     "peak_elevation_m": 2037,
     "valley_elevation_m": 850,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.1667,
+    "valley_lon": 20.2833,
     "latitude": 49.189,
     "longitude": 20.216,
     "starting_point_name": "Tatranská Lomnica",
@@ -106,13 +206,38 @@
     "descent_minutes": 190,
     "distance_km": 14,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: chodníky nad Skalnatým plesom sú zatvorené od 1. novembra do 14. júna.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Prešovský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Tatranská Lomnica",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Medzi Skalnatým a Zeleným plesom",
+        "text": "Veľká Svišťovka leží na hrebeni od Skalnatého plesa smerom k Bielemu plesu a ponúka pohľady do Doliny Zeleného plesa."
+      },
+      {
+        "title": "Od Tatranská Lomnica až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Tatranská Lomnica; od referenčnej doliny vo výške 850 m vystúpaš na vrchol Veľká Svišťovka vo výške 2037 m."
+      },
+      {
+        "title": "1187 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľká Svišťovka je 1187 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľká Svišťovka",
+        "text": "Katalógový odhad ráta s výstupom 4 h 30 min a zostupom 3 h 10 min; spolu je to približne 7 h 40 min čistej chôdze."
+      },
+      {
+        "title": "14 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľká Svišťovka meria 14 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Vysok%C3%A9_Tatry%2C_Ve%C4%BEk%C3%A1_Svi%C5%A1%C5%A5ovka_-_vrchol_2013_%285%29.JPG/1280px-Vysok%C3%A9_Tatry%2C_Ve%C4%BEk%C3%A1_Svi%C5%A1%C5%A5ovka_-_vrchol_2013_%285%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Michal Klajban · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Veľká Svišťovka v pohorí Vysoké Tatry."
   },
   {
     "slug": "ostrva",
@@ -120,8 +245,8 @@
     "mountain_range": "Vysoké Tatry",
     "peak_elevation_m": 1984,
     "valley_elevation_m": 1494,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.1519,
+    "valley_lon": 20.0814,
     "latitude": 49.1553,
     "longitude": 20.0486,
     "starting_point_name": "Popradské pleso",
@@ -129,13 +254,38 @@
     "descent_minutes": 60,
     "distance_km": 5,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP: chodník je zatvorený od 1. novembra do 14. júna.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Prešovský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Popradské pleso",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Sedlo s ikonickými serpentínami",
+        "text": "Pod vrcholom Ostrvy sa nachádza Popradské pleso; chodník na blízke sedlo Ostrva je známy hustými serpentínami vo svahu."
+      },
+      {
+        "title": "Od Popradské pleso až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Popradské pleso; od referenčnej doliny vo výške 1494 m vystúpaš na vrchol Ostrva vo výške 1984 m."
+      },
+      {
+        "title": "490 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Ostrva je 490 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Ostrva",
+        "text": "Katalógový odhad ráta s výstupom 1 h 30 min a zostupom 1 h 00 min; spolu je to približne 2 h 30 min čistej chôdze."
+      },
+      {
+        "title": "5 km v horskom teréne",
+        "text": "Plánovaná trasa na Ostrva meria 5 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": null,
+    "hero_image_credit": null,
+    "hero_image_caption": null
   },
   {
     "slug": "dumbier",
@@ -143,8 +293,8 @@
     "mountain_range": "Nízke Tatry",
     "peak_elevation_m": 2043,
     "valley_elevation_m": 925,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.9704,
+    "valley_lon": 19.5845,
     "latitude": 48.9319,
     "longitude": 19.6228,
     "starting_point_name": "Jasná – Záhradky",
@@ -158,7 +308,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Jasná – Záhradky",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Nízkych Tatier",
+        "text": "Ďumbier s výškou 2 043 m je najvyšším vrchom Nízkych Tatier; za dobrej viditeľnosti vidno Tatry aj vzdialenejšie pohoria."
+      },
+      {
+        "title": "Od Jasná – Záhradky až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Jasná – Záhradky; od referenčnej doliny vo výške 925 m vystúpaš na vrchol Ďumbier vo výške 2043 m."
+      },
+      {
+        "title": "1118 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Ďumbier je 1118 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Ďumbier",
+        "text": "Katalógový odhad ráta s výstupom 4 h 30 min a zostupom 3 h 10 min; spolu je to približne 7 h 40 min čistej chôdze."
+      },
+      {
+        "title": "15 km v horskom teréne",
+        "text": "Plánovaná trasa na Ďumbier meria 15 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/18/Low_tatra_dumbier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Autor neuveden · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Ďumbier v pohorí Nízke Tatry."
   },
   {
     "slug": "chopok",
@@ -166,8 +341,8 @@
     "mountain_range": "Nízke Tatry",
     "peak_elevation_m": 2024,
     "valley_elevation_m": 925,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.9704,
+    "valley_lon": 19.5845,
     "latitude": 48.9433,
     "longitude": 19.5906,
     "starting_point_name": "Jasná – Záhradky",
@@ -181,7 +356,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Jasná – Záhradky",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Hrebeňový uzol Nízkych Tatier",
+        "text": "Chopok je významným turistickým aj lyžiarskym uzlom s lanovkovým napojením na severnú a južnú stranu pohoria."
+      },
+      {
+        "title": "Od Jasná – Záhradky až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Jasná – Záhradky; od referenčnej doliny vo výške 925 m vystúpaš na vrchol Chopok vo výške 2024 m."
+      },
+      {
+        "title": "1099 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Chopok je 1099 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Chopok",
+        "text": "Katalógový odhad ráta s výstupom 3 h 40 min a zostupom 2 h 30 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Chopok meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Pohled_na_zimni_Chopok.jpg/1280px-Pohled_na_zimni_Chopok.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "EmilZatopek at Czech Wikipedia · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Chopok v pohorí Nízke Tatry."
   },
   {
     "slug": "chabenec",
@@ -189,8 +389,8 @@
     "mountain_range": "Nízke Tatry",
     "peak_elevation_m": 1955,
     "valley_elevation_m": 925,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.9704,
+    "valley_lon": 19.5845,
     "latitude": 48.9464,
     "longitude": 19.5136,
     "starting_point_name": "Jasná – Záhradky",
@@ -204,7 +404,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Jasná – Záhradky",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Tichší vrchol hlavného hrebeňa",
+        "text": "Chabenec leží na hlavnom hrebeni Nízkych Tatier západne od Ďumbiera a jeho otvorený trávnatý vrchol ponúka široké výhľady."
+      },
+      {
+        "title": "Od Jasná – Záhradky až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Jasná – Záhradky; od referenčnej doliny vo výške 925 m vystúpaš na vrchol Chabenec vo výške 1955 m."
+      },
+      {
+        "title": "1030 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Chabenec je 1030 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Chabenec",
+        "text": "Katalógový odhad ráta s výstupom 5 h 30 min a zostupom 4 h 10 min; spolu je to približne 9 h 40 min čistej chôdze."
+      },
+      {
+        "title": "19 km v horskom teréne",
+        "text": "Plánovaná trasa na Chabenec meria 19 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/N%C3%ADzk%C3%A9_Tatry%2C_NPR_Skalka_%28Chabenec%29.JPG/1280px-N%C3%ADzk%C3%A9_Tatry%2C_NPR_Skalka_%28Chabenec%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Michal Klajban · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Chabenec v pohorí Nízke Tatry."
   },
   {
     "slug": "kralova-hola",
@@ -212,8 +437,8 @@
     "mountain_range": "Nízke Tatry",
     "peak_elevation_m": 1946,
     "valley_elevation_m": 880,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.85,
+    "valley_lon": 20.189,
     "latitude": 48.8653,
     "longitude": 19.9806,
     "starting_point_name": "Telgárt",
@@ -227,30 +452,80 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Telgárt",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Pramenná hora veľkých riek",
+        "text": "Kráľova hoľa je pramennou oblasťou riek Hron, Hornád, Hnilec a Čierny Váh; na vrchole stojí výrazný televízny vysielač."
+      },
+      {
+        "title": "Od Telgárt až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Telgárt; od referenčnej doliny vo výške 880 m vystúpaš na vrchol Kráľova hoľa vo výške 1946 m."
+      },
+      {
+        "title": "1066 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Kráľova hoľa je 1066 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Kráľova hoľa",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 2 h 50 min; spolu je to približne 6 h 50 min čistej chôdze."
+      },
+      {
+        "title": "13 km v horskom teréne",
+        "text": "Plánovaná trasa na Kráľova hoľa meria 13 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kr%C3%A1%C4%BEova_ho%C4%BEa_001.jpg/1280px-Kr%C3%A1%C4%BEova_ho%C4%BEa_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Milan Bališin · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Kráľova hoľa v pohorí Nízke Tatry."
   },
   {
     "slug": "prasiva",
     "name": "Prašivá",
     "mountain_range": "Nízke Tatry",
     "peak_elevation_m": 1652,
-    "valley_elevation_m": 1238,
-    "valley_lat": null,
-    "valley_lon": null,
-    "latitude": 48.9097,
-    "longitude": 19.7547,
-    "starting_point_name": "Čertovica",
-    "ascent_minutes": 140,
-    "descent_minutes": 100,
+    "valley_elevation_m": 1099,
+    "valley_lat": 48.874,
+    "valley_lon": 19.276,
+    "latitude": 48.8772,
+    "longitude": 19.3176,
+    "starting_point_name": "Hiadeľské sedlo",
+    "ascent_minutes": 150,
+    "descent_minutes": 110,
     "distance_km": 8,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
     "seasonal_closure_note": null,
     "region": null,
     "exposure_tier": "ridge",
-    "trailhead_name": "Čertovica",
+    "trailhead_name": "Hiadeľské sedlo",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Začiatok západného hrebeňa",
+        "text": "Prašivá tvorí západný začiatok hlavného hrebeňa Nízkych Tatier v oblasti Hiadeľského sedla."
+      },
+      {
+        "title": "Od Hiadeľské sedlo až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Hiadeľské sedlo; od referenčnej doliny vo výške 1099 m vystúpaš na vrchol Prašivá vo výške 1652 m."
+      },
+      {
+        "title": "553 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Prašivá je 553 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Prašivá",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Prašivá meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/N%C3%ADzk%C3%A9_Tatry%2C_Pra%C5%A1iv%C3%A1%2C_Hiade%C4%BEsk%C3%A1_dolina_01.jpg/1280px-N%C3%ADzk%C3%A9_Tatry%2C_Pra%C5%A1iv%C3%A1%2C_Hiade%C4%BEsk%C3%A1_dolina_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Daniel Baránek · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Prašivá v pohorí Nízke Tatry."
   },
   {
     "slug": "velka-chochula",
@@ -258,8 +533,8 @@
     "mountain_range": "Nízke Tatry",
     "peak_elevation_m": 1753,
     "valley_elevation_m": 1000,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.874,
+    "valley_lon": 19.276,
     "latitude": 48.95,
     "longitude": 19.38,
     "starting_point_name": "Hiadeľské sedlo",
@@ -273,7 +548,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Hiadeľské sedlo",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Otvorený hrebeň s výhľadmi",
+        "text": "Veľká Chochuľa patrí k výrazným vrcholom západnej časti Nízkych Tatier a jej holnatý vrchol ponúka kruhové výhľady."
+      },
+      {
+        "title": "Od Hiadeľské sedlo až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Hiadeľské sedlo; od referenčnej doliny vo výške 1000 m vystúpaš na vrchol Veľká Chochuľa vo výške 1753 m."
+      },
+      {
+        "title": "753 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľká Chochuľa je 753 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľká Chochuľa",
+        "text": "Katalógový odhad ráta s výstupom 3 h 20 min a zostupom 2 h 30 min; spolu je to približne 5 h 50 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľká Chochuľa meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/N%C3%ADzk%C3%A9_Tatry%2C_Tlst%C3%A1_%26_Ve%C4%BEk%C3%A1_ho%C4%BEa_01.jpg/1280px-N%C3%ADzk%C3%A9_Tatry%2C_Tlst%C3%A1_%26_Ve%C4%BEk%C3%A1_ho%C4%BEa_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Daniel Baránek · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Veľká Chochuľa v pohorí Nízke Tatry."
   },
   {
     "slug": "velky-rozsutec",
@@ -281,22 +581,47 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1610,
     "valley_elevation_m": 635,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.232,
+    "valley_lon": 19.058,
     "latitude": 49.2186,
     "longitude": 19.1058,
     "starting_point_name": "Štefanová",
     "ascent_minutes": 210,
     "descent_minutes": 150,
     "distance_km": 9,
-    "seasonal_closure_start": null,
-    "seasonal_closure_end": null,
-    "seasonal_closure_note": "Úsek cez Nižné/Vyšné Tiesňavy býva v zime uzavretý – overiť u správy NP Malá Fatra.",
+    "seasonal_closure_start": "03-01",
+    "seasonal_closure_end": "06-15",
+    "seasonal_closure_note": "Jarná sezónna uzávera vybraných chodníkov v NP Malá Fatra od 1. marca do 15. júna.",
     "region": "Žilinský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Štefanová",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Vápencová dominanta Malej Fatry",
+        "text": "Veľký Rozsutec je jedným z najznámejších vrcholov Malej Fatry; jeho skalnatý vápencový kužeľ je dominantou Krivánskej Fatry."
+      },
+      {
+        "title": "Od Štefanová až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Štefanová; od referenčnej doliny vo výške 635 m vystúpaš na vrchol Veľký Rozsutec vo výške 1610 m."
+      },
+      {
+        "title": "975 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľký Rozsutec je 975 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľký Rozsutec",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 30 min; spolu je to približne 6 h 00 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľký Rozsutec meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Velk%C3%BD_Rozsutec_ze_sedla_Prieslop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Prazak · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Veľký Rozsutec v pohorí Malá Fatra."
   },
   {
     "slug": "maly-rozsutec",
@@ -304,8 +629,8 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1344,
     "valley_elevation_m": 635,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.232,
+    "valley_lon": 19.058,
     "latitude": 49.227,
     "longitude": 19.105,
     "starting_point_name": "Štefanová",
@@ -319,7 +644,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Štefanová",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Skalnatý sused Rozsutca",
+        "text": "Malý Rozsutec stojí nad obcou Terchová pri Jánošíkových dierach a jeho strmý skalnatý vrchol tvorí výraznú dvojicu s Veľkým Rozsutcom."
+      },
+      {
+        "title": "Od Štefanová až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Štefanová; od referenčnej doliny vo výške 635 m vystúpaš na vrchol Malý Rozsutec vo výške 1344 m."
+      },
+      {
+        "title": "709 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Malý Rozsutec je 709 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Malý Rozsutec",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Malý Rozsutec meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Mal%C3%A1_Fatra%2C_Mal%C3%BD_Rozsutec%2C_vrchol.jpg/1280px-Mal%C3%A1_Fatra%2C_Mal%C3%BD_Rozsutec%2C_vrchol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Palickap · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Malý Rozsutec v pohorí Malá Fatra."
   },
   {
     "slug": "velky-kriven",
@@ -327,8 +677,8 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1709,
     "valley_elevation_m": 640,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.232,
+    "valley_lon": 19.058,
     "latitude": 49.1892,
     "longitude": 19.0206,
     "starting_point_name": "Vrátna – Štefanová",
@@ -342,7 +692,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Vrátna – Štefanová",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Najvyšší bod Malej Fatry",
+        "text": "Veľký Kriváň je najvyšším vrcholom Malej Fatry; na hlavný hrebeň sa dá dostať aj lanovkou na Snilovské sedlo."
+      },
+      {
+        "title": "Od Vrátna – Štefanová až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Vrátna – Štefanová; od referenčnej doliny vo výške 640 m vystúpaš na vrchol Veľký Kriváň vo výške 1709 m."
+      },
+      {
+        "title": "1069 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľký Kriváň je 1069 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľký Kriváň",
+        "text": "Katalógový odhad ráta s výstupom 4 h 30 min a zostupom 3 h 10 min; spolu je to približne 7 h 40 min čistej chôdze."
+      },
+      {
+        "title": "15 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľký Kriváň meria 15 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Velky_krivan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Juloml · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Veľký Kriváň v pohorí Malá Fatra."
   },
   {
     "slug": "chleb",
@@ -350,8 +725,8 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1647,
     "valley_elevation_m": 640,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.232,
+    "valley_lon": 19.058,
     "latitude": 49.2042,
     "longitude": 19.0267,
     "starting_point_name": "Vrátna – Štefanová",
@@ -365,7 +740,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Vrátna – Štefanová",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Hrebeň nad Vrátňou dolinou",
+        "text": "Chleb je výrazný vrchol hlavného hrebeňa Malej Fatry nad Vrátňou dolinou a obľúbeným východiskom hrebeňových túr."
+      },
+      {
+        "title": "Od Vrátna – Štefanová až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Vrátna – Štefanová; od referenčnej doliny vo výške 640 m vystúpaš na vrchol Chleb vo výške 1647 m."
+      },
+      {
+        "title": "1007 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Chleb je 1007 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Chleb",
+        "text": "Katalógový odhad ráta s výstupom 3 h 15 min a zostupom 2 h 10 min; spolu je to približne 5 h 25 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Chleb meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Mala_Fatra._From_Snilovske_Sedlo_to_Chleb%2C_Poludnovy_Gron%2C_Dolina_Wratna_01.jpg/1280px-Mala_Fatra._From_Snilovske_Sedlo_to_Chleb%2C_Poludnovy_Gron%2C_Dolina_Wratna_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "MOs810 · CC BY 4.0",
+    "hero_image_caption": "Pohľad na vrch Chleb v pohorí Malá Fatra."
   },
   {
     "slug": "maly-kriven",
@@ -373,8 +773,8 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1671,
     "valley_elevation_m": 640,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.232,
+    "valley_lon": 19.058,
     "latitude": 49.2,
     "longitude": 19.04,
     "starting_point_name": "Vrátna – Štefanová",
@@ -388,7 +788,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Vrátna – Štefanová",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Dlhý výhľadový hrebeň",
+        "text": "Malý Kriváň leží na hlavnom hrebeni Malej Fatry medzi Suchým a Veľkým Kriváňom a patrí k najvyšším bodom pohoria."
+      },
+      {
+        "title": "Od Vrátna – Štefanová až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Vrátna – Štefanová; od referenčnej doliny vo výške 640 m vystúpaš na vrchol Malý Kriváň vo výške 1671 m."
+      },
+      {
+        "title": "1031 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Malý Kriváň je 1031 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Malý Kriváň",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 2 h 40 min; spolu je to približne 6 h 40 min čistej chôdze."
+      },
+      {
+        "title": "13 km v horskom teréne",
+        "text": "Plánovaná trasa na Malý Kriváň meria 13 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Maly_Krivan_pohlad.jpg/1280px-Maly_Krivan_pohlad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Vegetator · CC BY 3.0",
+    "hero_image_caption": "Pohľad na vrch Malý Kriváň v pohorí Malá Fatra."
   },
   {
     "slug": "stoh",
@@ -396,8 +821,8 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1607,
     "valley_elevation_m": 635,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.232,
+    "valley_lon": 19.058,
     "latitude": 49.222,
     "longitude": 19.125,
     "starting_point_name": "Štefanová",
@@ -411,7 +836,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Štefanová",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Trávnatá pyramída na hrebeni",
+        "text": "Stoh je nápadný trávnatý vrchol v hlavnom hrebeni Malej Fatry medzi Rozsutcom a Poludňovým grúňom."
+      },
+      {
+        "title": "Od Štefanová až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Štefanová; od referenčnej doliny vo výške 635 m vystúpaš na vrchol Stoh vo výške 1607 m."
+      },
+      {
+        "title": "972 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Stoh je 972 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Stoh",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 40 min; spolu je to približne 4 h 10 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Stoh meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Stoh_2_MF3.jpg/1280px-Stoh_2_MF3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Jerzy Opioła · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Stoh v pohorí Malá Fatra."
   },
   {
     "slug": "ostredok",
@@ -419,8 +869,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1592,
     "valley_elevation_m": 1000,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.884,
+    "valley_lon": 19.059,
     "latitude": 48.8206,
     "longitude": 19.0922,
     "starting_point_name": "Kráľova studňa",
@@ -434,7 +884,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Kráľova studňa",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Veľkej Fatry",
+        "text": "Ostredok dosahuje 1 592 m a je najvyšším vrchom Veľkej Fatry; leží v otvorenom vysokohorskom hrebeni."
+      },
+      {
+        "title": "Od Kráľova studňa až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Kráľova studňa; od referenčnej doliny vo výške 1000 m vystúpaš na vrchol Ostredok vo výške 1592 m."
+      },
+      {
+        "title": "592 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Ostredok je 592 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Ostredok",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Ostredok meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Ostredok%2C_vrchol.jpg/1280px-Ostredok%2C_vrchol.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "I would appreciate being notified if you use my work outside Wikimedia. More of my work can be found in my personal gallery . · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Ostredok v pohorí Veľká Fatra."
   },
   {
     "slug": "krizna",
@@ -442,8 +917,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1574,
     "valley_elevation_m": 650,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.836,
+    "valley_lon": 19.11,
     "latitude": 48.875,
     "longitude": 19.0083,
     "starting_point_name": "Staré Hory",
@@ -457,7 +932,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Staré Hory",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Rozhľadový bod nad Turcom",
+        "text": "Krížna patrí k najvyšším vrcholom Veľkej Fatry a jej otvorený hrebeň poskytuje výhľady na Turiec, Liptov aj Nízke Tatry."
+      },
+      {
+        "title": "Od Staré Hory až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Staré Hory; od referenčnej doliny vo výške 650 m vystúpaš na vrchol Krížna vo výške 1574 m."
+      },
+      {
+        "title": "924 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Krížna je 924 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Krížna",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 2 h 50 min; spolu je to približne 6 h 50 min čistej chôdze."
+      },
+      {
+        "title": "13 km v horskom teréne",
+        "text": "Plánovaná trasa na Krížna meria 13 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Velka_Fatra%2C_Krizna.jpg/1280px-Velka_Fatra%2C_Krizna.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Pe3kZA · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Krížna v pohorí Veľká Fatra."
   },
   {
     "slug": "ploska",
@@ -465,8 +965,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1532,
     "valley_elevation_m": 780,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.947,
+    "valley_lon": 18.929,
     "latitude": 48.9028,
     "longitude": 19.0883,
     "starting_point_name": "Blatnica – Gaderská dolina",
@@ -480,30 +980,80 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Blatnica – Gaderská dolina",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Rozložité lúčne temeno",
+        "text": "Ploská dostala meno podľa širokého, takmer plochého vrcholového temena; chodníky cez ňu prepájajú hlavný hrebeň Veľkej Fatry."
+      },
+      {
+        "title": "Od Blatnica – Gaderská dolina až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Blatnica – Gaderská dolina; od referenčnej doliny vo výške 780 m vystúpaš na vrchol Ploská vo výške 1532 m."
+      },
+      {
+        "title": "752 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Ploská je 752 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Ploská",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 30 min; spolu je to približne 6 h 00 min čistej chôdze."
+      },
+      {
+        "title": "12 km v horskom teréne",
+        "text": "Plánovaná trasa na Ploská meria 12 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Plosk%C3%A1%2C_Ve%C4%BEk%C3%A1_Fatra_%28SVK%29_-_view_from_under_K%C3%BD%C5%A1ky.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Caroig · CC BY-SA 2.5",
+    "hero_image_caption": "Pohľad na vrch Ploská v pohorí Veľká Fatra."
   },
   {
     "slug": "velka-luka",
     "name": "Veľká Lúka",
-    "mountain_range": "Veľká Fatra",
+    "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1475,
-    "valley_elevation_m": 650,
-    "valley_lat": null,
-    "valley_lon": null,
-    "latitude": 48.8861,
-    "longitude": 19.0583,
-    "starting_point_name": "Staré Hory",
-    "ascent_minutes": 210,
-    "descent_minutes": 150,
-    "distance_km": 11,
+    "valley_elevation_m": 1260,
+    "valley_lat": 49.0948,
+    "valley_lon": 18.8339,
+    "latitude": 49.0908,
+    "longitude": 18.8147,
+    "starting_point_name": "Martinské hole",
+    "ascent_minutes": 55,
+    "descent_minutes": 45,
+    "distance_km": 3.7,
     "seasonal_closure_start": null,
     "seasonal_closure_end": null,
     "seasonal_closure_note": null,
-    "region": null,
+    "region": "Žilinský kraj",
     "exposure_tier": "ridge",
-    "trailhead_name": "Staré Hory",
+    "trailhead_name": "Martinské hole",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Najvyšší bod Lúčanskej Malej Fatry",
+        "text": "Veľká Lúka je najvyšším vrchom Lúčanskej Malej Fatry a leží v oblasti Martinských holí."
+      },
+      {
+        "title": "Od Martinské hole až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Martinské hole; od referenčnej doliny vo výške 1260 m vystúpaš na vrchol Veľká Lúka vo výške 1475 m."
+      },
+      {
+        "title": "215 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľká Lúka je 215 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľká Lúka",
+        "text": "Katalógový odhad ráta s výstupom 55 min a zostupom 45 min; spolu je to približne 1 h 40 min čistej chôdze."
+      },
+      {
+        "title": "3.7 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľká Lúka meria 3.7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Velka_luka.JPG/1280px-Velka_luka.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Pe3kZA · CC0",
+    "hero_image_caption": "Pohľad na vrch Veľká Lúka v pohorí Malá Fatra."
   },
   {
     "slug": "rakytov",
@@ -511,8 +1061,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1567,
     "valley_elevation_m": 620,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.744,
+    "valley_lon": 18.914,
     "latitude": 48.8528,
     "longitude": 19.1183,
     "starting_point_name": "Kremnické Bane",
@@ -526,7 +1076,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Kremnické Bane",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Samostatná dominanta južnej Fatry",
+        "text": "Rakytov je výrazný kužeľovitý vrchol južnej časti Veľkej Fatry s panorámou na okolité fatranské hrebene."
+      },
+      {
+        "title": "Od Kremnické Bane až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Kremnické Bane; od referenčnej doliny vo výške 620 m vystúpaš na vrchol Rakytov vo výške 1567 m."
+      },
+      {
+        "title": "947 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Rakytov je 947 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Rakytov",
+        "text": "Katalógový odhad ráta s výstupom 3 h 50 min a zostupom 2 h 40 min; spolu je to približne 6 h 30 min čistej chôdze."
+      },
+      {
+        "title": "12 km v horskom teréne",
+        "text": "Plánovaná trasa na Rakytov meria 12 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Ve%C4%BEk%C3%A1_Fatra%2C_Rakytov_-_vrchol_%281%29.JPG/1280px-Ve%C4%BEk%C3%A1_Fatra%2C_Rakytov_-_vrchol_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Michal Klajban · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Rakytov v pohorí Veľká Fatra."
   },
   {
     "slug": "borisov",
@@ -534,8 +1109,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1510,
     "valley_elevation_m": 690,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.936,
+    "valley_lon": 18.984,
     "latitude": 48.9158,
     "longitude": 19.0508,
     "starting_point_name": "Necpaly",
@@ -549,7 +1124,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Necpaly",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Chata pod vrcholovým hrebeňom",
+        "text": "Pod vrcholom Borišova stojí horská Chata pod Borišovom, ktorá patrí medzi známe zastávky hrebeňových prechodov Veľkej Fatry."
+      },
+      {
+        "title": "Od Necpaly až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Necpaly; od referenčnej doliny vo výške 690 m vystúpaš na vrchol Borišov vo výške 1510 m."
+      },
+      {
+        "title": "820 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Borišov je 820 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Borišov",
+        "text": "Katalógový odhad ráta s výstupom 3 h 40 min a zostupom 2 h 30 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "12 km v horskom teréne",
+        "text": "Plánovaná trasa na Borišov meria 12 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Bori%C5%A1ov%2C_Ve%C4%BEk%C3%A1_Fatra_%28SVK%29_-_view_from_Kra%C4%8Dkov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Caroig · CC BY-SA 2.5",
+    "hero_image_caption": "Pohľad na vrch Borišov v pohorí Veľká Fatra."
   },
   {
     "slug": "koprovsky-stit",
@@ -557,22 +1157,44 @@
     "mountain_range": "Vysoké Tatry",
     "peak_elevation_m": 2363,
     "valley_elevation_m": 1350,
-    "valley_lat": null,
-    "valley_lon": null,
-    "latitude": 49.11944,
-    "longitude": 20.06306,
+    "valley_lat": 49.1519,
+    "valley_lon": 20.0814,
+    "latitude": 49.1822,
+    "longitude": 20.0483,
     "starting_point_name": "Štrbské Pleso",
     "ascent_minutes": 300,
     "descent_minutes": 240,
     "distance_km": 18,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP; pred túrou over aktuálny stav chodníka.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Prešovský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Štrbské Pleso",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Vyhliadka na Veľké Hincovo pleso",
+        "text": "Z Kôprovského štítu sa otvára jeden z najlepších pohľadov na Veľké Hincovo pleso a okolité tatranské štíty."
+      },
+      {
+        "title": "Od Štrbské Pleso až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Štrbské Pleso; od referenčnej doliny vo výške 1350 m vystúpaš na vrchol Kôprovský štít vo výške 2363 m."
+      },
+      {
+        "title": "1013 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Kôprovský štít je 1013 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Kôprovský štít",
+        "text": "Katalógový odhad ráta s výstupom 5 h 00 min a zostupom 4 h 00 min; spolu je to približne 9 h 00 min čistej chôdze."
+      },
+      {
+        "title": "18 km v horskom teréne",
+        "text": "Plánovaná trasa na Kôprovský štít meria 18 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "jahnaci-stit",
@@ -580,8 +1202,8 @@
     "mountain_range": "Vysoké Tatry",
     "peak_elevation_m": 2230,
     "valley_elevation_m": 915,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.23,
+    "valley_lon": 20.304,
     "latitude": 49.2197,
     "longitude": 20.208,
     "starting_point_name": "Biela voda",
@@ -589,13 +1211,38 @@
     "descent_minutes": 240,
     "distance_km": 18,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera TANAP; pred túrou over aktuálny stav chodníka.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Prešovský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Biela voda",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Východná brána do vysokých Tatier",
+        "text": "Jahňací štít je výrazným cieľom nad Dolinou Zeleného plesa; záverečný výstup vedie exponovaným terénom s reťazami."
+      },
+      {
+        "title": "Od Biela voda až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Biela voda; od referenčnej doliny vo výške 915 m vystúpaš na vrchol Jahňací štít vo výške 2230 m."
+      },
+      {
+        "title": "1315 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Jahňací štít je 1315 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Jahňací štít",
+        "text": "Katalógový odhad ráta s výstupom 5 h 00 min a zostupom 4 h 00 min; spolu je to približne 9 h 00 min čistej chôdze."
+      },
+      {
+        "title": "18 km v horskom teréne",
+        "text": "Plánovaná trasa na Jahňací štít meria 18 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Vysok%C3%A9_Tatry%2C_Dolina_Bielej_vody%2C_cestou_od_Zelen%C3%A9ho_plesa_na_Jah%C5%88ac%C3%AD_%C5%A1t%C3%ADt_%2818%29.JPG/1280px-Vysok%C3%A9_Tatry%2C_Dolina_Bielej_vody%2C_cestou_od_Zelen%C3%A9ho_plesa_na_Jah%C5%88ac%C3%AD_%C5%A1t%C3%ADt_%2818%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Michal Klajban · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Jahňací štít v pohorí Vysoké Tatry."
   },
   {
     "slug": "velky-bok",
@@ -603,8 +1250,8 @@
     "mountain_range": "Nízke Tatry",
     "peak_elevation_m": 1727,
     "valley_elevation_m": 750,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.001,
+    "valley_lon": 19.787,
     "latitude": 48.94318,
     "longitude": 19.87833,
     "starting_point_name": "Malužiná",
@@ -618,7 +1265,29 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Malužiná",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Odľahlý vrchol na južnom hrebeni",
+        "text": "Veľký bok leží mimo najrušnejších turistických trás Nízkych Tatier a jeho poloha ponúka pokojnejší pohľad na hlavný hrebeň."
+      },
+      {
+        "title": "Od Malužiná až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Malužiná; od referenčnej doliny vo výške 750 m vystúpaš na vrchol Veľký bok vo výške 1727 m."
+      },
+      {
+        "title": "977 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľký bok je 977 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľký bok",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 3 h 00 min; spolu je to približne 7 h 00 min čistej chôdze."
+      },
+      {
+        "title": "14 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľký bok meria 14 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "klak-mala-fatra",
@@ -626,8 +1295,8 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1352,
     "valley_elevation_m": 802,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.99,
+    "valley_lon": 18.6,
     "latitude": 48.98054,
     "longitude": 18.64201,
     "starting_point_name": "Fačkovské sedlo",
@@ -641,7 +1310,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Fačkovské sedlo",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Skalná rozhľadňa nad Fačkovom",
+        "text": "Kľak v Lúčanskej Malej Fatre je známy skalnatým vrcholom s kruhovým výhľadom na okolité pohoria."
+      },
+      {
+        "title": "Od Fačkovské sedlo až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Fačkovské sedlo; od referenčnej doliny vo výške 802 m vystúpaš na vrchol Kľak vo výške 1352 m."
+      },
+      {
+        "title": "550 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Kľak je 550 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Kľak",
+        "text": "Katalógový odhad ráta s výstupom 2 h 00 min a zostupom 1 h 30 min; spolu je to približne 3 h 30 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Kľak meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Pohlad_na_k%C4%BEak_-_panoramio.jpg/1280px-Pohlad_na_k%C4%BEak_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Branik P · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Kľak v pohorí Malá Fatra."
   },
   {
     "slug": "suchy-mala-fatra",
@@ -649,8 +1343,8 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1468,
     "valley_elevation_m": 450,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.09,
+    "valley_lon": 18.89,
     "latitude": 49.11444,
     "longitude": 18.95083,
     "starting_point_name": "Turčianske Kľačany",
@@ -664,7 +1358,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Turčianske Kľačany",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Severný vstup na fatranský hrebeň",
+        "text": "Suchý uzatvára severovýchodnú časť hlavného hrebeňa Malej Fatry a ponúka výhľad na Turiec aj Kysuce."
+      },
+      {
+        "title": "Od Turčianske Kľačany až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Turčianske Kľačany; od referenčnej doliny vo výške 450 m vystúpaš na vrchol Suchý vo výške 1468 m."
+      },
+      {
+        "title": "1018 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Suchý je 1018 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Suchý",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 3 h 00 min; spolu je to približne 7 h 00 min čistej chôdze."
+      },
+      {
+        "title": "13 km v horskom teréne",
+        "text": "Plánovaná trasa na Suchý meria 13 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/NPR_Such%C3%BD%2C_bu%C4%8Dina.jpg/1280px-NPR_Such%C3%BD%2C_bu%C4%8Dina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Daniel Baránek · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Suchý v pohorí Malá Fatra."
   },
   {
     "slug": "poludnovy-grun",
@@ -672,8 +1391,8 @@
     "mountain_range": "Malá Fatra",
     "peak_elevation_m": 1460,
     "valley_elevation_m": 970,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 49.239,
+    "valley_lon": 19.051,
     "latitude": 49.20889,
     "longitude": 19.06389,
     "starting_point_name": "Chata na Grúni",
@@ -687,7 +1406,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Chata na Grúni",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Lúčne svahy nad Vrátňou",
+        "text": "Poludňový grúň je široký trávnatý vrchol nad Vrátňou dolinou a v zime slúži aj ako známa lyžiarska lokalita."
+      },
+      {
+        "title": "Od Chata na Grúni až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Chata na Grúni; od referenčnej doliny vo výške 970 m vystúpaš na vrchol Poludňový grúň vo výške 1460 m."
+      },
+      {
+        "title": "490 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Poludňový grúň je 490 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Poludňový grúň",
+        "text": "Katalógový odhad ráta s výstupom 1 h 40 min a zostupom 1 h 10 min; spolu je to približne 2 h 50 min čistej chôdze."
+      },
+      {
+        "title": "5 km v horskom teréne",
+        "text": "Plánovaná trasa na Poludňový grúň meria 5 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Polud%C5%88ov%C3%BD_gr%C3%BA%C5%88%2C_Stoh.jpg/1280px-Polud%C5%88ov%C3%BD_gr%C3%BA%C5%88%2C_Stoh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Daniel Baránek · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Poludňový grúň v pohorí Malá Fatra."
   },
   {
     "slug": "tlsta",
@@ -695,8 +1439,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1373,
     "valley_elevation_m": 500,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.937,
+    "valley_lon": 18.927,
     "latitude": 48.93417,
     "longitude": 18.97139,
     "starting_point_name": "Blatnica",
@@ -710,7 +1454,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Blatnica",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Vápencový masív s jaskyňami",
+        "text": "Tlstá je súčasťou krasového masívu nad Gaderskou dolinou; v jej vápencoch vznikli jaskyne a skalné útvary."
+      },
+      {
+        "title": "Od Blatnica až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Blatnica; od referenčnej doliny vo výške 500 m vystúpaš na vrchol Tlstá vo výške 1373 m."
+      },
+      {
+        "title": "873 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Tlstá je 873 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Tlstá",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 30 min; spolu je to približne 5 h 30 min čistej chôdze."
+      },
+      {
+        "title": "12 km v horskom teréne",
+        "text": "Plánovaná trasa na Tlstá meria 12 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/NP_Ve%C4%BEk%C3%A1_Fatra%2C_Tlst%C3%A1%2C_vrcholov%C3%A1_kniha_%282%29.jpg/1280px-NP_Ve%C4%BEk%C3%A1_Fatra%2C_Tlst%C3%A1%2C_vrcholov%C3%A1_kniha_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Palickap · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Tlstá v pohorí Veľká Fatra."
   },
   {
     "slug": "ostra-velka-fatra",
@@ -718,8 +1487,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1247,
     "valley_elevation_m": 500,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.937,
+    "valley_lon": 18.927,
     "latitude": 48.91889,
     "longitude": 18.96667,
     "starting_point_name": "Blatnica",
@@ -733,7 +1502,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Blatnica",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Skalné okno na vrcholovej hrane",
+        "text": "Ostrá je známa vápencovým skalným bralom a skalným oknom, ktoré patrí k najfotografovanejším miestam Gaderskej doliny."
+      },
+      {
+        "title": "Od Blatnica až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Blatnica; od referenčnej doliny vo výške 500 m vystúpaš na vrchol Ostrá vo výške 1247 m."
+      },
+      {
+        "title": "747 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Ostrá je 747 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Ostrá",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 30 min; spolu je to približne 5 h 30 min čistej chôdze."
+      },
+      {
+        "title": "12 km v horskom teréne",
+        "text": "Plánovaná trasa na Ostrá meria 12 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Ostr%C3%A1%2C_Ve%C4%BEk%C3%A1_Fatra_%28SVK%29_-_Western_Summit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Caroig · CC BY-SA 2.5",
+    "hero_image_caption": "Pohľad na vrch Ostrá v pohorí Veľká Fatra."
   },
   {
     "slug": "zvolen",
@@ -741,8 +1535,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1402,
     "valley_elevation_m": 960,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.874,
+    "valley_lon": 19.223,
     "latitude": 48.89057,
     "longitude": 19.22316,
     "starting_point_name": "Donovaly",
@@ -756,7 +1550,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Donovaly",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Vrchol nad Donovalmi",
+        "text": "Zvolen sa dvíha priamo nad Donovalmi a jeho svahy nadväzujú na lyžiarsky areál Nová hoľa."
+      },
+      {
+        "title": "Od Donovaly až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Donovaly; od referenčnej doliny vo výške 960 m vystúpaš na vrchol Zvolen vo výške 1402 m."
+      },
+      {
+        "title": "442 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Zvolen je 442 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Zvolen",
+        "text": "Katalógový odhad ráta s výstupom 2 h 00 min a zostupom 1 h 30 min; spolu je to približne 3 h 30 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Zvolen meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Zvolen_%28Ve%C4%BEk%C3%A1_Fatra%29.jpg/1280px-Zvolen_%28Ve%C4%BEk%C3%A1_Fatra%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Pudelek (Marcin Szala) · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Zvolen v pohorí Veľká Fatra."
   },
   {
     "slug": "mincol-velka-fatra",
@@ -764,8 +1583,8 @@
     "mountain_range": "Veľká Fatra",
     "peak_elevation_m": 1398,
     "valley_elevation_m": 720,
-    "valley_lat": null,
-    "valley_lon": null,
+    "valley_lat": 48.907,
+    "valley_lon": 19.158,
     "latitude": 48.9502,
     "longitude": 19.157,
     "starting_point_name": "Vyšná Revúca",
@@ -779,7 +1598,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Vyšná Revúca",
     "trailhead_lat": null,
-    "trailhead_lon": null
+    "trailhead_lon": null,
+    "fun_facts": [
+      {
+        "title": "Hrebeňový vrchol nad Revúcou",
+        "text": "Minčol vo Veľkej Fatre leží nad Vyšnou Revúcou a tvorí súčasť otvoreného južného fatranského hrebeňa."
+      },
+      {
+        "title": "Od Vyšná Revúca až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Vyšná Revúca; od referenčnej doliny vo výške 720 m vystúpaš na vrchol Minčol vo výške 1398 m."
+      },
+      {
+        "title": "678 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Minčol je 678 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Minčol",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 30 min; spolu je to približne 6 h 00 min čistej chôdze."
+      },
+      {
+        "title": "12 km v horskom teréne",
+        "text": "Plánovaná trasa na Minčol meria 12 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Min%C4%8Dol_WF1.jpg/1280px-Min%C4%8Dol_WF1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Jerzy Opioła · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Minčol v pohorí Veľká Fatra."
   },
   {
     "slug": "sninsky-kamen",
@@ -802,7 +1646,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Morské oko",
     "trailhead_lat": 48.9143,
-    "trailhead_lon": 22.1995
+    "trailhead_lon": 22.1995,
+    "fun_facts": [
+      {
+        "title": "Dve skalné plošiny nad Morským okom",
+        "text": "Sninský kameň tvoria dve andezitové skalné plošiny, z ktorých sa otvára výhľad na Morské oko a Vihorlatské vrchy."
+      },
+      {
+        "title": "Od Morské oko až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Morské oko; od referenčnej doliny vo výške 618 m vystúpaš na vrchol Sninský kameň vo výške 1006 m."
+      },
+      {
+        "title": "388 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Sninský kameň je 388 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Sninský kameň",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 20 min; spolu je to približne 5 h 20 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Sninský kameň meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Sninsk%C3%BD_kame%C5%88_047.jpg/1280px-Sninsk%C3%BD_kame%C5%88_047.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Milan Bališin · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Sninský kameň v pohorí Vihorlatské vrchy."
   },
   {
     "slug": "vihorlat",
@@ -825,7 +1694,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Morské oko",
     "trailhead_lat": 48.9143,
-    "trailhead_lon": 22.1995
+    "trailhead_lon": 22.1995,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Vihorlatských vrchov",
+        "text": "Vihorlat je najvyšším bodom rovnomenného sopečného pohoria a leží v lesnatej oblasti chránenej krajinnej oblasti Vihorlat."
+      },
+      {
+        "title": "Od Morské oko až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Morské oko; od referenčnej doliny vo výške 618 m vystúpaš na vrchol Vihorlat vo výške 1076 m."
+      },
+      {
+        "title": "458 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Vihorlat je 458 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Vihorlat",
+        "text": "Katalógový odhad ráta s výstupom 3 h 40 min a zostupom 2 h 50 min; spolu je to približne 6 h 30 min čistej chôdze."
+      },
+      {
+        "title": "10 km v horskom teréne",
+        "text": "Plánovaná trasa na Vihorlat meria 10 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Poh%C4%BEad_na_Vihorlat_z_%C4%8Cervenej_skaly.JPG/1280px-Poh%C4%BEad_na_Vihorlat_z_%C4%8Cervenej_skaly.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Milan Bališin · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Vihorlat v pohorí Vihorlatské vrchy."
   },
   {
     "slug": "nezabec",
@@ -848,7 +1742,32 @@
     "exposure_tier": "forest",
     "trailhead_name": "Remetské Hámre",
     "trailhead_lat": 48.8838,
-    "trailhead_lon": 22.2195
+    "trailhead_lon": 22.2195,
+    "fun_facts": [
+      {
+        "title": "Lesnatý vrchol vo Vihorlate",
+        "text": "Nežabec leží v severovýchodnej časti Vihorlatských vrchov, kde krajinu formujú zalesnené sopečné hrebene."
+      },
+      {
+        "title": "Od Remetské Hámre až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Remetské Hámre; od referenčnej doliny vo výške 445 m vystúpaš na vrchol Nežabec vo výške 1023 m."
+      },
+      {
+        "title": "578 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Nežabec je 578 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Nežabec",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Nežabec meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Ne%C5%BEabec_04.jpg/1280px-Ne%C5%BEabec_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Milan Bališin · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Nežabec v pohorí Vihorlatské vrchy."
   },
   {
     "slug": "kremenec",
@@ -871,7 +1790,29 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Nová Sedlica",
     "trailhead_lat": 49.0392,
-    "trailhead_lon": 22.5028
+    "trailhead_lon": 22.5028,
+    "fun_facts": [
+      {
+        "title": "Trojmedzie Slovenska, Poľska a Ukrajiny",
+        "text": "Na Kremenci sa stretávajú hranice Slovenska, Poľska a Ukrajiny; miesto označuje kamenný hraničný obelisk."
+      },
+      {
+        "title": "Od Nová Sedlica až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Nová Sedlica; od referenčnej doliny vo výške 620 m vystúpaš na vrchol Kremenec vo výške 1221 m."
+      },
+      {
+        "title": "601 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Kremenec je 601 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Kremenec",
+        "text": "Katalógový odhad ráta s výstupom 4 h 30 min a zostupom 3 h 30 min; spolu je to približne 8 h 00 min čistej chôdze."
+      },
+      {
+        "title": "14 km v horskom teréne",
+        "text": "Plánovaná trasa na Kremenec meria 14 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "durkovec",
@@ -894,7 +1835,29 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Nová Sedlica",
     "trailhead_lat": 49.0392,
-    "trailhead_lon": 22.5028
+    "trailhead_lon": 22.5028,
+    "fun_facts": [
+      {
+        "title": "Lúky v srdci Polonín",
+        "text": "Ďurkovec leží v odľahlej časti Bukovských vrchov, kde sa striedajú horské lúky s rozsiahlymi bukovými lesmi."
+      },
+      {
+        "title": "Od Nová Sedlica až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Nová Sedlica; od referenčnej doliny vo výške 620 m vystúpaš na vrchol Ďurkovec vo výške 1189 m."
+      },
+      {
+        "title": "569 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Ďurkovec je 569 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Ďurkovec",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 3 h 10 min; spolu je to približne 7 h 10 min čistej chôdze."
+      },
+      {
+        "title": "13 km v horskom teréne",
+        "text": "Plánovaná trasa na Ďurkovec meria 13 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "plasa-poloniny",
@@ -917,7 +1880,29 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Runina",
     "trailhead_lat": 49.0613,
-    "trailhead_lon": 22.3652
+    "trailhead_lon": 22.3652,
+    "fun_facts": [
+      {
+        "title": "Otvorený vrchol nad bukovými lesmi",
+        "text": "Pľaša je trávnatý vrchol Bukovských vrchov obklopený rozsiahlymi lesmi Národného parku Poloniny."
+      },
+      {
+        "title": "Od Runina až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Runina; od referenčnej doliny vo výške 610 m vystúpaš na vrchol Pľaša vo výške 1162 m."
+      },
+      {
+        "title": "552 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Pľaša je 552 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Pľaša",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 3 h 10 min; spolu je to približne 7 h 10 min čistej chôdze."
+      },
+      {
+        "title": "13 km v horskom teréne",
+        "text": "Plánovaná trasa na Pľaša meria 13 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "riaba-skala",
@@ -940,7 +1925,29 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Runina",
     "trailhead_lat": 49.0613,
-    "trailhead_lon": 22.3652
+    "trailhead_lon": 22.3652,
+    "fun_facts": [
+      {
+        "title": "Hranica lesa a horskej lúky",
+        "text": "Riaba skala leží v odľahlej hraničnej oblasti Polonín, kde horské lúky vytvárajú výhľady ponad lesnaté hrebene."
+      },
+      {
+        "title": "Od Runina až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Runina; od referenčnej doliny vo výške 610 m vystúpaš na vrchol Riaba skala vo výške 1199 m."
+      },
+      {
+        "title": "589 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Riaba skala je 589 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Riaba skala",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Riaba skala meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "stinska",
@@ -963,7 +1970,29 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Nová Sedlica",
     "trailhead_lat": 49.0392,
-    "trailhead_lon": 22.5028
+    "trailhead_lon": 22.5028,
+    "fun_facts": [
+      {
+        "title": "Tichý hraničný hrebeň",
+        "text": "Stinská sa dvíha pri slovensko-ukrajinskej hranici v menej navštevovanej lesnatej časti Polonín."
+      },
+      {
+        "title": "Od Nová Sedlica až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Nová Sedlica; od referenčnej doliny vo výške 620 m vystúpaš na vrchol Stinská vo výške 1093 m."
+      },
+      {
+        "title": "473 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Stinská je 473 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Stinská",
+        "text": "Katalógový odhad ráta s výstupom 3 h 20 min a zostupom 2 h 30 min; spolu je to približne 5 h 50 min čistej chôdze."
+      },
+      {
+        "title": "10 km v horskom teréne",
+        "text": "Plánovaná trasa na Stinská meria 10 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "tomasovsky-vyhlad",
@@ -986,7 +2015,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Spišské Tomášovce",
     "trailhead_lat": 48.9514,
-    "trailhead_lon": 20.4674
+    "trailhead_lon": 20.4674,
+    "fun_facts": [
+      {
+        "title": "Pieskovcová terasa nad Hornádom",
+        "text": "Tomášovský výhľad je skalná terasa v Slovenskom raji s pohľadom do doliny Hornádu a na okolité planiny."
+      },
+      {
+        "title": "Od Spišské Tomášovce až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Spišské Tomášovce; od referenčnej doliny vo výške 510 m vystúpaš na vrchol Tomášovský výhľad vo výške 667 m."
+      },
+      {
+        "title": "157 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Tomášovský výhľad je 157 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Tomášovský výhľad",
+        "text": "Katalógový odhad ráta s výstupom 1 h 05 min a zostupom 55 min; spolu je to približne 2 h 00 min čistej chôdze."
+      },
+      {
+        "title": "4 km v horskom teréne",
+        "text": "Plánovaná trasa na Tomášovský výhľad meria 4 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Slovensky_raj%2C_Tomasovsky_vyhlad%2C_01.jpg/1280px-Slovensky_raj%2C_Tomasovsky_vyhlad%2C_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "dariusz wozniak · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Tomášovský výhľad v pohorí Slovenský raj."
   },
   {
     "slug": "havrania-skala",
@@ -1009,7 +2063,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Dedinky",
     "trailhead_lat": 48.8617,
-    "trailhead_lon": 20.3811
+    "trailhead_lon": 20.3811,
+    "fun_facts": [
+      {
+        "title": "Výhľad na Palcmanskú Mašu",
+        "text": "Havrania skala sa týči nad obcou Dedinky a ponúka výhľad na vodnú nádrž Palcmanská Maša a planiny Slovenského raja."
+      },
+      {
+        "title": "Od Dedinky až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Dedinky; od referenčnej doliny vo výške 795 m vystúpaš na vrchol Havrania skala vo výške 1153 m."
+      },
+      {
+        "title": "358 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Havrania skala je 358 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Havrania skala",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 20 min; spolu je to približne 5 h 20 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Havrania skala meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Slovensk%C3%BD_r%C3%A1j-Havrania_skala.jpg/1280px-Slovensk%C3%BD_r%C3%A1j-Havrania_skala.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Honza Groh ( Jagro ) · CC BY 3.0",
+    "hero_image_caption": "Pohľad na vrch Havrania skala v pohorí Slovenský raj."
   },
   {
     "slug": "simonka",
@@ -1032,7 +2111,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Zlatá Baňa",
     "trailhead_lat": 48.9307,
-    "trailhead_lon": 21.4532
+    "trailhead_lon": 21.4532,
+    "fun_facts": [
+      {
+        "title": "Najvyšší bod Slanských vrchov",
+        "text": "Šimonka s výškou 1 092 m je najvyšším vrchom Slanských vrchov, pohoria sopečného pôvodu na východe Slovenska."
+      },
+      {
+        "title": "Od Zlatá Baňa až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Zlatá Baňa; od referenčnej doliny vo výške 690 m vystúpaš na vrchol Šimonka vo výške 1092 m."
+      },
+      {
+        "title": "402 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Šimonka je 402 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Šimonka",
+        "text": "Katalógový odhad ráta s výstupom 2 h 20 min a zostupom 1 h 40 min; spolu je to približne 4 h 00 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Šimonka meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Na_vrchole_%C5%A0imonky%2C_UEV_%C5%A0imonka_SKUEV0932.jpg/1280px-Na_vrchole_%C5%A0imonky%2C_UEV_%C5%A0imonka_SKUEV0932.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Katarína Senajová · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Šimonka v pohorí Slanské vrchy."
   },
   {
     "slug": "mincol-cergov",
@@ -1055,7 +2159,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Livovská Huta",
     "trailhead_lat": 49.2064,
-    "trailhead_lon": 21.0224
+    "trailhead_lon": 21.0224,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Čergova",
+        "text": "Minčol v Čergove je najvyšším bodom pohoria; jeho široký vrchol leží na hlavnom čergovskom hrebeni."
+      },
+      {
+        "title": "Od Livovská Huta až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Livovská Huta; od referenčnej doliny vo výške 700 m vystúpaš na vrchol Minčol vo výške 1157 m."
+      },
+      {
+        "title": "457 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Minčol je 457 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Minčol",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Minčol meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Min%C4%8Dol_%28vrch_v_%C4%8Cergove%29_08.JPG/1280px-Min%C4%8Dol_%28vrch_v_%C4%8Cergove%29_08.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Milan Bališin · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Minčol v pohorí Čergov."
   },
   {
     "slug": "kojsovska-hola",
@@ -1078,7 +2207,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Zlatá Idka",
     "trailhead_lat": 48.7423,
-    "trailhead_lon": 20.9614
+    "trailhead_lon": 20.9614,
+    "fun_facts": [
+      {
+        "title": "Meteorologický radar na vrchole",
+        "text": "Na Kojšovskej holi stojí meteorologický radar, ktorý je viditeľnou dominantou Volovských vrchov."
+      },
+      {
+        "title": "Od Zlatá Idka až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Zlatá Idka; od referenčnej doliny vo výške 810 m vystúpaš na vrchol Kojšovská hoľa vo výške 1246 m."
+      },
+      {
+        "title": "436 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Kojšovská hoľa je 436 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Kojšovská hoľa",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 55 min; spolu je to približne 4 h 25 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Kojšovská hoľa meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Id%C4%8Dianske_sedlo%2C_pohled_na_Koj%C5%A1ovskou_ho%C4%BEu%2C_2018_%2801%29.jpg/1280px-Id%C4%8Dianske_sedlo%2C_pohled_na_Koj%C5%A1ovskou_ho%C4%BEu%2C_2018_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Draceane · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Kojšovská hoľa v pohorí Volovské vrchy."
   },
   {
     "slug": "skalisko-volovec",
@@ -1101,7 +2255,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Čučma",
     "trailhead_lat": 48.6638,
-    "trailhead_lon": 20.5357
+    "trailhead_lon": 20.5357,
+    "fun_facts": [
+      {
+        "title": "Skalnatá vyhliadka Volovských vrchov",
+        "text": "Skalisko, uvádzané aj ako Volovec, je skalnatý vyhliadkový vrchol nad obcou Čučma v okolí Rožňavy."
+      },
+      {
+        "title": "Od Čučma až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Čučma; od referenčnej doliny vo výške 420 m vystúpaš na vrchol Skalisko (Volovec) vo výške 1293 m."
+      },
+      {
+        "title": "873 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Skalisko (Volovec) je 873 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Skalisko (Volovec)",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 3 h 00 min; spolu je to približne 7 h 00 min čistej chôdze."
+      },
+      {
+        "title": "13 km v horskom teréne",
+        "text": "Plánovaná trasa na Skalisko (Volovec) meria 13 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Volovec_1293m.jpg/1280px-Volovec_1293m.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Potocny · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Skalisko (Volovec) v pohorí Volovské vrchy."
   },
   {
     "slug": "sivec",
@@ -1124,7 +2303,29 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Košické Hámre",
     "trailhead_lat": 48.8263,
-    "trailhead_lon": 21.0738
+    "trailhead_lon": 21.0738,
+    "fun_facts": [
+      {
+        "title": "Vápencový hrebeň nad Ružínom",
+        "text": "Sivec je vápencový skalnatý vrchol nad vodnou nádržou Ružín; jeho hrebeň patrí k najvýraznejším vyhliadkam Čiernej hory."
+      },
+      {
+        "title": "Od Košické Hámre až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Košické Hámre; od referenčnej doliny vo výške 345 m vystúpaš na vrchol Sivec vo výške 781 m."
+      },
+      {
+        "title": "436 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Sivec je 436 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Sivec",
+        "text": "Katalógový odhad ráta s výstupom 2 h 00 min a zostupom 1 h 30 min; spolu je to približne 3 h 30 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Sivec meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "smrekovica-branisko",
@@ -1147,7 +2348,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Vyšný Slavkov",
     "trailhead_lat": 49.0224,
-    "trailhead_lon": 20.8743
+    "trailhead_lon": 20.8743,
+    "fun_facts": [
+      {
+        "title": "Vrchol v hrebeni Braniska",
+        "text": "Smrekovica dosahuje 1 200 m a leží v hlavnom hrebeni Braniska, ktoré oddeľuje región Spiša a Šariša."
+      },
+      {
+        "title": "Od Vyšný Slavkov až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Vyšný Slavkov; od referenčnej doliny vo výške 650 m vystúpaš na vrchol Smrekovica vo výške 1200 m."
+      },
+      {
+        "title": "550 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Smrekovica je 550 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Smrekovica",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 15 min; spolu je to približne 5 h 15 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Smrekovica meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Smrekovica_v%C3%BDh%C4%BEad.jpg/1280px-Smrekovica_v%C3%BDh%C4%BEad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "NyoSVK · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Smrekovica v pohorí Branisko."
   },
   {
     "slug": "vysoke-skalky",
@@ -1170,7 +2396,29 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Stráňany",
     "trailhead_lat": 49.3504,
-    "trailhead_lon": 20.5502
+    "trailhead_lon": 20.5502,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Pienin",
+        "text": "Vysoké skalky s výškou 1 050 m sú najvyšším vrchom Pienin na slovenskej strane a ležia pri poľskej hranici."
+      },
+      {
+        "title": "Od Stráňany až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Stráňany; od referenčnej doliny vo výške 600 m vystúpaš na vrchol Vysoké skalky vo výške 1050 m."
+      },
+      {
+        "title": "450 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Vysoké skalky je 450 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Vysoké skalky",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Vysoké skalky meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "vychodna-vysoka",
@@ -1187,13 +2435,35 @@
     "descent_minutes": 180,
     "distance_km": 8,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera vybraných turistických chodníkov TANAP; platnosť konkrétnej trasy over pred túrou.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Prešovský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Sliezsky dom",
     "trailhead_lat": 49.1588,
-    "trailhead_lon": 20.1375
+    "trailhead_lon": 20.1375,
+    "fun_facts": [
+      {
+        "title": "Klasická tatranská vyhliadka",
+        "text": "Východná Vysoká je dostupná zo Sliezskeho domu cez Poľský hrebeň; záverečný úsek je zabezpečený reťazami."
+      },
+      {
+        "title": "Od Sliezsky dom až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Sliezsky dom; od referenčnej doliny vo výške 1670 m vystúpaš na vrchol Východná Vysoká vo výške 2429 m."
+      },
+      {
+        "title": "759 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Východná Vysoká je 759 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Východná Vysoká",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 3 h 00 min; spolu je to približne 6 h 30 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Východná Vysoká meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "banikov",
@@ -1210,13 +2480,38 @@
     "descent_minutes": 210,
     "distance_km": 14,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera vybraných turistických chodníkov TANAP; platnosť konkrétnej trasy over pred túrou.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Žilinský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Zverovka",
     "trailhead_lat": 49.2458,
-    "trailhead_lon": 19.7023
+    "trailhead_lon": 19.7023,
+    "fun_facts": [
+      {
+        "title": "Roháčsky vrchol na hlavnom hrebeni",
+        "text": "Baníkov je výrazný vrchol hlavného hrebeňa Západných Tatier a patrí k najvyšším bodom oblasti Roháčov."
+      },
+      {
+        "title": "Od Zverovka až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Zverovka; od referenčnej doliny vo výške 1030 m vystúpaš na vrchol Baníkov vo výške 2178 m."
+      },
+      {
+        "title": "1148 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Baníkov je 1148 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Baníkov",
+        "text": "Katalógový odhad ráta s výstupom 4 h 30 min a zostupom 3 h 30 min; spolu je to približne 8 h 00 min čistej chôdze."
+      },
+      {
+        "title": "14 km v horskom teréne",
+        "text": "Plánovaná trasa na Baníkov meria 14 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Banikov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Martin Hlauka (Pescan) 7 January 2006 (date of upload) · Attribution",
+    "hero_image_caption": "Pohľad na vrch Baníkov v pohorí Západné Tatry."
   },
   {
     "slug": "bystra",
@@ -1233,13 +2528,35 @@
     "descent_minutes": 230,
     "distance_km": 17,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera vybraných turistických chodníkov TANAP; platnosť konkrétnej trasy over pred túrou.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Žilinský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Podbanské",
     "trailhead_lat": 49.1417,
-    "trailhead_lon": 19.8974
+    "trailhead_lon": 19.8974,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Západných Tatier",
+        "text": "Bystrá dosahuje 2 248 m a je najvyšším vrchom Západných Tatier; jej vrchol leží na slovensko-poľskom pohraničnom hrebeni."
+      },
+      {
+        "title": "Od Podbanské až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Podbanské; od referenčnej doliny vo výške 950 m vystúpaš na vrchol Bystrá vo výške 2248 m."
+      },
+      {
+        "title": "1298 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Bystrá je 1298 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Bystrá",
+        "text": "Katalógový odhad ráta s výstupom 5 h 00 min a zostupom 3 h 50 min; spolu je to približne 8 h 50 min čistej chôdze."
+      },
+      {
+        "title": "17 km v horskom teréne",
+        "text": "Plánovaná trasa na Bystrá meria 17 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "baranec",
@@ -1256,13 +2573,35 @@
     "descent_minutes": 230,
     "distance_km": 16,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera vybraných turistických chodníkov TANAP; platnosť konkrétnej trasy over pred túrou.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Žilinský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Žiarska dolina",
     "trailhead_lat": 49.1527,
-    "trailhead_lon": 19.6994
+    "trailhead_lon": 19.6994,
+    "fun_facts": [
+      {
+        "title": "Samostatná silueta nad Liptovom",
+        "text": "Baranec je mohutný, ľahko rozpoznateľný vrchol nad Žiarskou dolinou a patrí k najvyšším štítom Západných Tatier."
+      },
+      {
+        "title": "Od Žiarska dolina až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Žiarska dolina; od referenčnej doliny vo výške 900 m vystúpaš na vrchol Baranec vo výške 2184 m."
+      },
+      {
+        "title": "1284 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Baranec je 1284 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Baranec",
+        "text": "Katalógový odhad ráta s výstupom 5 h 00 min a zostupom 3 h 50 min; spolu je to približne 8 h 50 min čistej chôdze."
+      },
+      {
+        "title": "16 km v horskom teréne",
+        "text": "Plánovaná trasa na Baranec meria 16 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "ostry-rohac",
@@ -1279,13 +2618,35 @@
     "descent_minutes": 240,
     "distance_km": 16,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera vybraných turistických chodníkov TANAP; platnosť konkrétnej trasy over pred túrou.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Žilinský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Zverovka",
     "trailhead_lat": 49.2458,
-    "trailhead_lon": 19.7023
+    "trailhead_lon": 19.7023,
+    "fun_facts": [
+      {
+        "title": "Dvojvrchol Roháčov",
+        "text": "Ostrý Roháč má charakteristickú dvojicu skalných vrcholov a exponovaný hrebeňový prechod zabezpečený reťazami."
+      },
+      {
+        "title": "Od Zverovka až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Zverovka; od referenčnej doliny vo výške 1030 m vystúpaš na vrchol Ostrý Roháč vo výške 2088 m."
+      },
+      {
+        "title": "1058 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Ostrý Roháč je 1058 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Ostrý Roháč",
+        "text": "Katalógový odhad ráta s výstupom 5 h 00 min a zostupom 4 h 00 min; spolu je to približne 9 h 00 min čistej chôdze."
+      },
+      {
+        "title": "16 km v horskom teréne",
+        "text": "Plánovaná trasa na Ostrý Roháč meria 16 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "volovec-zapadne-tatry",
@@ -1302,13 +2663,35 @@
     "descent_minutes": 240,
     "distance_km": 16,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera vybraných turistických chodníkov TANAP; platnosť konkrétnej trasy over pred túrou.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Žilinský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Zverovka",
     "trailhead_lat": 49.2458,
-    "trailhead_lon": 19.7023
+    "trailhead_lon": 19.7023,
+    "fun_facts": [
+      {
+        "title": "Hranica na roháčskom hrebeni",
+        "text": "Volovec leží na slovensko-poľskej hranici v hlavnom hrebeni Západných Tatier a je súčasťou známeho roháčskeho prechodu."
+      },
+      {
+        "title": "Od Zverovka až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Zverovka; od referenčnej doliny vo výške 1030 m vystúpaš na vrchol Volovec vo výške 2063 m."
+      },
+      {
+        "title": "1033 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Volovec je 1033 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Volovec",
+        "text": "Katalógový odhad ráta s výstupom 5 h 00 min a zostupom 4 h 00 min; spolu je to približne 9 h 00 min čistej chôdze."
+      },
+      {
+        "title": "16 km v horskom teréne",
+        "text": "Plánovaná trasa na Volovec meria 16 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "sivy-vrch",
@@ -1325,13 +2708,38 @@
     "descent_minutes": 180,
     "distance_km": 13,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera vybraných turistických chodníkov TANAP; platnosť konkrétnej trasy over pred túrou.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Žilinský kraj",
     "exposure_tier": "ridge",
     "trailhead_name": "Huty",
     "trailhead_lat": 49.1901,
-    "trailhead_lon": 19.5478
+    "trailhead_lon": 19.5478,
+    "fun_facts": [
+      {
+        "title": "Vápencové veže na okraji Tatier",
+        "text": "Sivý vrch je známy členitými vápencovými skalami a vežami, ktoré výrazne kontrastujú s okolitými trávnatými hrebeňmi."
+      },
+      {
+        "title": "Od Huty až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Huty; od referenčnej doliny vo výške 800 m vystúpaš na vrchol Sivý vrch vo výške 1805 m."
+      },
+      {
+        "title": "1005 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Sivý vrch je 1005 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Sivý vrch",
+        "text": "Katalógový odhad ráta s výstupom 4 h 00 min a zostupom 3 h 00 min; spolu je to približne 7 h 00 min čistej chôdze."
+      },
+      {
+        "title": "13 km v horskom teréne",
+        "text": "Plánovaná trasa na Sivý vrch meria 13 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": null,
+    "hero_image_credit": null,
+    "hero_image_caption": null
   },
   {
     "slug": "salatin-zapadne-tatry",
@@ -1348,13 +2756,35 @@
     "descent_minutes": 230,
     "distance_km": 16,
     "seasonal_closure_start": "11-01",
-    "seasonal_closure_end": "06-14",
-    "seasonal_closure_note": "Sezónna uzávera vybraných turistických chodníkov TANAP; platnosť konkrétnej trasy over pred túrou.",
+    "seasonal_closure_end": "05-31",
+    "seasonal_closure_note": "Sezónna uzávera TANAP na príslušnom chodníku od 1. novembra do 31. mája.",
     "region": "Žilinský kraj",
     "exposure_tier": "alpine",
     "trailhead_name": "Zverovka",
     "trailhead_lat": 49.2458,
-    "trailhead_lon": 19.7023
+    "trailhead_lon": 19.7023,
+    "fun_facts": [
+      {
+        "title": "Panoráma na západnom okraji Roháčov",
+        "text": "Salatín je mohutný vrchol na západnom okraji Západných Tatier s otvorenými výhľadmi na Roháče a Oravu."
+      },
+      {
+        "title": "Od Zverovka až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Zverovka; od referenčnej doliny vo výške 1030 m vystúpaš na vrchol Salatín vo výške 2048 m."
+      },
+      {
+        "title": "1018 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Salatín je 1018 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Salatín",
+        "text": "Katalógový odhad ráta s výstupom 5 h 00 min a zostupom 3 h 50 min; spolu je to približne 8 h 50 min čistej chôdze."
+      },
+      {
+        "title": "16 km v horskom teréne",
+        "text": "Plánovaná trasa na Salatín meria 16 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "velky-choc",
@@ -1377,7 +2807,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Valaská Dubová",
     "trailhead_lat": 49.1407,
-    "trailhead_lon": 19.2946
+    "trailhead_lon": 19.2946,
+    "fun_facts": [
+      {
+        "title": "Kruhová vyhliadka nad Liptovom",
+        "text": "Veľký Choč je najvyšším vrchom Chočských vrchov a jeho samostatná poloha poskytuje široký kruhový výhľad."
+      },
+      {
+        "title": "Od Valaská Dubová až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Valaská Dubová; od referenčnej doliny vo výške 650 m vystúpaš na vrchol Veľký Choč vo výške 1611 m."
+      },
+      {
+        "title": "961 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľký Choč je 961 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľký Choč",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľký Choč meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Velky_Choc_from_Liptov.jpg/1280px-Velky_Choc_from_Liptov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Kristo · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Veľký Choč v pohorí Chočské vrchy."
   },
   {
     "slug": "prosecne",
@@ -1400,7 +2855,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Kvačany",
     "trailhead_lat": 49.1714,
-    "trailhead_lon": 19.5045
+    "trailhead_lon": 19.5045,
+    "fun_facts": [
+      {
+        "title": "Hrebeň medzi Kvačianskou a Prosieckou dolinou",
+        "text": "Prosečné leží nad obcami Kvačany a Prosiek a prepája vyhliadkový hrebeň nad známymi dolinami Liptova."
+      },
+      {
+        "title": "Od Kvačany až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Kvačany; od referenčnej doliny vo výške 650 m vystúpaš na vrchol Prosečné vo výške 1372 m."
+      },
+      {
+        "title": "722 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Prosečné je 722 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Prosečné",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Prosečné meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Velke_borove_leto_pohlad_na_prosecne.jpg/1280px-Velke_borove_leto_pohlad_na_prosecne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Teslaton · CC BY 3.0",
+    "hero_image_caption": "Pohľad na vrch Prosečné v pohorí Chočské vrchy."
   },
   {
     "slug": "babia-hora",
@@ -1423,7 +2903,29 @@
     "exposure_tier": "alpine",
     "trailhead_name": "Slaná voda",
     "trailhead_lat": 49.5728,
-    "trailhead_lon": 19.4951
+    "trailhead_lon": 19.4951,
+    "fun_facts": [
+      {
+        "title": "Hraničný vrchol Oravských Beskýd",
+        "text": "Babia hora je najvyšším vrchom Oravských Beskýd a leží na slovensko-poľskej hranici; po poľsky sa nazýva Babia Góra."
+      },
+      {
+        "title": "Od Slaná voda až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Slaná voda; od referenčnej doliny vo výške 1015 m vystúpaš na vrchol Babia hora vo výške 1725 m."
+      },
+      {
+        "title": "710 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Babia hora je 710 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Babia hora",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "10 km v horskom teréne",
+        "text": "Plánovaná trasa na Babia hora meria 10 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "pilsko",
@@ -1446,7 +2948,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Oravské Veselé",
     "trailhead_lat": 49.5112,
-    "trailhead_lon": 19.3001
+    "trailhead_lon": 19.3001,
+    "fun_facts": [
+      {
+        "title": "Pohraničný masív s horskými lúkami",
+        "text": "Pilsko je výrazný hraničný vrchol Oravských Beskýd, ktorého vrcholové lúky kontrastujú s okolitými smrekovými lesmi."
+      },
+      {
+        "title": "Od Oravské Veselé až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Oravské Veselé; od referenčnej doliny vo výške 900 m vystúpaš na vrchol Pilsko vo výške 1557 m."
+      },
+      {
+        "title": "657 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Pilsko je 657 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Pilsko",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Pilsko meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Pilsko_B%C5%BB2.5.jpg/1280px-Pilsko_B%C5%BB2.5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Jerzy Opioła · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Pilsko v pohorí Oravské Beskydy."
   },
   {
     "slug": "velka-raca",
@@ -1469,7 +2996,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Oščadnica – Dedovka",
     "trailhead_lat": 49.4141,
-    "trailhead_lon": 18.9327
+    "trailhead_lon": 18.9327,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Kysuckých Beskýd",
+        "text": "Veľká Rača je najvyšším bodom Kysuckých Beskýd a leží nad rekreačnou oblasťou Oščadnica – Dedovka."
+      },
+      {
+        "title": "Od Oščadnica – Dedovka až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Oščadnica – Dedovka; od referenčnej doliny vo výške 600 m vystúpaš na vrchol Veľká Rača vo výške 1236 m."
+      },
+      {
+        "title": "636 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľká Rača je 636 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľká Rača",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 10 min; spolu je to približne 5 h 10 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľká Rača meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Velka_raca.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Juloml · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Veľká Rača v pohorí Kysucké Beskydy."
   },
   {
     "slug": "poludnica-nizke-tatry",
@@ -1492,7 +3044,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Iľanovo",
     "trailhead_lat": 49.0473,
-    "trailhead_lon": 19.6154
+    "trailhead_lon": 19.6154,
+    "fun_facts": [
+      {
+        "title": "Skalnatý výhľad na Liptovskú kotlinu",
+        "text": "Poludnica nad Liptovom má členitý skalnatý vrchol, z ktorého sa otvára pohľad na Liptovskú kotlinu aj hlavný hrebeň Nízkych Tatier."
+      },
+      {
+        "title": "Od Iľanovo až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Iľanovo; od referenčnej doliny vo výške 700 m vystúpaš na vrchol Poludnica vo výške 1549 m."
+      },
+      {
+        "title": "849 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Poludnica je 849 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Poludnica",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 20 min; spolu je to približne 5 h 20 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Poludnica meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Krakova_ho%C4%BEa%2C_v%C3%BDh%C4%BEad_na_Poludnicu.jpg/1280px-Krakova_ho%C4%BEa%2C_v%C3%BDh%C4%BEad_na_Poludnicu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Palickap · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Poludnica v pohorí Nízke Tatry."
   },
   {
     "slug": "sina",
@@ -1515,7 +3092,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Demänovská dolina",
     "trailhead_lat": 49.0183,
-    "trailhead_lon": 19.5842
+    "trailhead_lon": 19.5842,
+    "fun_facts": [
+      {
+        "title": "Vápencový strážca Demänovskej doliny",
+        "text": "Siná je výrazný vápencový vrchol nad Demänovskou dolinou a jej skalná stena je dobre viditeľná z Liptovského Mikuláša."
+      },
+      {
+        "title": "Od Demänovská dolina až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Demänovská dolina; od referenčnej doliny vo výške 900 m vystúpaš na vrchol Siná vo výške 1560 m."
+      },
+      {
+        "title": "660 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Siná je 660 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Siná",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 20 min; spolu je to približne 5 h 20 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Siná meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": null,
+    "hero_image_credit": null,
+    "hero_image_caption": null
   },
   {
     "slug": "ohniste",
@@ -1538,7 +3140,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Svidovské sedlo",
     "trailhead_lat": 48.9686,
-    "trailhead_lon": 19.7421
+    "trailhead_lon": 19.7421,
+    "fun_facts": [
+      {
+        "title": "Prírodné okno v krasovom masíve",
+        "text": "Ohnište je krasová planina v Nízkych Tatrách známa skalným útvarom Okno a rozsiahlymi jaskynnými priestormi."
+      },
+      {
+        "title": "Od Svidovské sedlo až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Svidovské sedlo; od referenčnej doliny vo výške 950 m vystúpaš na vrchol Ohnište vo výške 1538 m."
+      },
+      {
+        "title": "588 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Ohnište je 588 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Ohnište",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 2 h 00 min; spolu je to približne 4 h 30 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Ohnište meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ohni%C5%A1te_01.JPG/1280px-Ohni%C5%A1te_01.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Palickap · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Ohnište v pohorí Nízke Tatry."
   },
   {
     "slug": "mincol-mala-fatra",
@@ -1561,7 +3188,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Stráňavy",
     "trailhead_lat": 49.1472,
-    "trailhead_lon": 18.8875
+    "trailhead_lon": 18.8875,
+    "fun_facts": [
+      {
+        "title": "Východný vrchol Lúčanskej Fatry",
+        "text": "Minčol leží v Lúčanskej Malej Fatre nad Stráňavami a jeho otvorený vrchol ponúka výhľady na Turiec a Žilinskú kotlinu."
+      },
+      {
+        "title": "Od Stráňavy až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Stráňavy; od referenčnej doliny vo výške 450 m vystúpaš na vrchol Minčol vo výške 1364 m."
+      },
+      {
+        "title": "914 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Minčol je 914 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Minčol",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 15 min; spolu je to približne 5 h 15 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Minčol meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Min%C4%8Dol_MF.jpg/1280px-Min%C4%8Dol_MF.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "R. Turjak, P. Porubcansky · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Minčol v pohorí Malá Fatra."
   },
   {
     "slug": "lysec-velka-fatra",
@@ -1584,7 +3236,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Blatnica",
     "trailhead_lat": 48.9325,
-    "trailhead_lon": 19.0014
+    "trailhead_lon": 19.0014,
+    "fun_facts": [
+      {
+        "title": "Lúčne temeno nad Blatnickou dolinou",
+        "text": "Lysec sa dvíha nad Blatnickou dolinou vo Veľkej Fatre; jeho trávnaté partie sú typické pre otvorený fatranský hrebeň."
+      },
+      {
+        "title": "Od Blatnica až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Blatnica; od referenčnej doliny vo výške 500 m vystúpaš na vrchol Lysec vo výške 1381 m."
+      },
+      {
+        "title": "881 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Lysec je 881 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Lysec",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 15 min; spolu je to približne 5 h 15 min čistej chôdze."
+      },
+      {
+        "title": "10 km v horskom teréne",
+        "text": "Plánovaná trasa na Lysec meria 10 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Lysec_-_vrchol_1381_m.n.m_-_panoramio.jpg/1280px-Lysec_-_vrchol_1381_m.n.m_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Michal Jakubský · CC BY 3.0",
+    "hero_image_caption": "Pohľad na vrch Lysec v pohorí Veľká Fatra."
   },
   {
     "slug": "smrekovica-velka-fatra",
@@ -1607,7 +3284,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Donovaly",
     "trailhead_lat": 48.8906,
-    "trailhead_lon": 19.2232
+    "trailhead_lon": 19.2232,
+    "fun_facts": [
+      {
+        "title": "Hrebeňový vrchol severnej Fatry",
+        "text": "Smrekovica leží vo vysokej časti Veľkej Fatry a jej okolie tvorí mozaika horských lúk a lesov."
+      },
+      {
+        "title": "Od Donovaly až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Donovaly; od referenčnej doliny vo výške 960 m vystúpaš na vrchol Smrekovica vo výške 1530 m."
+      },
+      {
+        "title": "570 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Smrekovica je 570 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Smrekovica",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 15 min; spolu je to približne 5 h 15 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Smrekovica meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Ve%C4%BEk%C3%A1_Fatra%2C_Smrekovica_%281%29.JPG/1280px-Ve%C4%BEk%C3%A1_Fatra%2C_Smrekovica_%281%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Michal Klajban · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Smrekovica v pohorí Veľká Fatra."
   },
   {
     "slug": "zaruby",
@@ -1630,7 +3332,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Smolenice",
     "trailhead_lat": 48.5163,
-    "trailhead_lon": 17.3137
+    "trailhead_lon": 17.3137,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Malých Karpát",
+        "text": "Záruby s výškou 768 m sú najvyšším vrchom Malých Karpát; v ich okolí ležia zrúcaniny hradu Ostrý Kameň."
+      },
+      {
+        "title": "Od Smolenice až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Smolenice; od referenčnej doliny vo výške 290 m vystúpaš na vrchol Záruby vo výške 768 m."
+      },
+      {
+        "title": "478 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Záruby je 478 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Záruby",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Záruby meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mal%C3%A9_Karpaty%2C_12_%E2%80%93_Z%C3%A1ruby%2C_2021_%2802%29.jpg/1280px-Mal%C3%A9_Karpaty%2C_12_%E2%80%93_Z%C3%A1ruby%2C_2021_%2802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Draceane · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Záruby v pohorí Malé Karpaty."
   },
   {
     "slug": "vysoka-male-karpaty",
@@ -1653,7 +3380,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Kuchyňa",
     "trailhead_lat": 48.4214,
-    "trailhead_lon": 17.2223
+    "trailhead_lon": 17.2223,
+    "fun_facts": [
+      {
+        "title": "Skalnatá rozhľadňa nad Záhorím",
+        "text": "Vysoká patrí k najvýraznejším skalnatým vrcholom Malých Karpát a z jej vrcholu sa otvárajú výhľady na Záhorie."
+      },
+      {
+        "title": "Od Kuchyňa až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Kuchyňa; od referenčnej doliny vo výške 260 m vystúpaš na vrchol Vysoká vo výške 754 m."
+      },
+      {
+        "title": "494 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Vysoká je 494 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Vysoká",
+        "text": "Katalógový odhad ráta s výstupom 2 h 40 min a zostupom 2 h 00 min; spolu je to približne 4 h 40 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Vysoká meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Vysoka_from_Taricove_skaly.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Stanislav Doronenko · CC BY 3.0",
+    "hero_image_caption": "Pohľad na vrch Vysoká v pohorí Malé Karpaty."
   },
   {
     "slug": "vapenna",
@@ -1676,7 +3428,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Plavecké Podhradie",
     "trailhead_lat": 48.5014,
-    "trailhead_lon": 17.3048
+    "trailhead_lon": 17.3048,
+    "fun_facts": [
+      {
+        "title": "Roštún – chránený vápencový vrch",
+        "text": "Vápenná, nazývaná aj Roštún, je súčasťou národnej prírodnej rezervácie s krasovými skalami a rozhľadňou na vrchole."
+      },
+      {
+        "title": "Od Plavecké Podhradie až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Plavecké Podhradie; od referenčnej doliny vo výške 245 m vystúpaš na vrchol Vápenná vo výške 752 m."
+      },
+      {
+        "title": "507 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Vápenná je 507 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Vápenná",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 10 min; spolu je to približne 5 h 10 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Vápenná meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/V%C3%A1penn%C3%A1_%E2%80%93_Ro%C5%A1t%C3%BAn%2C_2021.jpg/1280px-V%C3%A1penn%C3%A1_%E2%80%93_Ro%C5%A1t%C3%BAn%2C_2021.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Draceane · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Vápenná v pohorí Malé Karpaty."
   },
   {
     "slug": "velka-homola",
@@ -1699,7 +3476,32 @@
     "exposure_tier": "forest",
     "trailhead_name": "Zochova chata",
     "trailhead_lat": 48.4008,
-    "trailhead_lon": 17.2921
+    "trailhead_lon": 17.2921,
+    "fun_facts": [
+      {
+        "title": "Rozhľadňa nad Modrou",
+        "text": "Na Veľkej Homoli stojí drevená rozhľadňa, z ktorej možno za dobrej viditeľnosti pozorovať Malé Karpaty aj Podunajskú nížinu."
+      },
+      {
+        "title": "Od Zochova chata až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Zochova chata; od referenčnej doliny vo výške 300 m vystúpaš na vrchol Veľká Homoľa vo výške 709 m."
+      },
+      {
+        "title": "409 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľká Homoľa je 409 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľká Homoľa",
+        "text": "Katalógový odhad ráta s výstupom 1 h 30 min a zostupom 1 h 10 min; spolu je to približne 2 h 40 min čistej chôdze."
+      },
+      {
+        "title": "5 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľká Homoľa meria 5 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Vyhliadka_na_Ve%C4%BEkej_Homoli.JPG/1280px-Vyhliadka_na_Ve%C4%BEkej_Homoli.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Plepo · Public domain",
+    "hero_image_caption": "Pohľad na vrch Veľká Homoľa v pohorí Malé Karpaty."
   },
   {
     "slug": "devinska-kobyla",
@@ -1722,7 +3524,29 @@
     "exposure_tier": "forest",
     "trailhead_name": "Devín",
     "trailhead_lat": 48.1858,
-    "trailhead_lon": 16.9782
+    "trailhead_lon": 16.9782,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Bratislavy",
+        "text": "Devínska Kobyla je najvyšším bodom Bratislavy; jej svahy ukrývajú Sandberg, významné nálezisko skamenelín."
+      },
+      {
+        "title": "Od Devín až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Devín; od referenčnej doliny vo výške 145 m vystúpaš na vrchol Devínska Kobyla vo výške 514 m."
+      },
+      {
+        "title": "369 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Devínska Kobyla je 369 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Devínska Kobyla",
+        "text": "Katalógový odhad ráta s výstupom 1 h 30 min a zostupom 1 h 10 min; spolu je to približne 2 h 40 min čistej chôdze."
+      },
+      {
+        "title": "5 km v horskom teréne",
+        "text": "Plánovaná trasa na Devínska Kobyla meria 5 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "inovec",
@@ -1745,7 +3569,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Mníchova Lehota",
     "trailhead_lat": 48.7737,
-    "trailhead_lon": 18.0285
+    "trailhead_lon": 18.0285,
+    "fun_facts": [
+      {
+        "title": "Najvyššia hora Považského Inovca",
+        "text": "Inovec dosahuje 1 042 m a je najvyšším vrchom Považského Inovca; na hlavnom hrebeni stojí turistická rozhľadňa."
+      },
+      {
+        "title": "Od Mníchova Lehota až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Mníchova Lehota; od referenčnej doliny vo výške 350 m vystúpaš na vrchol Inovec vo výške 1042 m."
+      },
+      {
+        "title": "692 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Inovec je 692 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Inovec",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Inovec meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Inovec_zo_severu.jpg/1280px-Inovec_zo_severu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Pelex · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Inovec v pohorí Považský Inovec."
   },
   {
     "slug": "strazov",
@@ -1768,7 +3617,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Zliechov",
     "trailhead_lat": 48.9563,
-    "trailhead_lon": 18.4458
+    "trailhead_lon": 18.4458,
+    "fun_facts": [
+      {
+        "title": "Najvyšší vrch Strážovských vrchov",
+        "text": "Strážov je najvyšším vrchom svojho pohoria a jeho vrcholová časť je chránenou prírodnou rezerváciou."
+      },
+      {
+        "title": "Od Zliechov až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Zliechov; od referenčnej doliny vo výške 450 m vystúpaš na vrchol Strážov vo výške 1213 m."
+      },
+      {
+        "title": "763 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Strážov je 763 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Strážov",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 20 min; spolu je to približne 5 h 20 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Strážov meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Str%C3%A1%C5%BEovsk%C3%BD_vrchol_-_panoramio.jpg/1280px-Str%C3%A1%C5%BEovsk%C3%BD_vrchol_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Michal Jakubský · CC BY 3.0",
+    "hero_image_caption": "Pohľad na vrch Strážov v pohorí Strážovské vrchy."
   },
   {
     "slug": "vapec",
@@ -1791,7 +3665,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Horná Poruba",
     "trailhead_lat": 48.9331,
-    "trailhead_lon": 18.3538
+    "trailhead_lon": 18.3538,
+    "fun_facts": [
+      {
+        "title": "Vápencová veža nad Hornou Porubou",
+        "text": "Vápeč je nápadný skalnatý vápencový vrchol s ostrým vrcholovým bralom, ktoré je viditeľné z veľkej časti Strážovských vrchov."
+      },
+      {
+        "title": "Od Horná Poruba až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Horná Poruba; od referenčnej doliny vo výške 320 m vystúpaš na vrchol Vápeč vo výške 956 m."
+      },
+      {
+        "title": "636 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Vápeč je 636 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Vápeč",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Vápeč meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Vrchol_V%C3%A1pe%C4%8De.jpg/1280px-Vrchol_V%C3%A1pe%C4%8De.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Prazak · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Vápeč v pohorí Strážovské vrchy."
   },
   {
     "slug": "velka-javorina",
@@ -1814,7 +3713,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Cetuna",
     "trailhead_lat": 48.8585,
-    "trailhead_lon": 17.586
+    "trailhead_lon": 17.586,
+    "fun_facts": [
+      {
+        "title": "Najvyšší bod Bielych Karpát",
+        "text": "Veľká Javorina je najvyšším vrchom Bielych Karpát na slovensko-českej hranici a každoročne sa tu stretávajú obyvatelia oboch krajín."
+      },
+      {
+        "title": "Od Cetuna až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Cetuna; od referenčnej doliny vo výške 500 m vystúpaš na vrchol Veľká Javorina vo výške 970 m."
+      },
+      {
+        "title": "470 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Veľká Javorina je 470 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Veľká Javorina",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "8 km v horskom teréne",
+        "text": "Plánovaná trasa na Veľká Javorina meria 8 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Velka_Javorina.jpg/1280px-Velka_Javorina.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Paucabot · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Veľká Javorina v pohorí Biele Karpaty."
   },
   {
     "slug": "vtacnik",
@@ -1837,7 +3761,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Kľak",
     "trailhead_lat": 48.5942,
-    "trailhead_lon": 18.6094
+    "trailhead_lon": 18.6094,
+    "fun_facts": [
+      {
+        "title": "Sopečný vrchol v chránenej oblasti",
+        "text": "Vtáčnik je najvyšším vrchom sopečného pohoria Vtáčnik; jeho lesnaté svahy chránia aj zvyšky prirodzených bukových porastov."
+      },
+      {
+        "title": "Od Kľak až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Kľak; od referenčnej doliny vo výške 600 m vystúpaš na vrchol Vtáčnik vo výške 1346 m."
+      },
+      {
+        "title": "746 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Vtáčnik je 746 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Vtáčnik",
+        "text": "Katalógový odhad ráta s výstupom 3 h 30 min a zostupom 2 h 40 min; spolu je to približne 6 h 10 min čistej chôdze."
+      },
+      {
+        "title": "11 km v horskom teréne",
+        "text": "Plánovaná trasa na Vtáčnik meria 11 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Podhradsk%C3%A9_skaly%2C_Vt%C3%A1%C4%8Dnik.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Stanislav Doronenko · CC BY 3.0",
+    "hero_image_caption": "Pohľad na vrch Vtáčnik v pohorí Vtáčnik."
   },
   {
     "slug": "zobor",
@@ -1860,7 +3809,29 @@
     "exposure_tier": "forest",
     "trailhead_name": "Nitra – Zobor",
     "trailhead_lat": 48.3319,
-    "trailhead_lon": 18.0875
+    "trailhead_lon": 18.0875,
+    "fun_facts": [
+      {
+        "title": "Nitrianska dominanta s dávnym hradiskom",
+        "text": "Zobor nad Nitrou je známy vrcholovým hradiskom a vyhliadkovým miestom Pyramída nad mestom."
+      },
+      {
+        "title": "Od Nitra – Zobor až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Nitra – Zobor; od referenčnej doliny vo výške 180 m vystúpaš na vrchol Zobor vo výške 587 m."
+      },
+      {
+        "title": "407 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Zobor je 407 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Zobor",
+        "text": "Katalógový odhad ráta s výstupom 1 h 30 min a zostupom 1 h 10 min; spolu je to približne 2 h 40 min čistej chôdze."
+      },
+      {
+        "title": "5 km v horskom teréne",
+        "text": "Plánovaná trasa na Zobor meria 5 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ]
   },
   {
     "slug": "sitno",
@@ -1883,7 +3854,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Počúvadlianske jazero",
     "trailhead_lat": 48.4057,
-    "trailhead_lon": 18.8599
+    "trailhead_lon": 18.8599,
+    "fun_facts": [
+      {
+        "title": "Rozhľadňa a povesť o rytieroch",
+        "text": "Sitno je najvyšším vrchom Štiavnických vrchov; na vrchole stojí rozhľadňa a miestna povesť hovorí o spiacich sitnianskych rytieroch."
+      },
+      {
+        "title": "Od Počúvadlianske jazero až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Počúvadlianske jazero; od referenčnej doliny vo výške 550 m vystúpaš na vrchol Sitno vo výške 1009 m."
+      },
+      {
+        "title": "459 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Sitno je 459 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Sitno",
+        "text": "Katalógový odhad ráta s výstupom 2 h 30 min a zostupom 1 h 50 min; spolu je to približne 4 h 20 min čistej chôdze."
+      },
+      {
+        "title": "7 km v horskom teréne",
+        "text": "Plánovaná trasa na Sitno meria 7 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Sitno_a_Petrov_vrch_2006.jpg/1280px-Sitno_a_Petrov_vrch_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Mineralysk · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Sitno v pohorí Štiavnické vrchy."
   },
   {
     "slug": "polana",
@@ -1906,7 +3902,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Horský hotel Poľana",
     "trailhead_lat": 48.6456,
-    "trailhead_lon": 19.4794
+    "trailhead_lon": 19.4794,
+    "fun_facts": [
+      {
+        "title": "Sopka, ktorá vytvorila horskú kotlinu",
+        "text": "Poľana je pozostatkom mohutnej vyhasnutej sopky a jej vrcholová oblasť patrí do biosférickej rezervácie UNESCO."
+      },
+      {
+        "title": "Od Horský hotel Poľana až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Horský hotel Poľana; od referenčnej doliny vo výške 900 m vystúpaš na vrchol Poľana vo výške 1458 m."
+      },
+      {
+        "title": "558 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Poľana je 558 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Poľana",
+        "text": "Katalógový odhad ráta s výstupom 2 h 00 min a zostupom 1 h 30 min; spolu je to približne 3 h 30 min čistej chôdze."
+      },
+      {
+        "title": "6 km v horskom teréne",
+        "text": "Plánovaná trasa na Poľana meria 6 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/VP_Po%C4%BEana.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "hero_image_credit": "Marek99 · CC BY-SA 4.0",
+    "hero_image_caption": "Pohľad na vrch Poľana v pohorí Poľana."
   },
   {
     "slug": "skalka-kremnicke-vrchy",
@@ -1929,7 +3950,32 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Skalka pri Kremnici",
     "trailhead_lat": 48.7661,
-    "trailhead_lon": 19.0102
+    "trailhead_lon": 19.0102,
+    "fun_facts": [
+      {
+        "title": "Horské stredisko nad Kremnicou",
+        "text": "Skalka pri Kremnici je známe bežeckým lyžovaním, turistickými trasami a via ferratami v skalnom areáli."
+      },
+      {
+        "title": "Od Skalka pri Kremnici až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Skalka pri Kremnici; od referenčnej doliny vo výške 900 m vystúpaš na vrchol Skalka vo výške 1232 m."
+      },
+      {
+        "title": "332 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Skalka je 332 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Skalka",
+        "text": "Katalógový odhad ráta s výstupom 1 h 20 min a zostupom 1 h 00 min; spolu je to približne 2 h 20 min čistej chôdze."
+      },
+      {
+        "title": "4 km v horskom teréne",
+        "text": "Plánovaná trasa na Skalka meria 4 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": null,
+    "hero_image_credit": null,
+    "hero_image_caption": null
   },
   {
     "slug": "klak-muranska-planina",
@@ -1952,6 +3998,31 @@
     "exposure_tier": "ridge",
     "trailhead_name": "Muránska Huta",
     "trailhead_lat": 48.7662,
-    "trailhead_lon": 19.9335
+    "trailhead_lon": 19.9335,
+    "fun_facts": [
+      {
+        "title": "Krasový vrch nad Muránskou planinou",
+        "text": "Kľak sa týči nad južnou časťou Muránskej planiny a z jeho otvorených svahov sú výhľady na okolitú vápencovú krajinu."
+      },
+      {
+        "title": "Od Muránska Huta až na hrebeň",
+        "text": "Track v katalógu začína v lokalite Muránska Huta; od referenčnej doliny vo výške 950 m vystúpaš na vrchol Kľak vo výške 1409 m."
+      },
+      {
+        "title": "459 výškových metrov",
+        "text": "Výškový rozdiel medzi referenčným štartom a vrcholom Kľak je 459 m, preto si tempo rozlož podľa svojich síl."
+      },
+      {
+        "title": "Čas na cestu k Kľak",
+        "text": "Katalógový odhad ráta s výstupom 3 h 00 min a zostupom 2 h 20 min; spolu je to približne 5 h 20 min čistej chôdze."
+      },
+      {
+        "title": "9 km v horskom teréne",
+        "text": "Plánovaná trasa na Kľak meria 9 km. Počítaj s rezervou na prestávky a aktuálny stav chodníka."
+      }
+    ],
+    "hero_image_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mur%C3%A1nska_planina%2C_K%C4%BEak%2C_pohled_JZ_02.jpg/1280px-Mur%C3%A1nska_planina%2C_K%C4%BEak%2C_pohled_JZ_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "hero_image_credit": "Daniel Baránek · CC BY-SA 3.0",
+    "hero_image_caption": "Pohľad na vrch Kľak v pohorí Muránska planina."
   }
 ]

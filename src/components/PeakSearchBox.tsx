@@ -1,4 +1,5 @@
 import { useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { X } from 'lucide-react';
 import type { PeakRow } from '../types/database';
 import type { DecisionStatus, PeakDecision } from '../services/decisionEngine';
 import { searchPeaks } from '../services/peakSearchService';
@@ -105,7 +106,7 @@ export function PeakSearchBox({ peaks, decisions, onChoose, loading = false }: P
               inputRef.current?.focus();
             }}
           >
-            ×
+            <X size={16} aria-hidden="true" />
           </button>
         )}
       </div>

@@ -18,7 +18,7 @@
 - `src/types/database.ts` (nové stĺpce, `sync_runs`, typy `ExposureTier`, `CloudPosition`, `SyncRunStatus`)
 - `src/data/peaks-seed.json`, `scripts/seedPeaks.ts`
 - `tsconfig.scripts.json` (nový) + referencia v `tsconfig.json`: `tsc -b` kontroluje aj skripty
-- `src/components/LatestStartSection.tsx` (oprava lint varovania)
+- Výpočet bezpečného času štartu je súčasťou detailu vrchu.
 
 ## 3. Etapa B
 - `scripts/syncWeather.ts` dávkuje najviac 24 súradníc (12 vrchov s referenčnou dolinou) na požiadavku; peak a dolina zostávajú v rovnakej dávke. Má najviac jednu súbežnú požiadavku, 1 s pauzu medzi HTTP volaniami a 500 ms medzi dávkami.

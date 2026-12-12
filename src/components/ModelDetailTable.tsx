@@ -20,8 +20,6 @@ export function ModelDetailTable({ models }: { models: ModelDetail[] }) {
   if (models.length === 0) return <p>Detail modelov nie je dostupný.</p>;
 
   return (
-    <details>
-      <summary>Detail jednotlivých modelov</summary>
       <div className="scroll">
         <table>
           <thead>
@@ -46,6 +44,5 @@ export function ModelDetailTable({ models }: { models: ModelDetail[] }) {
           </tbody>
         </table>
       </div>
-    </details>
   );
 }

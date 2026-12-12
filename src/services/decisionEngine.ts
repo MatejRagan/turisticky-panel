@@ -1,7 +1,7 @@
 import type { ExposureTier, PeakRow, WeatherSnapshotRow } from '../types/database';
 import type { ClosureResult, IsoDate } from '../types/domain';
 import { addDays, toLocalIsoDate } from './dateUtils';
-import { isStale, windChillC } from './weatherInsightsService';
+import { isStale, recommendGear, windChillC } from './weatherInsightsService';
 
 export type DecisionStatus = 'green' | 'orange' | 'red' | 'closed' | 'unknown';
 
@@ -16,6 +16,10 @@ type DecisionWeather = Pick<
   WeatherSnapshotRow,
   | 'fetched_at'
   | 'temp_peak_min_c'
+  | 'temp_peak_max_c'
+  | 'temp_peak_day_c'
+  | 'wind_peak_day_kmh'
+  | 'gust_peak_day_kmh'
   | 'wind_speed_max_kmh'
   | 'wind_gust_max_kmh'
   | 'precipitation_mm'
@@ -53,8 +57,9 @@ export function evaluatePeakCondition(
     return { status: 'unknown', reasons: ['Aktuálna predpoveď chýba alebo je staršia ako 12 hodín.'], recommendedGear: [] };
   }
   if (
-    weather.temp_peak_min_c === null
-    || (weather.wind_speed_max_kmh === null && weather.wind_gust_max_kmh === null)
+    (weather.temp_peak_day_c ?? weather.temp_peak_max_c ?? weather.temp_peak_min_c) === null
+    || (weather.wind_peak_day_kmh ?? weather.wind_speed_max_kmh) === null
+       && (weather.gust_peak_day_kmh ?? weather.wind_gust_max_kmh) === null
     || weather.precipitation_mm === null
     || weather.snowfall_cm === null
   ) {
@@ -62,12 +67,12 @@ export function evaluatePeakCondition(
   }
 
   const reasons: string[] = [];
-  const gear: string[] = ['čelovka (vždy v batohu)'];
+  const gear: string[] = recommendGear(weather, peak.exposure_tier);
   const limits = WIND_LIMITS[peak.exposure_tier];
   const gustLimits = GUST_LIMITS[peak.exposure_tier];
-  const wind = weather.wind_speed_max_kmh;
-  const gust = weather.wind_gust_max_kmh;
-  const temp = weather.temp_peak_min_c;
+  const wind = weather.wind_peak_day_kmh ?? weather.wind_speed_max_kmh;
+  const gust = weather.gust_peak_day_kmh ?? weather.wind_gust_max_kmh;
+  const temp = weather.temp_peak_day_c ?? weather.temp_peak_max_c ?? weather.temp_peak_min_c;
   const precipitation = weather.precipitation_mm;
   const snowfall = weather.snowfall_cm;
   let status: DecisionStatus = 'green';
@@ -89,18 +94,12 @@ export function evaluatePeakCondition(
   }
 
   const winterConditions = (temp !== null && temp <= 0) || (snowfall !== null && snowfall >= 1);
-  if (winterConditions) {
-    gear.push('mačky alebo protišmykové návleky', 'termoska a teplé vrstvy');
-    if (status === 'green') reasons.push('Zimné podmienky: pribaľ mačky, termosku a teplé vrstvy.');
-  }
+  if (winterConditions && status === 'green') reasons.push('Zimné podmienky: pribaľ vhodnú protišmykovú výbavu a teplé vrstvy.');
   if (temp !== null && wind !== null && (windChillC(temp, wind) ?? temp) <= -15) {
     status = 'red';
     reasons.push('Veľmi nízky windchill zvyšuje riziko omrzlín.');
   }
-  if (!winterConditions && (latestPhotoAgeDays === null || latestPhotoAgeDays > 7)) {
-    if (status === 'green') status = 'orange';
-    reasons.push('Chýba čerstvá fotografia aktuálneho terénu.');
-  }
+  void latestPhotoAgeDays;
 
   if (reasons.length === 0) reasons.push('Podľa dostupných údajov sú podmienky priaznivé.');
   if (weather.cloud_position === 'uncertain' || weather.cloud_position === null) {

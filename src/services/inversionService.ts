@@ -70,7 +70,8 @@ export function evaluateInversion(input: InversionInput): InversionResult {
   let validPairs = 0;
   let hasInversion = false;
 
-  for (let index = 0; index < LEVELS.length - 1; index += 1) {
+  const pairCount = input.peakElevationM < 1300 ? 1 : LEVELS.length - 1;
+  for (let index = 0; index < pairCount; index += 1) {
     const lowerLevel = LEVELS[index];
     const higherLevel = LEVELS[index + 1];
     const lowerTemperature = input.peak.temperatureC[lowerLevel];
@@ -80,9 +81,16 @@ export function evaluateInversion(input: InversionInput): InversionResult {
     if (higherTemperature - lowerTemperature >= 0.5) hasInversion = true;
   }
 
+  const cloudPosition = classifyCloudPosition(input);
+  const temperatureConfidence = validPairs === 0 ? null : validPairs === 2 ? 85 : 60;
+  const confidence = temperatureConfidence === null
+    ? null
+    : cloudPosition === 'uncertain'
+      ? Math.min(temperatureConfidence, 40)
+      : temperatureConfidence;
   return {
     tempInversion: validPairs === 0 ? null : hasInversion,
-    cloudPosition: classifyCloudPosition(input),
-    confidence: validPairs === 0 ? null : validPairs === 2 ? 85 : 60,
+    cloudPosition,
+    confidence,
   };
 }
