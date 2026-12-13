@@ -41,7 +41,7 @@ interface MapData {
 }
 
 const CinematicPhotoIntro = lazy(() =>
-  import('./intro/CinematicPhotoIntro').then((module) => ({ default: module.CinematicPhotoIntro })),
+  import('./intro/MapboxFlythroughIntro').then((module) => ({ default: module.MapboxFlythroughIntro })),
 );
 
 const MAPY_KEY = import.meta.env.VITE_MAPY_API_KEY;
@@ -499,7 +499,7 @@ export function MapPage({
 
       {flythroughActive && peaks.length > 0 && (
         <Suspense fallback={null}>
-          <CinematicPhotoIntro peaks={peaks} onFinish={finishFlythrough} isManualReplay={flythroughManualReplay} />
+          <CinematicPhotoIntro onFinish={finishFlythrough} isManualReplay={flythroughManualReplay} />
         </Suspense>
       )}
     </div>

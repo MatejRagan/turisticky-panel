@@ -1566,58 +1566,54 @@ a { color: #275943; }
   :is(.desktop-side-panel, .mobile-sheet)[data-motion] .sheet-expanded-content { animation: none !important; }
 }
 
-/* Cinematic photo flythrough intro */
+/* Mapbox terrain flythrough intro */
 .replay-intro-button { margin-top: 2px; color: var(--muted) !important; }
 .replay-intro-button:hover { color: var(--accent) !important; }
-.photo-intro-overlay {
-  position: fixed; z-index: 2000; inset: 0; overflow: hidden; background: #18251f;
-  opacity: 0; transition: opacity 320ms ease-out; user-select: none; touch-action: none;
+.mapbox-intro-host { position: fixed; z-index: 2000; inset: 0; overflow: hidden; }
+.slovakia-intro {
+  position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #dce9e9;
+  opacity: 0; visibility: hidden; transition: opacity 900ms cubic-bezier(.22, 1, .36, 1), visibility 900ms;
 }
-.photo-intro-overlay.is-playing { opacity: 1; }
-.photo-intro-overlay.is-skipping { opacity: 0 !important; transition: opacity 260ms ease-out !important; pointer-events: none; }
-.photo-intro-scenes, .photo-intro-scenes img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.photo-intro-scenes img { object-fit: cover; object-position: center 48%; opacity: 0; will-change: transform, opacity; }
-.photo-intro-atmosphere {
-  position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 44%, transparent 58%, rgba(9, 19, 15, .38) 100%),
-    linear-gradient(180deg, rgba(28, 38, 34, .08), transparent 28%, transparent 76%, rgba(8, 19, 14, .2));
+.slovakia-intro.is-ready { opacity: 1; visibility: visible; }
+.slovakia-intro.is-finishing, .slovakia-intro.is-skipping { opacity: 0; visibility: hidden; pointer-events: none; }
+.slovakia-intro.is-skipping { transition-duration: 260ms; }
+.slovakia-intro__map { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slovakia-intro__overlay {
+  position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  padding: 24px max(24px, env(safe-area-inset-right)) max(30px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(8, 22, 17, .12), transparent 22%, transparent 60%, rgba(8, 22, 17, .24));
 }
-.photo-intro-cloud-finale {
-  position: absolute; z-index: 2; inset: -12%; opacity: 0; pointer-events: none; will-change: opacity;
-  background:
-    radial-gradient(52% 30% at 18% 68%, rgba(242, 248, 243, .96), transparent 75%),
-    radial-gradient(55% 34% at 77% 60%, rgba(230, 240, 232, .97), transparent 74%),
-    radial-gradient(72% 45% at 48% 76%, rgba(235, 243, 237, .98), transparent 70%),
-    linear-gradient(180deg, transparent 20%, rgba(230, 240, 232, .98) 100%);
-  filter: blur(2px);
+.slovakia-intro__peak {
+  display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 22px; padding: 12px 21px;
+  border: 1px solid rgba(255,255,255,.22); border-radius: 14px; color: #fff; background: rgba(15,35,27,.48);
+  -webkit-backdrop-filter: blur(18px) saturate(135%); backdrop-filter: blur(18px) saturate(135%);
+  box-shadow: 0 8px 32px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.08); opacity: 1; transform: translateY(0);
+  transition: opacity 250ms ease, transform 250ms ease;
 }
-.photo-intro-cloud-finale {
-  background:
-    radial-gradient(52% 30% at 18% 68%, color-mix(in srgb, var(--haze) 92%, white), transparent 75%),
-    radial-gradient(55% 34% at 77% 60%, var(--haze), transparent 74%),
-    radial-gradient(72% 45% at 48% 76%, color-mix(in srgb, var(--haze) 96%, white), transparent 70%),
-    linear-gradient(180deg, transparent 20%, var(--haze) 100%);
+.slovakia-intro__peak.is-changing { opacity: 0; transform: translateY(7px); }
+.slovakia-intro__peak-name { font-size: 14px; font-weight: 600; letter-spacing: .025em; }
+.slovakia-intro__peak-elevation { color: rgba(231,244,230,.78); font-size: 13px; font-variant-numeric: tabular-nums; }
+.slovakia-intro__progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; overflow: hidden; background: rgba(255,255,255,.16); }
+.slovakia-intro__progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #6c9875, #a7d6a5, #e0f0d7); box-shadow: 0 0 12px rgba(155,210,156,.6); will-change: width; }
+.slovakia-intro__skip {
+  position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom)); z-index: 3;
+  min-height: 36px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px;
+  color: rgba(255,255,255,.92); background: rgba(18,38,29,.48); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: .025em; cursor: pointer; pointer-events: auto;
+  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
-.map-shell[data-theme="dark"] .photo-intro-cloud-finale::before,
-.map-shell[data-theme="dark"] .photo-intro-cloud-finale::after {
-  background-image: radial-gradient(ellipse at 20% 65%, rgba(32, 54, 42, .96) 0 12%, transparent 45%), radial-gradient(ellipse at 72% 72%, rgba(26, 46, 36, .98) 0 16%, transparent 48%);
+.slovakia-intro__skip:hover { background: rgba(35,67,47,.78); border-color: rgba(255,255,255,.42); transform: translateY(-2px); }
+.slovakia-intro__skip:focus-visible { outline: 2px solid #b5dcb5; outline-offset: 4px; }
+.slovakia-intro .mapboxgl-ctrl-bottom-left, .slovakia-intro .mapboxgl-ctrl-bottom-right { z-index: 3; }
+.slovakia-intro .mapboxgl-ctrl-logo { opacity: .65; }
+.slovakia-intro .mapboxgl-ctrl-attrib { font-size: 9px; opacity: .75; }
+@media (max-width: 600px) {
+  .slovakia-intro__peak { margin-bottom: 18px; padding: 11px 16px; }
+  .slovakia-intro__peak-name { font-size: 13px; }
+  .slovakia-intro__peak-elevation { font-size: 12px; }
+  .slovakia-intro__skip { right: 18px; bottom: max(22px, env(safe-area-inset-bottom)); }
 }
-.photo-intro-cloud-finale::before, .photo-intro-cloud-finale::after {
-  content: ""; position: absolute; inset: 0; background-repeat: repeat-x; pointer-events: none;
-  background-image: radial-gradient(ellipse at 20% 65%, rgba(247, 250, 247, .76) 0 12%, transparent 45%), radial-gradient(ellipse at 72% 72%, rgba(225, 238, 228, .85) 0 16%, transparent 48%);
-  background-size: 80vw 42vh, 105vw 48vh; animation: intro-cloud-drift 16s linear infinite alternate;
-}
-.photo-intro-cloud-finale::after { opacity: .7; transform: scale(1.16) translateX(4%); animation-duration: 23s; }
-.photo-intro-skip {
-  position: absolute; z-index: 3; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom));
-  min-height: 34px; padding: 6px 13px; border: 1px solid rgba(235, 244, 238, .28); border-radius: 999px;
-  color: rgba(245, 249, 246, .9); background: rgba(14, 28, 21, .4); backdrop-filter: blur(10px);
-  font-size: .76rem; font-weight: 600; cursor: pointer;
-}
-.photo-intro-skip:focus-visible { outline: 2px solid #82b898; outline-offset: 2px; }
-@keyframes intro-cloud-drift { from { background-position: 0 0, 0 0; transform: translate3d(-2%, 1%, 0); } to { background-position: 18vw 0, -14vw 0; transform: translate3d(2%, -1%, 0); } }
-@media (max-width: 700px) { .photo-intro-scenes img { object-position: center 43%; } }
 @media (prefers-reduced-motion: reduce) {
-  .photo-intro-overlay, .photo-intro-scenes img { transition: opacity 1.4s ease !important; }
-  .photo-intro-cloud-finale::before, .photo-intro-cloud-finale::after { animation: none; }
+  .slovakia-intro, .slovakia-intro__peak, .slovakia-intro__skip { transition-duration: .01ms; }
 }

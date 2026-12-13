@@ -8,8 +8,7 @@ import { normalizePeakSearchText, searchPeaks } from './peakSearchService';
 import { extractPeakFunFacts, formatTemperature, formatTempRange, formatWindPair } from './presentationUtils';
 import { getSelectableDates, parseSelection, toSearch } from './selectionService';
 import { TtlCache } from './ttlCache';
-import peaks from '../data/peaks-seed.json';
-import { computeIntroFrame, getIntroScenes, INTRO_DURATION_MS, INTRO_SCENE_SLUGS } from './introSequenceService';
+import { buildRouteSamples, getPeakIndexAtDistance, sampleRoute, SLOVAKIA_ROUTE } from './slovakiaIntroService';
 
 function samplePeak(overrides: Partial<PeakRow> = {}): PeakRow {
   return {
@@ -188,28 +187,17 @@ describe('presentationUtils', () => {
   });
 });
 
-describe('introSequenceService', () => {
-  it('uses six west-to-east real peak photos and crossfades scenes before the cloud dissolve', () => {
-    const scenes = getIntroScenes(peaks);
-    assert.deepEqual(scenes.map((scene) => scene.slug), INTRO_SCENE_SLUGS);
-    assert.equal(scenes.length, 6);
-    assert.ok(scenes.every((scene) => scene.imageUrl.startsWith('https://')));
-    assert.equal(INTRO_DURATION_MS, 10_800);
-
-    const opening = computeIntroFrame(700);
-    assert.ok(opening.sceneOpacities[0]! > 0.5);
-    assert.equal(opening.finished, false);
-
-    const overlap = computeIntroFrame(2_100);
-    assert.ok(overlap.sceneOpacities[0]! > 0);
-    assert.ok(overlap.sceneOpacities[1]! > 0);
-
-    const clouds = computeIntroFrame(9_700);
-    assert.ok(clouds.cloudOpacity > 0.5);
-    assert.equal(clouds.finished, false);
-
-    const end = computeIntroFrame(INTRO_DURATION_MS);
-    assert.equal(end.finished, true);
-    assert.equal(end.sceneOpacities.at(-1), 0);
+describe('slovakiaIntroService', () => {
+  it('builds a distance-based west-to-east mountain route and selects the nearest passed summit', () => {
+    assert.equal(SLOVAKIA_ROUTE.length, 12);
+    assert.equal(SLOVAKIA_ROUTE[0]?.name, 'Devínska Kobyla');
+    assert.equal(SLOVAKIA_ROUTE.at(-1)?.name, 'Sninský kameň');
+    const samples = buildRouteSamples(SLOVAKIA_ROUTE);
+    assert.ok(samples.length > SLOVAKIA_ROUTE.length);
+    assert.equal(sampleRoute(samples, 0).lng, SLOVAKIA_ROUTE[0]?.coordinates[0]);
+    assert.equal(sampleRoute(samples, samples.at(-1)?.distance ?? 0).lng, SLOVAKIA_ROUTE.at(-1)?.coordinates[0]);
+    const peakDistances = SLOVAKIA_ROUTE.map((_, index) => samples[index * 32]?.distance ?? 0);
+    assert.equal(getPeakIndexAtDistance(peakDistances, peakDistances[3] ?? 0), 3);
+    assert.equal(getPeakIndexAtDistance(peakDistances, -1), 0);
   });
 });
