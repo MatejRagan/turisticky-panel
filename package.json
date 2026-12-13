@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "test": "node --import tsx/esm src/services/decisionEngine.test.ts",
+    "test": "node --import tsx/esm --test src/services/decisionEngine.test.ts src/services/services.test.ts scripts/weather/aggregateSnapshots.test.ts",
     "preview": "vite preview",
     "seed:peaks": "node --import tsx/esm scripts/seedPeaks.ts",
     "sync:weather": "node --import tsx/esm scripts/syncWeather.ts",

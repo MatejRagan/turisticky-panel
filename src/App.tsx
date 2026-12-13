@@ -1,4 +1,5 @@
 import { Suspense, lazy, useMemo } from 'react';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { useAsync } from './hooks/useAsync';
 import { useSelection } from './hooks/useSelection';
 import { getAllPeaks } from './services/peaksService';
@@ -16,17 +17,19 @@ function App() {
   const peaks = state.status === 'ready' ? state.data : EMPTY_PEAKS;
 
   return (
-    <Suspense fallback={<p role="status">Načítavam mapu…</p>}>
-      <MapPage
-        peaks={peaks}
-        catalogLoading={state.status === 'loading'}
-        catalogError={state.status === 'error' ? state.message : null}
-        onRetryPeaks={reload}
-        date={selection.date}
-        peakSlug={selection.peakSlug}
-        onSelect={(peakSlug, date) => select({ peakSlug, date: date ?? selection.date })}
-      />
-    </Suspense>
+    <ErrorBoundary>
+      <Suspense fallback={<p role="status">Načítavam mapu…</p>}>
+        <MapPage
+          peaks={peaks}
+          catalogLoading={state.status === 'loading'}
+          catalogError={state.status === 'error' ? state.message : null}
+          onRetryPeaks={reload}
+          date={selection.date}
+          peakSlug={selection.peakSlug}
+          onSelect={(peakSlug, date) => select({ peakSlug, date: date ?? selection.date })}
+        />
+      </Suspense>
+    </ErrorBoundary>
   );
 }
 

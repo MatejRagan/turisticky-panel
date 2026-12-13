@@ -73,16 +73,22 @@ create table if not exists public.weather_snapshots (
 create table if not exists public.photo_reports (
   id uuid primary key default gen_random_uuid(),
   peak_id uuid not null references public.peaks(id) on delete cascade,
-  image_path text not null check (char_length(trim(image_path)) > 0),
-  image_url text not null check (char_length(trim(image_url)) > 0),
-  taken_at date not null,
+  image_path text not null check (
+    char_length(trim(image_path)) > 0
+    and image_path ~ '^[0-9a-fA-F-]{36}/[0-9a-fA-F-]{36}\.(webp|jpg)$'
+  ),
+  image_url text not null check (
+    char_length(trim(image_url)) > 0
+    and image_url ~ '^https://[^[:space:]]+/storage/v1/object/public/terrain-photos/[0-9a-fA-F-]{36}/[0-9a-fA-F-]{36}\.(webp|jpg)$'
+  ),
+  taken_at date not null check (taken_at >= date '2000-01-01' and taken_at <= (current_date + interval '1 day')::date),
   elevation_approx_m integer check (elevation_approx_m > 0),
   surface_condition text not null check (
     surface_condition in ('dry', 'mud', 'snow_patches', 'continuous_snow', 'ice', 'mixed')
   ),
-  recommended_gear text[] not null default '{}',
-  note text,
-  author_name text not null default 'Anonym',
+  recommended_gear text[] not null default '{}' check (cardinality(recommended_gear) <= 10),
+  note text check (note is null or char_length(note) <= 500),
+  author_name text not null default 'Anonym' check (char_length(trim(author_name)) between 1 and 80),
   is_approved boolean not null default true,
   created_at timestamptz not null default now()
 );
@@ -107,8 +113,8 @@ create table if not exists public.webcams (
 create index if not exists idx_peaks_mountain_range
   on public.peaks (mountain_range);
 
-create index if not exists idx_weather_snapshots_peak_date
-  on public.weather_snapshots (peak_id, forecast_date);
+create index if not exists idx_weather_snapshots_forecast_date
+  on public.weather_snapshots (forecast_date);
 
 create index if not exists idx_photo_reports_peak_taken_at
   on public.photo_reports (peak_id, taken_at desc);

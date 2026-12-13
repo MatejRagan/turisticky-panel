@@ -1,6 +1,14 @@
 import { supabase } from './supabaseClient';
 import type { PhotoReportInsert, PhotoReportRow } from '../types/database';
 import { compressPhoto, readPhotoMetadata } from './imageUploadService';
+import { TtlCache } from './ttlCache';
+
+const PHOTO_SUMMARY_TTL_MS = 2 * 60 * 1_000;
+const recentSummariesCache = new TtlCache<number, PhotoReportSummary[]>(PHOTO_SUMMARY_TTL_MS);
+
+export function invalidatePhotoSummaryCache(): void {
+  recentSummariesCache.clear();
+}
 
 /**
  * Data access for terrain photo reports.
@@ -49,28 +57,30 @@ export async function getPhotoReportCount(peakId: string): Promise<number> {
 
 /** Small, recent-first photo projection used to color map markers. */
 export async function getRecentPhotoSummaries(limit = 1000): Promise<PhotoReportSummary[]> {
-  const { data, error } = await supabase
-    .from('latest_peak_photos')
-    .select('peak_id, taken_at, taken_at_exact')
-    .order('taken_at', { ascending: false })
-    .limit(limit);
-
-  if (error?.code === 'PGRST205' || error?.code === '42P01') {
-    const fallback = await supabase
-      .from('photo_reports')
+  return recentSummariesCache.getOrLoad(limit, async () => {
+    const { data, error } = await supabase
+      .from('latest_peak_photos')
       .select('peak_id, taken_at, taken_at_exact')
-      .eq('is_approved', true)
       .order('taken_at', { ascending: false })
       .limit(limit);
-    if (fallback.error) {
-      throw new Error(`photoReportsService.getRecentPhotoSummaries failed: ${fallback.error.message}`);
+
+    if (error?.code === 'PGRST205' || error?.code === '42P01') {
+      const fallback = await supabase
+        .from('photo_reports')
+        .select('peak_id, taken_at, taken_at_exact')
+        .eq('is_approved', true)
+        .order('taken_at', { ascending: false })
+        .limit(limit);
+      if (fallback.error) {
+        throw new Error(`photoReportsService.getRecentPhotoSummaries failed: ${fallback.error.message}`);
+      }
+      return fallback.data;
     }
-    return fallback.data;
-  }
-  if (error) {
-    throw new Error(`photoReportsService.getRecentPhotoSummaries failed: ${error.message}`);
-  }
-  return data;
+    if (error) {
+      throw new Error(`photoReportsService.getRecentPhotoSummaries failed: ${error.message}`);
+    }
+    return data;
+  });
 }
 
 /** Creates a new report row and returns the stored row. */
@@ -109,7 +119,7 @@ export async function uploadTerrainPhoto(input: TerrainPhotoInput): Promise<Phot
   }
 
   const { data: publicUrl } = supabase.storage.from('terrain-photos').getPublicUrl(imagePath);
-  return createPhotoReport({
+  const created = await createPhotoReport({
     peak_id: input.peak_id,
     image_path: imagePath,
     image_url: publicUrl.publicUrl,
@@ -122,4 +132,6 @@ export async function uploadTerrainPhoto(input: TerrainPhotoInput): Promise<Phot
     note: input.note,
     author_name: input.author_name,
   });
+  invalidatePhotoSummaryCache();
+  return created;
 }

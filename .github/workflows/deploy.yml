@@ -23,10 +23,18 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
       - name: Install dependencies
         run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests
+        run: npm test
+      - name: Domain checks
+        run: npm run check:domain
+      - name: Validate peak seed catalog
+        run: npm run seed:peaks -- --validate-only
       - name: Build
         run: npm run build
         env:

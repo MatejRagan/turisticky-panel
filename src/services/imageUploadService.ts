@@ -31,16 +31,8 @@ function exifDate(value: unknown): { date: string; time: string } | null {
   return { date: `${match[1]}-${match[2]}-${match[3]}`, time: `${match[4]}:${match[5]}:${match[6]}` };
 }
 
-/** Reads the original image metadata before client-side recompression strips EXIF. */
-export async function readPhotoMetadata(file: File): Promise<PhotoMetadata> {
-  let metadata: Record<string, unknown> = {};
-  try {
-    const exifr = await import('exifr');
-    metadata = await exifr.parse(file, { exif: true, gps: true }) as Record<string, unknown>;
-  } catch {
-    // Missing or malformed EXIF is valid; the form can supply the photo date manually.
-  }
-
+/** Pure EXIF metadata parser used after exifr reads raw tags. */
+export function parsePhotoMetadata(metadata: Record<string, unknown>): PhotoMetadata {
   const captured = exifDate(metadata.DateTimeOriginal ?? metadata.CreateDate);
   const offset = readString(metadata.OffsetTimeOriginal ?? metadata.OffsetTime);
   const lat = readCoordinate(metadata.latitude ?? metadata.GPSLatitude);
@@ -56,6 +48,18 @@ export async function readPhotoMetadata(file: File): Promise<PhotoMetadata> {
     latitude: validGps ? lat : null,
     longitude: validGps ? lon : null,
   };
+}
+
+/** Reads the original image metadata before client-side recompression strips EXIF. */
+export async function readPhotoMetadata(file: File): Promise<PhotoMetadata> {
+  let metadata: Record<string, unknown> = {};
+  try {
+    const exifr = await import('exifr');
+    metadata = (await exifr.parse(file, { exif: true, gps: true }) ?? {}) as Record<string, unknown>;
+  } catch {
+    // Missing or malformed EXIF is valid; the form can supply the photo date manually.
+  }
+  return parsePhotoMetadata(metadata);
 }
 
 function canvasBlob(canvas: HTMLCanvasElement, type: string, quality: number): Promise<Blob> {
