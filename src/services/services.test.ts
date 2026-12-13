@@ -8,7 +8,6 @@ import { normalizePeakSearchText, searchPeaks } from './peakSearchService';
 import { extractPeakFunFacts, formatTemperature, formatTempRange, formatWindPair } from './presentationUtils';
 import { getSelectableDates, parseSelection, toSearch } from './selectionService';
 import { TtlCache } from './ttlCache';
-import { buildRouteSamples, getPeakIndexAtDistance, sampleRoute, SLOVAKIA_ROUTE } from './slovakiaIntroService';
 
 function samplePeak(overrides: Partial<PeakRow> = {}): PeakRow {
   return {
@@ -184,20 +183,5 @@ describe('presentationUtils', () => {
       extractPeakFunFacts([{ title: 'Fakt 1', text: 'Popis' }, { title: 123, text: 'Bad' }, null]),
       [{ title: 'Fakt 1', text: 'Popis' }],
     );
-  });
-});
-
-describe('slovakiaIntroService', () => {
-  it('builds a distance-based west-to-east mountain route and selects the nearest passed summit', () => {
-    assert.equal(SLOVAKIA_ROUTE.length, 12);
-    assert.equal(SLOVAKIA_ROUTE[0]?.name, 'Devínska Kobyla');
-    assert.equal(SLOVAKIA_ROUTE.at(-1)?.name, 'Sninský kameň');
-    const samples = buildRouteSamples(SLOVAKIA_ROUTE);
-    assert.ok(samples.length > SLOVAKIA_ROUTE.length);
-    assert.equal(sampleRoute(samples, 0).lng, SLOVAKIA_ROUTE[0]?.coordinates[0]);
-    assert.equal(sampleRoute(samples, samples.at(-1)?.distance ?? 0).lng, SLOVAKIA_ROUTE.at(-1)?.coordinates[0]);
-    const peakDistances = SLOVAKIA_ROUTE.map((_, index) => samples[index * 32]?.distance ?? 0);
-    assert.equal(getPeakIndexAtDistance(peakDistances, peakDistances[3] ?? 0), 3);
-    assert.equal(getPeakIndexAtDistance(peakDistances, -1), 0);
   });
 });

@@ -1,5 +1,4 @@
-import { Suspense, lazy, useCallback, useMemo, useRef, useState } from 'react';
-import { Play } from 'lucide-react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import type { Map as LeafletMap } from 'leaflet';
 import type { ClosureResult, IsoDate } from '../types/domain';
 import type { PeakRow } from '../types/database';
@@ -40,13 +39,8 @@ interface MapData {
   warnings: string[];
 }
 
-const CinematicPhotoIntro = lazy(() =>
-  import('./intro/MapboxFlythroughIntro').then((module) => ({ default: module.MapboxFlythroughIntro })),
-);
-
 const MAPY_KEY = import.meta.env.VITE_MAPY_API_KEY;
 const ENTRANCE_STORAGE_KEY = 'turisticky-panel-entrance-dismissed';
-const FLYTHROUGH_STORAGE_KEY = 'turisticky-panel-flythrough-seen';
 const EMPTY_CLOSURES = new Map<string, ClosureResult>();
 const EMPTY_CLOUD_POSITIONS = new Map<string, string | null>();
 const EMPTY_TEMPERATURES = new Map<string, number | null>();
@@ -162,42 +156,16 @@ export function MapPage({
   const { peak: detailPeak, motion, token: descentToken } = useDescent(selectedPeak);
   const detailDecision = detailPeak ? decisions.get(detailPeak.id) : undefined;
 
-  const [flythroughActive, setFlythroughActive] = useState(() => {
-    try {
-      return sessionStorage.getItem(FLYTHROUGH_STORAGE_KEY) !== '1';
-    } catch {
-      return true;
-    }
-  });
-  const [flythroughManualReplay, setFlythroughManualReplay] = useState(false);
   const [entranceVisible, setEntranceVisible] = useState(() => {
     try {
-      if (sessionStorage.getItem(FLYTHROUGH_STORAGE_KEY) !== '1') return false;
       return sessionStorage.getItem(ENTRANCE_STORAGE_KEY) !== 'dismissed';
     } catch {
-      return false;
+      return true;
     }
   });
   const [entranceClosing, setEntranceClosing] = useState(false);
 
   const panelView = detailPeak ? 'detail' : 'list';
-
-  const finishFlythrough = useCallback(() => {
-    setFlythroughActive(false);
-    setEntranceVisible(false);
-    try {
-      sessionStorage.setItem(FLYTHROUGH_STORAGE_KEY, '1');
-      sessionStorage.setItem(ENTRANCE_STORAGE_KEY, 'dismissed');
-    } catch {
-      // Flythrough still closes for the current session when storage is disabled.
-    }
-  }, []);
-
-  const replayFlythrough = useCallback(() => {
-    setMode('conditions');
-    setFlythroughManualReplay(true);
-    setFlythroughActive(true);
-  }, []);
 
   const dismissEntrance = useCallback(() => {
     if (!entranceVisible || entranceClosing) return;
@@ -473,19 +441,10 @@ export function MapPage({
         <div className="zoom-controls hud-panel" aria-label="Priblíženie mapy">
           <button type="button" aria-label="Priblížiť mapu" onClick={() => mapRef.current?.zoomIn()}>+</button>
           <button type="button" aria-label="Oddialiť mapu" onClick={() => mapRef.current?.zoomOut()}>−</button>
-          <button
-            type="button"
-            className="replay-intro-button"
-            aria-label="Prehrať intro znova"
-            title="Prehrať intro znova"
-            onClick={replayFlythrough}
-          >
-            <Play size={14} strokeWidth={2.2} />
-          </button>
         </div>
       </div>
 
-      {entranceVisible && !flythroughActive && (
+      {entranceVisible && (
         <EntranceOverlay
           closing={entranceClosing}
           summary={summary}
@@ -495,12 +454,6 @@ export function MapPage({
           onChoosePeak={selectPeak}
           onDismiss={dismissEntrance}
         />
-      )}
-
-      {flythroughActive && peaks.length > 0 && (
-        <Suspense fallback={null}>
-          <CinematicPhotoIntro onFinish={finishFlythrough} isManualReplay={flythroughManualReplay} />
-        </Suspense>
       )}
     </div>
   );

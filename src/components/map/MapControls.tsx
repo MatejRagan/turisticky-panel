@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { CloudSun, Compass, Layers3, Moon, Sun } from 'lucide-react';
 import type { PeakRow } from '../../types/database';
 import type { IsoDate } from '../../types/domain';
@@ -140,6 +141,10 @@ export function MapyLogo() {
   );
 }
 
+const TATRAS_WELCOME_PHOTO =
+  'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Krivan10Slovakia3.JPG/1280px-Krivan10Slovakia3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail';
+const PROMPT_DURATION_MS = 2000;
+
 export function EntranceOverlay({
   closing,
   summary,
@@ -157,19 +162,66 @@ export function EntranceOverlay({
   onChoosePeak: (peak: PeakRow) => void;
   onDismiss: () => void;
 }) {
+  const [phase, setPhase] = useState<'prompt' | 'banner'>(() => {
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return 'banner';
+    }
+    return 'prompt';
+  });
+
+  useEffect(() => {
+    if (phase !== 'prompt') return undefined;
+    const timer = window.setTimeout(() => setPhase('banner'), PROMPT_DURATION_MS);
+    return () => window.clearTimeout(timer);
+  }, [phase]);
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      if (phase === 'prompt') {
+        setPhase('banner');
+      } else {
+        onDismiss();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [onDismiss, phase]);
+
+  const backdropUrl =
+    peaks.find((peak) => peak.slug === 'krivan')?.hero_image_url ?? TATRAS_WELCOME_PHOTO;
+
   return (
     <div
-      className={`entrance-overlay${closing ? ' is-closing' : ''}`}
+      className={`entrance-overlay${closing ? ' is-closing' : ''} is-phase-${phase}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="entrance-title"
       aria-hidden={closing}
+      onClick={phase === 'prompt' ? () => setPhase('banner') : undefined}
     >
-      <section className="entrance-card">
-        <p className="entrance-eyebrow">Slovenské pohoria</p>
-        <h1 id="entrance-title">Rozhodovací panel pred túrou</h1>
+      <div
+        className="entrance-photo"
+        style={{ backgroundImage: `url("${backdropUrl}")` }}
+        aria-hidden="true"
+      />
+      <div className="entrance-scrim" aria-hidden="true" />
+
+      <div className="entrance-prompt" aria-hidden={phase !== 'prompt'}>
+        <p className="entrance-prompt-eyebrow">Slovenské vrcholy</p>
+        <p className="entrance-prompt-headline">Nájdi si svoj pravý vrchol.</p>
+      </div>
+
+      <section
+        className="entrance-card"
+        aria-hidden={phase !== 'banner'}
+        onClick={(event) => event.stopPropagation()}
+      >
+        <p className="entrance-eyebrow">Slovenské vrcholy</p>
+        <h1 id="entrance-title">Nájdi si svoj pravý vrchol</h1>
         <p className="entrance-subtitle">
-          Slovenské pohoria <span>•</span> Počasie, inverzia a podmienky do 5 sekúnd
+          Počasie, inverzia a podmienky na horách do 5 sekúnd
         </p>
         <p className="entrance-summary">{summary}</p>
         <PeakSearchBox peaks={peaks} decisions={decisions} onChoose={onChoosePeak} loading={catalogLoading} />

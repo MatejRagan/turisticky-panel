@@ -1566,54 +1566,139 @@ a { color: #275943; }
   :is(.desktop-side-panel, .mobile-sheet)[data-motion] .sheet-expanded-content { animation: none !important; }
 }
 
-/* Mapbox terrain flythrough intro */
-.replay-intro-button { margin-top: 2px; color: var(--muted) !important; }
-.replay-intro-button:hover { color: var(--accent) !important; }
-.mapbox-intro-host { position: fixed; z-index: 2000; inset: 0; overflow: hidden; }
-.slovakia-intro {
-  position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; background: #dce9e9;
-  opacity: 0; visibility: hidden; transition: opacity 900ms cubic-bezier(.22, 1, .36, 1), visibility 900ms;
+/* ==========================================================================
+   Welcome Screen — Green-grey Slovak Tatras photo + 2s dissolve into banner
+   ========================================================================== */
+
+.entrance-overlay {
+  overflow: hidden;
+  background: #1a2923;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), visibility 420ms;
 }
-.slovakia-intro.is-ready { opacity: 1; visibility: visible; }
-.slovakia-intro.is-finishing, .slovakia-intro.is-skipping { opacity: 0; visibility: hidden; pointer-events: none; }
-.slovakia-intro.is-skipping { transition-duration: 260ms; }
-.slovakia-intro__map { position: absolute; inset: 0; width: 100%; height: 100%; }
-.slovakia-intro__overlay {
-  position: absolute; z-index: 2; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
-  padding: 24px max(24px, env(safe-area-inset-right)) max(30px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+.entrance-overlay.is-phase-prompt {
+  cursor: pointer;
+}
+
+.entrance-photo {
+  position: absolute;
+  z-index: 0;
+  inset: -3%;
+  background-color: #21342c;
+  background-position: center 42%;
+  background-size: cover;
+  filter: saturate(0.58) contrast(1.04) brightness(0.84);
+  transform: scale(1.06);
+  transition:
+    transform 2400ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: entrance-photo-settle 2600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.entrance-overlay.is-phase-banner .entrance-photo {
+  filter: saturate(0.54) contrast(1.02) brightness(0.76) blur(5px);
+}
+
+.map-shell[data-theme="dark"] .entrance-photo {
+  filter: saturate(0.5) contrast(1.06) brightness(0.68);
+}
+.map-shell[data-theme="dark"] .entrance-overlay.is-phase-banner .entrance-photo {
+  filter: saturate(0.46) contrast(1.04) brightness(0.56) blur(6px);
+}
+
+.entrance-scrim {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 22, 17, .12), transparent 22%, transparent 60%, rgba(8, 22, 17, .24));
+  background:
+    radial-gradient(110% 85% at 50% 44%, rgba(34, 56, 46, 0.16) 0%, rgba(16, 30, 24, 0.62) 100%),
+    linear-gradient(180deg, rgba(24, 42, 34, 0.36) 0%, rgba(28, 46, 38, 0.24) 45%, rgba(16, 30, 24, 0.64) 100%);
 }
-.slovakia-intro__peak {
-  display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 22px; padding: 12px 21px;
-  border: 1px solid rgba(255,255,255,.22); border-radius: 14px; color: #fff; background: rgba(15,35,27,.48);
-  -webkit-backdrop-filter: blur(18px) saturate(135%); backdrop-filter: blur(18px) saturate(135%);
-  box-shadow: 0 8px 32px rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.08); opacity: 1; transform: translateY(0);
-  transition: opacity 250ms ease, transform 250ms ease;
+.map-shell[data-theme="dark"] .entrance-scrim {
+  background:
+    radial-gradient(110% 85% at 50% 44%, rgba(12, 24, 19, 0.28) 0%, rgba(8, 17, 13, 0.78) 100%),
+    linear-gradient(180deg, rgba(10, 22, 17, 0.5) 0%, rgba(12, 24, 19, 0.38) 45%, rgba(8, 17, 13, 0.78) 100%);
 }
-.slovakia-intro__peak.is-changing { opacity: 0; transform: translateY(7px); }
-.slovakia-intro__peak-name { font-size: 14px; font-weight: 600; letter-spacing: .025em; }
-.slovakia-intro__peak-elevation { color: rgba(231,244,230,.78); font-size: 13px; font-variant-numeric: tabular-nums; }
-.slovakia-intro__progress { position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; overflow: hidden; background: rgba(255,255,255,.16); }
-.slovakia-intro__progress-bar { width: 0; height: 100%; background: linear-gradient(90deg, #6c9875, #a7d6a5, #e0f0d7); box-shadow: 0 0 12px rgba(155,210,156,.6); will-change: width; }
-.slovakia-intro__skip {
-  position: absolute; right: max(28px, env(safe-area-inset-right)); bottom: max(28px, env(safe-area-inset-bottom)); z-index: 3;
-  min-height: 36px; padding: 9px 16px; border: 1px solid rgba(255,255,255,.2); border-radius: 10px;
-  color: rgba(255,255,255,.92); background: rgba(18,38,29,.48); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  font-family: inherit; font-size: 12px; font-weight: 500; letter-spacing: .025em; cursor: pointer; pointer-events: auto;
-  transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+
+/* Stage 1 (0–2s): Clean PowerPoint-style fade & glide over the Tatras peaks */
+.entrance-prompt {
+  position: relative;
+  z-index: 2;
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: min(680px, 100%);
+  padding: 20px;
+  text-align: center;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 540ms cubic-bezier(0.22, 1, 0.36, 1), transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: entrance-prompt-in 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.slovakia-intro__skip:hover { background: rgba(35,67,47,.78); border-color: rgba(255,255,255,.42); transform: translateY(-2px); }
-.slovakia-intro__skip:focus-visible { outline: 2px solid #b5dcb5; outline-offset: 4px; }
-.slovakia-intro .mapboxgl-ctrl-bottom-left, .slovakia-intro .mapboxgl-ctrl-bottom-right { z-index: 3; }
-.slovakia-intro .mapboxgl-ctrl-logo { opacity: .65; }
-.slovakia-intro .mapboxgl-ctrl-attrib { font-size: 9px; opacity: .75; }
-@media (max-width: 600px) {
-  .slovakia-intro__peak { margin-bottom: 18px; padding: 11px 16px; }
-  .slovakia-intro__peak-name { font-size: 13px; }
-  .slovakia-intro__peak-elevation { font-size: 12px; }
-  .slovakia-intro__skip { right: 18px; bottom: max(22px, env(safe-area-inset-bottom)); }
+
+.entrance-overlay.is-phase-banner .entrance-prompt {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0) scale(0.98);
+  pointer-events: none;
 }
+
+.entrance-prompt-eyebrow {
+  margin: 0;
+  color: rgba(214, 232, 221, 0.86);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(8, 18, 13, 0.55);
+}
+
+.entrance-prompt-headline {
+  margin: 0;
+  color: #f4f9f6;
+  font-size: clamp(2rem, 5.6vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-shadow: 0 4px 26px rgba(8, 18, 13, 0.58);
+}
+
+/* Stage 2: Frosted green alpine search banner morphs smoothly into view */
+.entrance-overlay .entrance-card {
+  position: relative;
+  z-index: 3;
+  grid-area: 1 / 1;
+  border-radius: 20px;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.975);
+  pointer-events: none;
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1) 140ms,
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1) 140ms;
+}
+
+.entrance-overlay.is-phase-banner .entrance-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  pointer-events: auto;
+}
+
+@keyframes entrance-photo-settle {
+  from { transform: scale(1.07); }
+  to { transform: scale(1.0); }
+}
+
+@keyframes entrance-prompt-in {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .slovakia-intro, .slovakia-intro__peak, .slovakia-intro__skip { transition-duration: .01ms; }
+  .entrance-photo,
+  .entrance-prompt {
+    animation: none;
+    transform: none;
+  }
 }
